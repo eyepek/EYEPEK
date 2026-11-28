@@ -87,7 +87,7 @@ const NavBar = () => {
           </div>
           <Link to='/learning' onClick={closeMenu} className={navClass('/learning')}>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
           <Link to='/contact' onClick={closeMenu} className={navClass('/contact')}>{t('Contact', 'संपर्क')}</Link>
-          <Link to='/services/education' onClick={closeMenu} className='w-full rounded-xl bg-[#f5a623] px-5 py-3 text-center text-sm font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] lg:ml-1 lg:w-auto'>{t('Admissions', 'प्रवेश')}</Link>
+          <Link to='/course-finder' onClick={closeMenu} className='w-full rounded-xl bg-[#f5a623] px-5 py-3 text-center text-sm font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] lg:ml-1 lg:w-auto'>{t('Admissions', 'प्रवेश')}</Link>
           <div className='pt-2 lg:hidden xl:block [&_a]:w-full [&_a]:justify-center'><InstallAppButton /></div>
         </nav>
       </div>
