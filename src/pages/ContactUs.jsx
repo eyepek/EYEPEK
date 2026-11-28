@@ -10,20 +10,44 @@ export default function ContactUs() {
   const [status, setStatus] = useState('');
   const [emailUrl, setEmailUrl] = useState('');
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const enquiry = [
-      hi ? 'EYEPEK Support से सेवा संबंधी पूछताछ' : 'EYEPEK Support service enquiry',
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `${hi ? 'सहायता का प्रकार' : 'Support needed'}: ${form.service || (hi ? 'निर्दिष्ट नहीं' : 'Not specified')}`, 
-      `${hi ? 'रुचि का कोर्स' : 'Course of interest'}: ${form.course || (hi ? 'नहीं बताया' : 'Not specified')}`,
-      `${hi ? 'संदेश' : 'Message'}: ${form.message || (hi ? 'नहीं है' : 'None')}`,
-    ].join('\n');
-    const url = `mailto:info.eyepek@gmail.com?subject=${encodeURIComponent(hi ? 'EYEPEK Support से सेवा संबंधी पूछताछ' : 'EYEPEK Support service enquiry')}&body=${encodeURIComponent(enquiry)}`;
-    setEmailUrl(url);
-    setStatus(hi ? 'आपकी पूछताछ ईमेल ऐप में तैयार है। info.eyepek@gmail.com पर भेजने के लिए वहाँ Send दबाएँ।' : 'Your enquiry is ready in your email app. Press Send there to email info.eyepek@gmail.com.');
-    window.location.href = url;
+    setStatus(hi ? 'आपकी पूछताछ सुरक्षित रूप से भेजी जा रही है…' : 'Submitting your enquiry securely…');
+    const payload = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      service: form.service,
+      course: form.course,
+      message: form.message.trim(),
+      source: 'website-contact'
+    };
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Enquiry could not be saved.');
+      setStatus(hi
+        ? 'धन्यवाद! आपकी पूछताछ EYEPEK को मिल गई है। हमारी टीम आपसे संपर्क करेगी।'
+        : 'Thank you! Your enquiry has been received by EYEPEK. Our team will contact you.');
+      setEmailUrl('');
+      setForm(current => ({ ...current, message: '' }));
+    } catch (error) {
+      const enquiry = [
+        'EYEPEK Support service enquiry',
+        `Name: ${payload.name}`, `Phone: ${payload.phone}`,
+        `Support needed: ${payload.service || 'Not specified'}`,
+        `Course of interest: ${payload.course || 'Not specified'}`,
+        `Message: ${payload.message || 'None'}`
+      ].join('\\n');
+      const url = `mailto:info.eyepek@gmail.com?subject=${encodeURIComponent('EYEPEK Support service enquiry')}&body=${encodeURIComponent(enquiry)}`;
+      setEmailUrl(url);
+      setStatus(hi
+        ? 'अभी enquiry database में save नहीं हो सकी। आप नीचे दिए Email या WhatsApp विकल्प से भेज सकते हैं।'
+        : 'The enquiry could not be saved right now. Please use the Email or WhatsApp option below.');
+    }
   };
 
   const handleWhatsApp = () => {
@@ -51,7 +75,7 @@ export default function ContactUs() {
 
         <section className='rounded-2xl bg-white p-8 shadow-sm md:p-10'>
           <h2 className='text-2xl font-bold text-blue-950'>{t("Send an enquiry","पूछताछ भेजें")}</h2>
-          <p className='mt-2 text-slate-600'>{t("Choose the service area and share a few details. Your email or WhatsApp app will open with a draft for you to review and send.","सेवा चुनें और कुछ जानकारी दें। आपका ईमेल या WhatsApp ऐप संदेश के ड्राफ़्ट के साथ खुलेगा, जिसे जाँचकर आप भेज सकते हैं।")}</p>
+          <p className='mt-2 text-slate-600'>{t("Choose the service area and share a few details. Your enquiry is securely submitted to EYEPEK. If the service is temporarily unavailable, email and WhatsApp remain available.","सेवा चुनें और कुछ जानकारी दें। आपकी पूछताछ EYEPEK को सुरक्षित रूप से भेजी जाएगी। सेवा उपलब्ध न होने पर ईमेल और WhatsApp विकल्प भी हैं।")}</p>
           <form className='mt-7 space-y-5' onSubmit={handleSubmit}>
             <div className='grid gap-5 sm:grid-cols-2'>
               <label className='block text-sm font-semibold text-slate-700'>{t("Your name","आपका नाम")}
@@ -77,7 +101,7 @@ export default function ContactUs() {
             <p className='text-xs text-slate-500'>{t("WhatsApp opens a draft for you to review and send.","WhatsApp पर संदेश का ड्राफ़्ट खुलेगा; भेजने से पहले उसे जाँच लें।")}</p>
             {status && <p role='status' className='rounded-md bg-blue-50 p-4 text-sm leading-6 text-blue-950'>{status} <a href={emailUrl} className='ml-1 font-bold underline'>Open email</a></p>}
           </form>
-          <p className='mt-5 text-xs leading-5 text-slate-500'>Your enquiry will be addressed to info.eyepek@gmail.com. It is sent only after you press Send in your email app.</p>
+          <p className='mt-5 text-xs leading-5 text-slate-500'>Your enquiry is submitted to EYEPEK through the website. If database submission is temporarily unavailable, use the email or WhatsApp fallback.</p>
         </section>
       </div>
     </main>
