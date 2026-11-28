@@ -22,7 +22,7 @@ export default function ContactUs() {
       source: 'website-contact'
     };
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch('/api/learning/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, action: 'contact' })
