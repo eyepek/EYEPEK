@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { IoMdMenu } from 'react-icons/io';
-import { FaFacebookF, FaYoutube, FaChevronDown, FaGraduationCap, FaUserTie, FaBookOpen, FaLaptopCode, FaClipboardCheck, FaRoute, FaBullseye, FaRegCalendarCheck, FaBriefcase, FaPhone } from 'react-icons/fa';
+import { FaFacebookF, FaYoutube, FaChevronDown, FaPhone } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import InstallAppButton from './InstallAppButton';
 import { useLanguage } from '../LanguageContext';
@@ -42,12 +42,10 @@ const NavBar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [journeyOpen, setJourneyOpen] = useState(false);
   const closeMenu = () => {
     setIsOpen(false);
     setServicesOpen(false);
-    setGuidanceOpen(false);
     setJourneyOpen(false);
   };
 
@@ -82,56 +80,29 @@ const NavBar = () => {
         </button>
         <nav id='primary-navigation' className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 top-full max-h-[calc(100dvh-76px)] w-full flex-col gap-1 overflow-y-auto border-t border-slate-100 bg-white px-4 py-4 font-semibold text-blue-950 shadow-xl sm:px-6 lg:max-h-none lg:overflow-visible lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-end lg:gap-2.5 xl:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:shadow-none`}>
           <Link to='/' onClick={() => { closeMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className='rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-blue-950 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 lg:border-0 lg:bg-transparent lg:px-3.5 lg:py-3 lg:text-[15px] lg:font-semibold lg:whitespace-nowrap lg:rounded-lg lg:hover:bg-blue-50'>{t('Home', 'होम')}</Link>
-          <Link to='/about' onClick={closeMenu} className='rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-blue-950 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 lg:border-0 lg:bg-transparent lg:px-3.5 lg:py-3 lg:text-[15px] lg:font-semibold lg:whitespace-nowrap lg:rounded-lg lg:hover:bg-blue-50'>{t('About', 'हमारे बारे में')}</Link>
+          <Link to='/about' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('About', 'हमारे बारे में')}</Link>
           <div className='relative w-full lg:w-auto'>
-            <button type='button' onClick={() => { setGuidanceOpen(!guidanceOpen); setServicesOpen(false); setJourneyOpen(false); }} aria-expanded={guidanceOpen} aria-controls='guidance-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#f3f7fb] px-4 py-3 text-left text-sm font-bold text-blue-950 transition hover:border-orange-300 hover:bg-[#fff4e8] hover:text-orange-700 lg:w-auto lg:border-0 lg:bg-transparent lg:px-3.5 lg:py-3 lg:text-[15px] lg:font-semibold lg:whitespace-nowrap lg:rounded-lg lg:hover:bg-blue-50'>
-              {t('Admission Help', 'प्रवेश सहायता')} <FaChevronDown aria-hidden='true' className={`h-3 w-3 transition-transform ${guidanceOpen ? 'rotate-180' : ''}`} />
-            </button>
-            <div id='guidance-dropdown' className={`${guidanceOpen ? 'block' : 'hidden'} mt-2 max-h-[55vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg lg:mt-4 lg:max-h-none lg:overflow-hidden lg:absolute lg:left-0 lg:top-full lg:mt-4 lg:w-80 lg:shadow-2xl`}>
-              <div className='bg-blue-950 px-5 py-4 text-white'>
-                <p className='text-xs font-semibold uppercase tracking-widest text-orange-300'>{t('EYEPEK Support', 'EYEPEK सहायता')}</p>
-                <p className='mt-1 text-base font-bold'>{t('Guidance for your next step', 'आपके अगले कदम के लिए मार्गदर्शन')}</p>
-                <p className='mt-1 text-xs font-normal leading-relaxed text-blue-100'>{t('Explore learning, career and admission support.', 'पढ़ाई, करियर और प्रवेश संबंधी सहायता देखें।')}</p>
-              </div>
-              <div className='p-2'>
-                {guidanceLinks.map((item) => {
-                  const Icon = item.icon;
-                  return <a key={item.label} href={item.href} onClick={closeMenu} className='group flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 transition hover:border-orange-200 hover:bg-orange-50'><span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 transition group-hover:bg-orange-100 group-hover:text-orange-700'><Icon aria-hidden='true' className='h-4 w-4' /></span><span className='min-w-0'><span className='block text-sm font-semibold text-blue-950 group-hover:text-red-600'>{t(item.label, item.labelHi)}</span><span className='mt-0.5 block text-xs font-normal leading-relaxed text-slate-500'>{t(item.detail, item.detailHi)}</span></span></a>;
-                })}
-              </div>
-              <a href='/#audience' onClick={closeMenu} className='flex items-center justify-between border-t border-slate-100 px-5 py-3 text-sm font-bold text-orange-600 transition hover:bg-orange-50'>{t('Explore all guidance', 'सभी मार्गदर्शन देखें')} <span aria-hidden='true'>→</span></a>
-            </div>
-          </div>
-          <div className='relative w-full lg:w-auto'>
-            <button type='button' onClick={() => { setServicesOpen(!servicesOpen); setGuidanceOpen(false); setJourneyOpen(false); }} aria-expanded={servicesOpen} aria-controls='services-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#f3f7fb] px-4 py-3 text-left text-sm font-bold text-blue-950 transition hover:border-orange-300 hover:bg-[#fff4e8] hover:text-orange-700 lg:w-auto lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-2 lg:hover:bg-white'>
+            <button type='button' onClick={() => { setServicesOpen(!servicesOpen); setJourneyOpen(false); }} aria-expanded={servicesOpen} aria-controls='services-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:w-auto lg:px-3 lg:py-2'>
               {t('Services', 'सेवाएँ')} <FaChevronDown aria-hidden='true' className={`h-3 w-3 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
             </button>
-            <div id='services-dropdown' className={`${servicesOpen ? 'block' : 'hidden'} mt-2 max-h-56 min-w-64 overflow-y-auto rounded-xl border border-slate-100 bg-white py-2 shadow-lg lg:mt-3 lg:max-h-none lg:overflow-hidden lg:absolute lg:left-0 lg:top-full lg:mt-3 lg:w-72 lg:shadow-2xl`}>
-              {serviceLinks.map((service) => <Link key={service.to} to={service.to} onClick={closeMenu} className='mx-2 my-1 block rounded-lg border border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold text-blue-950 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700'>{t(service.label, service.labelHi)}</Link>)}
-              <a href='/#national-services' onClick={closeMenu} className='mx-2 my-1 block rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-bold text-orange-700 transition hover:bg-orange-100'>{t('All services on homepage', 'होमपेज पर सभी सेवाएँ')}</a>
+            <div id='services-dropdown' className={`${servicesOpen ? 'block' : 'hidden'} mt-2 max-h-[60vh] overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:max-h-none lg:w-72`}>
+              {serviceLinks.map(service => <Link key={service.to} to={service.to} onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 transition hover:bg-orange-50 hover:text-orange-700'>{t(service.label, service.labelHi)}</Link>)}
+              <Link to='/contact' onClick={closeMenu} className='mx-2 my-1 block rounded-lg bg-orange-50 px-4 py-3 text-sm font-bold text-orange-700'>{t('Ask about a service', 'सेवा के बारे में पूछें')} →</Link>
             </div>
           </div>
           <div className='relative w-full lg:w-auto'>
-            <button type='button' onClick={() => { setJourneyOpen(!journeyOpen); setGuidanceOpen(false); setServicesOpen(false); }} aria-expanded={journeyOpen} aria-controls='journey-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-sm font-bold transition duration-200 hover:bg-blue-100 hover:text-orange-700 lg:w-auto lg:px-3.5 lg:py-3 lg:text-[15px] lg:font-semibold lg:whitespace-nowrap lg:rounded-lg'>
+            <button type='button' onClick={() => { setJourneyOpen(!journeyOpen); setServicesOpen(false); }} aria-expanded={journeyOpen} aria-controls='resources-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:w-auto lg:px-3 lg:py-2'>
               {t('Resources', 'संसाधन')} <FaChevronDown aria-hidden='true' className={`h-3 w-3 transition-transform ${journeyOpen ? 'rotate-180' : ''}`} />
             </button>
-            <div id='journey-dropdown' className={`${journeyOpen ? 'block' : 'hidden'} mt-2 max-h-[55vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg lg:mt-4 lg:max-h-none lg:overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-4 lg:w-80`}>
-              <div className='bg-blue-950 px-5 py-4 text-white'>
-                <p className='text-xs font-semibold uppercase tracking-widest text-orange-300'>{t('Your future starts here', 'आपका भविष्य यहाँ से शुरू होता है')}</p>
-                <p className='mt-1 text-base font-bold'>{t('Resources for students', 'छात्रों के लिए संसाधन')}</p>
-                <p className='mt-1 text-xs font-normal leading-relaxed text-blue-100'>{t('Find your next step with EYEPEK.', 'EYEPEK के साथ अपना अगला कदम जानें।')}</p>
-              </div>
-              <div className='p-2'>
-                {journeyLinks.map((item) => {
-                  const Icon = item.icon;
-                  return <a key={item.label} href={item.href} onClick={closeMenu} className='group flex items-start gap-3 rounded-lg border border-slate-100 bg-[#f3f7fb] px-3 py-3 transition hover:border-orange-200 hover:bg-[#fff4e8]'><span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 transition group-hover:bg-orange-100 group-hover:text-orange-700'><Icon aria-hidden='true' className='h-4 w-4' /></span><span className='min-w-0'><span className='block text-sm font-semibold text-blue-950 group-hover:text-red-600'>{item.label}</span><span className='mt-0.5 block text-xs font-normal leading-relaxed text-slate-500'>{item.detail}</span></span></a>;
-                })}
-              </div>
-              <a href='/#admissions' onClick={closeMenu} className='flex items-center justify-between border-t border-slate-100 px-5 py-3 text-sm font-bold text-orange-600 transition hover:bg-orange-50'>{t('Contact EYEPEK', 'EYEPEK से संपर्क करें')} <span aria-hidden='true'>→</span></a>
+            <div id='resources-dropdown' className={`${journeyOpen ? 'block' : 'hidden'} mt-2 rounded-xl border border-slate-200 bg-white py-2 shadow-xl lg:absolute lg:right-0 lg:top-full lg:mt-2 lg:w-72`}>
+              <Link to='/guides' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Guides & useful information', 'गाइड और उपयोगी जानकारी')}</Link>
+              <Link to='/admission-checklist' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Admission checklist', 'प्रवेश चेकलिस्ट')}</Link>
+              <Link to='/course-finder' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Course & career finder', 'कोर्स और करियर खोजें')}</Link>
             </div>
           </div>
-          <Link to='/learning' onClick={closeMenu} className='rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-center text-sm font-extrabold text-blue-900 transition hover:bg-blue-100 lg:whitespace-nowrap'>{t('Online Learning', 'ऑनलाइन लर्निंग')}</Link>
-          <a href='/#admissions' onClick={closeMenu} className='mt-2 w-full rounded-xl border border-orange-500 bg-orange-500 px-6 py-3.5 text-center text-base font-extrabold text-white shadow-lg shadow-orange-500/30 transition duration-200 hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 lg:mt-0 lg:ml-2 lg:w-auto lg:px-6 lg:py-3 lg:text-lg'>{t('Admission', 'प्रवेश')}</a>
+          <Link to='/learning' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
+          <Link to='/contact' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('Contact', 'संपर्क')}</Link>
+          <Link to='/contact' onClick={closeMenu} className='w-full rounded-xl bg-orange-500 px-5 py-3 text-center text-sm font-extrabold text-white shadow-md transition hover:bg-orange-600 lg:ml-1 lg:w-auto'>{t('Get in touch', 'संपर्क करें')}</Link>
           <div className='pt-2 lg:hidden xl:block [&_a]:w-full [&_a]:justify-center'><InstallAppButton /></div>
         </nav>
       </div>
