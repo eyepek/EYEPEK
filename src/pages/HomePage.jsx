@@ -10,7 +10,7 @@ const highlights = [
     description: 'Whether it is education guidance, college documentation, IT help, or a business requirement, start by sharing what you are looking for.', descriptionHi: 'शिक्षा, कॉलेज के दस्तावेज़, आईटी या व्यवसाय—बताएँ कि आपको किस मदद की ज़रूरत है।',
     color: 'border-orange-500',
     accent: 'bg-orange-500',
-    href: '#student-support',
+    href: '#national-services',
     linkLabel: 'Explore our services', linkLabelHi: 'हमारी सेवाएँ देखें',
   },
   {
