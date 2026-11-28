@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { IoMdMenu } from 'react-icons/io';
 import { FaFacebookF, FaYoutube, FaChevronDown, FaPhone } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import InstallAppButton from './InstallAppButton';
 import { useLanguage } from '../LanguageContext';
 
@@ -15,6 +15,9 @@ const serviceLinks = [
 
 const NavBar = () => {
   const { language, setLanguage, t } = useLanguage();
+  const location = useLocation();
+  const isActive = (path) => location.pathname === path || (path !== '/' && location.pathname.startsWith(path));
+  const navClass = (path) => `rounded-xl px-4 py-3 text-sm font-semibold transition lg:px-3 lg:py-2 ${isActive(path) ? 'bg-blue-50 text-blue-800' : 'text-blue-950 hover:bg-blue-50 hover:text-blue-800'}`;
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -32,7 +35,7 @@ const NavBar = () => {
   };
 
   return (
-    <header className='sticky top-0 z-50 bg-white shadow-sm'>
+    <header className='sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-[0_8px_30px_rgba(16,43,78,0.06)] backdrop-blur-xl'>
       <div className={`${isScrolled ? 'hidden' : 'block'} border-b border-[#244a78] bg-[#123b72] px-4 text-white sm:px-6 md:px-10`}>
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 py-2 sm:flex-row sm:justify-between sm:gap-3'>
           <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Your Partner in Education & Institutional Support', 'शिक्षा और संस्थागत सहयोग का भरोसेमंद साथी')}</p>
@@ -61,8 +64,8 @@ const NavBar = () => {
           <IoMdMenu className='h-7 w-7' />
         </button>
         <nav id='primary-navigation' className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 top-full max-h-[calc(100dvh-76px)] w-full flex-col gap-1 overflow-y-auto border-t border-slate-100 bg-white px-4 py-4 font-semibold text-blue-950 shadow-xl sm:px-6 lg:max-h-none lg:overflow-visible lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-end lg:gap-2.5 xl:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:shadow-none`}>
-          <Link to='/' onClick={() => { closeMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className='rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-blue-950 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 lg:border-0 lg:bg-transparent lg:px-3.5 lg:py-3 lg:text-[15px] lg:font-semibold lg:whitespace-nowrap lg:rounded-lg lg:hover:bg-blue-50'>{t('Home', 'होम')}</Link>
-          <Link to='/about' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('About', 'हमारे बारे में')}</Link>
+          <Link to='/' onClick={() => { closeMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={navClass('/')}>{t('Home', 'होम')}</Link>
+          <Link to='/about' onClick={closeMenu} className={navClass('/about')}>{t('About', 'हमारे बारे में')}</Link>
           <div className='relative w-full lg:w-auto'>
             <button type='button' onClick={() => { setServicesOpen(!servicesOpen); setJourneyOpen(false); }} aria-expanded={servicesOpen} aria-controls='services-dropdown' className='inline-flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:w-auto lg:px-3 lg:py-2'>
               {t('Services', 'सेवाएँ')} <FaChevronDown aria-hidden='true' className={`h-3 w-3 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
@@ -82,8 +85,8 @@ const NavBar = () => {
               <Link to='/course-finder' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Course & career finder', 'कोर्स और करियर खोजें')}</Link>
             </div>
           </div>
-          <Link to='/learning' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
-          <Link to='/contact' onClick={closeMenu} className='rounded-xl px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 lg:px-3 lg:py-2'>{t('Contact', 'संपर्क')}</Link>
+          <Link to='/learning' onClick={closeMenu} className={navClass('/learning')}>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
+          <Link to='/contact' onClick={closeMenu} className={navClass('/contact')}>{t('Contact', 'संपर्क')}</Link>
           <Link to='/contact' onClick={closeMenu} className='w-full rounded-xl bg-orange-500 px-5 py-3 text-center text-sm font-extrabold text-white shadow-md transition hover:bg-orange-600 lg:ml-1 lg:w-auto'>{t('Get in touch', 'संपर्क करें')}</Link>
           <div className='pt-2 lg:hidden xl:block [&_a]:w-full [&_a]:justify-center'><InstallAppButton /></div>
         </nav>
