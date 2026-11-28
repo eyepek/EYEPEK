@@ -22,10 +22,10 @@ export default function ContactUs() {
       source: 'website-contact'
     };
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ ...payload, action: 'contact' })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Enquiry could not be saved.');
