@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import AdminDashboard from './AdminDashboard.jsx';
+import StudentDashboard from './StudentDashboard.jsx';
 import TutorDashboard from './TutorDashboard.jsx';
 import { BookOpen, GraduationCap, Building2, ShieldCheck, LogIn, UserPlus, LogOut, Loader2, LockKeyhole, Mail, User, AlertCircle, CheckCircle2, Users, Check, X, RefreshCw } from 'lucide-react';
 
@@ -122,6 +123,7 @@ export default function App() {
   const Icon = selectedRole.icon;
 
   if (user?.role === 'admin') return <AdminDashboard user={user} token={token} onLogout={logout} />;
+  if (user?.role === 'student') return <StudentDashboard user={user} onLogout={logout} />;
   if (user?.role === 'tutor') return <TutorDashboard user={user} token={token} onLogout={logout} />;
 
   if (user) return (
