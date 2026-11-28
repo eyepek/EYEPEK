@@ -41,7 +41,7 @@ export default function ContactUs() {
         `Support needed: ${payload.service || 'Not specified'}`,
         `Course of interest: ${payload.course || 'Not specified'}`,
         `Message: ${payload.message || 'None'}`
-      ].join('\\n');
+      ].join('\n');
       const url = `mailto:info.eyepek@gmail.com?subject=${encodeURIComponent('EYEPEK Support service enquiry')}&body=${encodeURIComponent(enquiry)}`;
       setEmailUrl(url);
       setStatus(hi
