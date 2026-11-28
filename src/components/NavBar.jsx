@@ -14,19 +14,19 @@ const serviceLinks = [
 ];
 
 const guidanceLinks = [
-  { label: 'Student Guidance', labelHi: 'छात्र मार्गदर्शन', detail: 'Plan your next education step', detailHi: 'पढ़ाई का अगला कदम तय करें', href: '/#learning', icon: FaGraduationCap },
-  { label: 'Career & Job Support', labelHi: 'करियर और नौकरी सहायता', detail: 'Explore skills and career options', detailHi: 'कौशल और करियर विकल्प जानें', href: '/#student-support', icon: FaUserTie },
-  { label: 'Courses & Learning', labelHi: 'कोर्स और सीखना', detail: 'Build knowledge and practical skills', detailHi: 'ज्ञान और व्यावहारिक कौशल बढ़ाएँ', href: '/#campus', icon: FaBookOpen },
-  { label: 'Computer Learning', labelHi: 'कंप्यूटर सीखना', detail: 'Get support with digital skills', detailHi: 'डिजिटल कौशल सीखने में मदद पाएँ', href: '/#student-support', icon: FaLaptopCode },
+  { label: 'Student Guidance', labelHi: 'छात्र मार्गदर्शन', detail: 'Plan your next education step', detailHi: 'पढ़ाई का अगला कदम तय करें', href: '/#audience', icon: FaGraduationCap },
+  { label: 'Career & Job Support', labelHi: 'करियर और नौकरी सहायता', detail: 'Explore skills and career options', detailHi: 'कौशल और करियर विकल्प जानें', href: '/#national-services', icon: FaUserTie },
+  { label: 'Courses & Learning', labelHi: 'कोर्स और सीखना', detail: 'Build knowledge and practical skills', detailHi: 'ज्ञान और व्यावहारिक कौशल बढ़ाएँ', href: '/#how-it-works', icon: FaBookOpen },
+  { label: 'Computer Learning', labelHi: 'कंप्यूटर सीखना', detail: 'Get support with digital skills', detailHi: 'डिजिटल कौशल सीखने में मदद पाएँ', href: '/#national-services', icon: FaLaptopCode },
   { label: 'Admission & Documentation', labelHi: 'प्रवेश और दस्तावेज़', detail: 'Get help understanding the process', detailHi: 'प्रक्रिया को समझने में सहायता पाएँ', href: '/#admissions', icon: FaClipboardCheck },
 ];
 
 const journeyLinks = [
-  { label: 'Explore Your Options', labelHi: 'अपने विकल्प जानें', detail: 'Discover learning and support pathways', detailHi: 'पढ़ाई और सहायता के रास्ते देखें', href: '/#learning', icon: FaRoute },
-  { label: 'Career', labelHi: 'करियर', detail: 'Explore career paths, skills and job guidance', detailHi: 'करियर, कौशल और नौकरी मार्गदर्शन देखें', href: '/#student-support', icon: FaBriefcase },
+  { label: 'Explore Your Options', labelHi: 'अपने विकल्प जानें', detail: 'Discover learning and support pathways', detailHi: 'पढ़ाई और सहायता के रास्ते देखें', href: '/#audience', icon: FaRoute },
+  { label: 'Career', labelHi: 'करियर', detail: 'Explore career paths, skills and job guidance', detailHi: 'करियर, कौशल और नौकरी मार्गदर्शन देखें', href: '/#national-services', icon: FaBriefcase },
   { label: 'Set Your Goals', labelHi: 'अपने लक्ष्य तय करें', detail: 'Choose a practical next step for your future', detailHi: 'अपने भविष्य का अगला कदम चुनें', href: '/#about', icon: FaBullseye },
   { label: 'Course & Admission Guidance', labelHi: 'कोर्स और प्रवेश मार्गदर्शन', detail: 'Ask about courses, admission steps and documents', detailHi: 'कोर्स, प्रवेश प्रक्रिया और दस्तावेज़ों के बारे में पूछें', href: '/#admissions', icon: FaRegCalendarCheck },
-  { label: 'Admissions, Affiliation & Documents Guide', labelHi: 'प्रवेश, संबद्धता और दस्तावेज़ मार्गदर्शन', detail: 'Understand each process in plain language', detailHi: 'हर प्रक्रिया को आसान भाषा में समझें', href: '/#support-guide', icon: FaClipboardCheck },
+  { label: 'Admissions, Affiliation & Documents Guide', labelHi: 'प्रवेश, संबद्धता और दस्तावेज़ मार्गदर्शन', detail: 'Understand each process in plain language', detailHi: 'हर प्रक्रिया को आसान भाषा में समझें', href: '/#service-roadmap', icon: FaClipboardCheck },
   { label: 'Free Admission Checklist', labelHi: 'निःशुल्क प्रवेश चेकलिस्ट', detail: 'Build and print your document checklist', detailHi: 'दस्तावेज़ सूची बनाएँ और प्रिंट करें', href: '/admission-checklist', icon: FaClipboardCheck },
   { label: 'Course & Career Finder', labelHi: 'कोर्स और करियर खोजें', detail: 'Explore courses that fit your interests', detailHi: 'अपनी रुचि के कोर्स जानें', href: '/course-finder', icon: FaGraduationCap },
 ];
@@ -99,7 +99,7 @@ const NavBar = () => {
                   return <a key={item.label} href={item.href} onClick={closeMenu} className='group flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 transition hover:border-orange-200 hover:bg-orange-50'><span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 transition group-hover:bg-orange-100 group-hover:text-orange-700'><Icon aria-hidden='true' className='h-4 w-4' /></span><span className='min-w-0'><span className='block text-sm font-semibold text-blue-950 group-hover:text-red-600'>{t(item.label, item.labelHi)}</span><span className='mt-0.5 block text-xs font-normal leading-relaxed text-slate-500'>{t(item.detail, item.detailHi)}</span></span></a>;
                 })}
               </div>
-              <a href='/#learning' onClick={closeMenu} className='flex items-center justify-between border-t border-slate-100 px-5 py-3 text-sm font-bold text-orange-600 transition hover:bg-orange-50'>{t('Explore all guidance', 'सभी मार्गदर्शन देखें')} <span aria-hidden='true'>→</span></a>
+              <a href='/#audience' onClick={closeMenu} className='flex items-center justify-between border-t border-slate-100 px-5 py-3 text-sm font-bold text-orange-600 transition hover:bg-orange-50'>{t('Explore all guidance', 'सभी मार्गदर्शन देखें')} <span aria-hidden='true'>→</span></a>
             </div>
           </div>
           <div className='relative w-full lg:w-auto'>
@@ -108,7 +108,7 @@ const NavBar = () => {
             </button>
             <div id='services-dropdown' className={`${servicesOpen ? 'block' : 'hidden'} mt-2 max-h-56 min-w-64 overflow-y-auto rounded-xl border border-slate-100 bg-white py-2 shadow-lg lg:mt-3 lg:max-h-none lg:overflow-hidden lg:absolute lg:left-0 lg:top-full lg:mt-3 lg:w-72 lg:shadow-2xl`}>
               {serviceLinks.map((service) => <Link key={service.to} to={service.to} onClick={closeMenu} className='mx-2 my-1 block rounded-lg border border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold text-blue-950 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700'>{t(service.label, service.labelHi)}</Link>)}
-              <a href='/#student-support' onClick={closeMenu} className='mx-2 my-1 block rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-bold text-orange-700 transition hover:bg-orange-100'>{t('All services on homepage', 'होमपेज पर सभी सेवाएँ')}</a>
+              <a href='/#national-services' onClick={closeMenu} className='mx-2 my-1 block rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-bold text-orange-700 transition hover:bg-orange-100'>{t('All services on homepage', 'होमपेज पर सभी सेवाएँ')}</a>
             </div>
           </div>
           <div className='relative w-full lg:w-auto'>
