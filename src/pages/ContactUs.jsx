@@ -8,11 +8,15 @@ export default function ContactUs() {
   const t = (english, hindi) => hi ? hindi : english;
   const [form, setForm] = useState(() => ({ name: '', phone: '', service: new URLSearchParams(window.location.search).get('service') || '', course: new URLSearchParams(window.location.search).get('course') || '', message: '' }));
   const [status, setStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailUrl, setEmailUrl] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setStatus(hi ? 'आपकी पूछताछ सुरक्षित रूप से भेजी जा रही है…' : 'Submitting your enquiry securely…');
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setEmailUrl('');
+    setStatus(hi ? 'आपकी पूछताछ भेजी जा रही है…' : 'Sending your enquiry…');
     const payload = {
       name: form.name.trim(),
       phone: form.phone.trim(),
@@ -47,6 +51,8 @@ export default function ContactUs() {
       setStatus(hi
         ? 'अभी enquiry database में save नहीं हो सकी। आप नीचे दिए Email या WhatsApp विकल्प से भेज सकते हैं।'
         : 'The enquiry could not be saved right now. Please use the Email or WhatsApp option below.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -63,9 +69,9 @@ export default function ContactUs() {
   };
 
   return (
-    <main className='min-h-[70vh] bg-slate-50 px-6 py-16 md:px-10 md:py-20'>
-      <div className='mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]'>
-        <section className='rounded-2xl bg-blue-950 p-8 text-white md:p-10'>
+    <main className='relative min-h-[70vh] overflow-hidden bg-[linear-gradient(180deg,#f5f9ff_0%,#ffffff_48%,#f8fafc_100%)] px-5 py-12 sm:px-6 md:px-10 md:py-16'>
+      <div className='mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8'>
+        <section className='relative overflow-hidden rounded-[1.75rem] bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,.38),transparent_38%),linear-gradient(145deg,#071a33,#174b88)] p-7 text-white shadow-[0_24px_60px_rgba(16,43,78,.18)] md:p-10'>
           <p className='text-sm font-bold uppercase tracking-[0.2em] text-orange-300'>{t("Contact & service enquiries","संपर्क और सेवा पूछताछ")}</p>
           <h1 className='mt-4 text-3xl font-extrabold md:text-4xl'>{t("Take the next step with the EYEPEK Team.","EYEPEK Team के साथ अगला कदम बढ़ाएँ।")}</h1>
           <p className='mt-5 leading-7 text-blue-100'>{t("Tell us whether you need student guidance, college documentation, IT support or home services. We will review your enquiry and help clarify the next practical step.","बताएँ कि आपको विद्यार्थी मार्गदर्शन, कॉलेज दस्तावेज़, IT सहायता या घरेलू सेवाओं में मदद चाहिए। हम आपकी पूछताछ देखकर अगला व्यावहारिक कदम स्पष्ट करने में मदद करेंगे।")}</p>
@@ -73,9 +79,9 @@ export default function ContactUs() {
           <p className='mt-6 text-sm text-blue-100'>{t("Our team can help you understand course information and identify what to confirm directly with the relevant institution.","हमारी टीम कोर्स की जानकारी समझने और संबंधित संस्थान से किन बातों की पुष्टि करनी है, यह जानने में मदद कर सकती है।")}</p>
         </section>
 
-        <section className='rounded-2xl bg-white p-8 shadow-sm md:p-10'>
+        <section className='rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_rgba(16,43,78,.07)] sm:p-8 md:p-10'>
           <h2 className='text-2xl font-bold text-blue-950'>{t("Send an enquiry","पूछताछ भेजें")}</h2>
-          <p className='mt-2 text-slate-600'>{t("Choose the service area and share a few details. Your enquiry is securely submitted to EYEPEK. If the service is temporarily unavailable, email and WhatsApp remain available.","सेवा चुनें और कुछ जानकारी दें। आपकी पूछताछ EYEPEK को सुरक्षित रूप से भेजी जाएगी। सेवा उपलब्ध न होने पर ईमेल और WhatsApp विकल्प भी हैं।")}</p>
+          <p className='mt-2 text-slate-600'>{t("Choose a service, share your details and our team will review your request. You can also contact us directly on WhatsApp.","सेवा चुनें, अपनी जानकारी दें और हमारी टीम आपकी पूछताछ देखेगी। आप सीधे WhatsApp पर भी संपर्क कर सकते हैं।")}</p>
           <form className='mt-7 space-y-5' onSubmit={handleSubmit}>
             <div className='grid gap-5 sm:grid-cols-2'>
               <label className='block text-sm font-semibold text-slate-700'>{t("Your name","आपका नाम")}
@@ -95,8 +101,8 @@ export default function ContactUs() {
               <textarea rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("What would you like to know?","आप क्या जानना चाहते हैं?")} />
             </label>
             <div className='flex flex-wrap gap-3'>
-              <button type='submit' className='rounded-md bg-blue-800 px-6 py-3 font-bold text-white transition hover:bg-blue-900'>{t("Send enquiry by email","ईमेल से पूछताछ भेजें")}</button>
-              <button type='button' onClick={handleWhatsApp} className='rounded-md bg-emerald-600 px-6 py-3 font-bold text-white transition hover:bg-emerald-700'>{t("Continue on WhatsApp","WhatsApp पर जारी रखें")}</button>
+              <button type='submit' disabled={isSubmitting} className='rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] disabled:cursor-not-allowed disabled:opacity-60'>{isSubmitting ? t('Sending…','भेजा जा रहा है…') : t('Submit enquiry','पूछताछ भेजें')}</button>
+              <button type='button' onClick={handleWhatsApp} className='rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3.5 font-bold text-emerald-800 transition hover:bg-emerald-100'>{t("Continue on WhatsApp","WhatsApp पर जारी रखें")}</button>
             </div>
             <p className='text-xs text-slate-500'>{t("WhatsApp opens a draft for you to review and send.","WhatsApp पर संदेश का ड्राफ़्ट खुलेगा; भेजने से पहले उसे जाँच लें।")}</p>
             {status && <p role='status' className='rounded-md bg-blue-50 p-4 text-sm leading-6 text-blue-950'>{status} <a href={emailUrl} className='ml-1 font-bold underline'>Open email</a></p>}
