@@ -6,7 +6,7 @@ const Footer = () => {
   const { t } = useLanguage();
 
   const exploreLinks = [
-    { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/#about' },
+    { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/about' },
     { label: 'Education Services', labelHi: 'शिक्षा सेवाएँ', href: '/services/education' },
     { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
     { label: 'College & AICTE Support', labelHi: 'कॉलेज और AICTE सहायता', href: '/services/business-support' },
