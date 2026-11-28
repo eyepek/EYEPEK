@@ -8,7 +8,8 @@ const json = (res,status,body) => res.status(status).json(body);
 
 export default async function handler(req,res) {
   if (req.method !== 'POST') { res.setHeader('Allow','POST'); return json(res,405,{error:'Method not allowed'}); }
-  if (!process.env.JWT_SECRET) return json(res,503,{error:'Authentication is not configured'});
+  if (!process.env.JWT_SECRET) return json(res,503,{error:'Admin sign-in is not configured: JWT_SECRET is missing in Vercel environment variables.'});
+  if (!process.env.DATABASE_URL) return json(res,503,{error:'Admin sign-in is not connected: DATABASE_URL is missing in Vercel environment variables.'});
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = req.body?.password;
@@ -29,7 +30,11 @@ export default async function handler(req,res) {
     return json(res,200,{ok:true,token,user:{id:user.id,fullName:user.full_name,email:user.email,role:user.role,status:user.status}});
   } catch (error) {
     console.error('Learning login failed:',error?.code || 'unknown');
-    if (error?.code === 'ER_NO_SUCH_TABLE') return json(res,503,{error:'Database tables are not installed yet'});
-    return json(res,500,{error:'Login could not be completed'});
+    if (error?.code === 'ER_NO_SUCH_TABLE') return json(res,503,{error:'Learning database tables are missing. Run database/learning-schema.sql in your MySQL database.'});
+    if (error?.code === 'ER_ACCESS_DENIED_ERROR') return json(res,503,{error:'Database login was rejected. Check the DATABASE_URL username and password in Vercel.'});
+    if (error?.code === 'ENOTFOUND' || error?.code === 'ECONNREFUSED' || error?.code === 'ETIMEDOUT') return json(res,503,{error:'Learning database is unreachable. Check the database host, network access and whether the database is active.'});
+    if (error?.code === 'ER_BAD_DB_ERROR') return json(res,503,{error:'The database named in DATABASE_URL was not found. Check its database name.'});
+    if (error?.message === 'DATABASE_URL is not configured') return json(res,503,{error:'DATABASE_URL is missing in Vercel environment variables.'});
+    return json(res,500,{error:'Sign-in service encountered an unexpected server error. Please try again later.'});
   }
 }
