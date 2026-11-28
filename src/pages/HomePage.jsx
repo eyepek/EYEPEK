@@ -105,25 +105,26 @@ const HomePage = () => {
             <span className='h-2 w-2 rounded-full bg-[#ffb84d] shadow-[0_0_12px_rgba(255,184,77,0.9)]' />
             {t('Education · Online Tutoring · Institutional Support · Technology', 'शिक्षा · ऑनलाइन ट्यूटरिंग · संस्थागत सहयोग · तकनीक')}
           </div>
-          <h1 className='max-w-[650px] text-[2.15rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.5rem] lg:text-[2.8rem]'>
-            {hi ? <>प्रवेश मार्गदर्शन, कॉलेज संबद्धता और <span className='text-[#ffb84d]'>प्रैक्टिकल IT समाधान</span> — सब एक ही जगह।</> : <>Admission Guidance, <span className='text-[#ffb84d]'>College Affiliation</span> & Practical IT Solutions — All in One Place.</>}
+          <h1 className='max-w-[680px] text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-white sm:text-[2.8rem] lg:text-[3.35rem]'>
+            {hi ? <>शिक्षा में आपका अगला कदम, <span className='text-[#ffb84d]'>EYEPEK के साथ।</span></> : <>Your Next Step in <span className='text-[#ffb84d]'>Education & Technology</span> Starts Here.</>}
           </h1>
           <p className='mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg'>
-            {t('EYEPEK brings online tutoring enquiries, student guidance, institutional documentation support and dependable technology services together — with clear communication and practical next steps.', 'EYEPEK ऑनलाइन ट्यूटरिंग पूछताछ, विद्यार्थी मार्गदर्शन, संस्थागत दस्तावेज़ सहायता और भरोसेमंद तकनीकी सेवाएँ एक साथ उपलब्ध कराता है—स्पष्ट जानकारी और व्यावहारिक अगले कदमों के साथ।')}
+            {t('Get clear course and admission guidance, online tutoring enquiries, college documentation support and practical IT solutions — with one team and a clear way forward.', 'कोर्स और प्रवेश मार्गदर्शन, ऑनलाइन ट्यूटरिंग, कॉलेज दस्तावेज़ सहायता और व्यावहारिक IT समाधान — एक ही टीम से, स्पष्ट अगले कदमों के साथ।')}
           </p>
           <div className='mt-8 flex flex-wrap gap-3'>
-            <a href='/services/education' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#10233e] shadow-xl shadow-orange-950/25 transition hover:-translate-y-0.5 hover:bg-[#ffc15c] sm:text-base'>{t('Explore our services', 'हमारी सेवाएँ देखें')} <FaArrowRight aria-hidden='true' /></a>
-            <a href='/contact' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-white/30 bg-white/[0.06] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/60 hover:bg-white/10 sm:text-base'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')}</a>
+            <a href='/services/education' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#10233e] shadow-xl shadow-orange-950/25 transition hover:-translate-y-0.5 hover:bg-[#ffc15c] sm:text-base'>{t('Explore services', 'सेवाएँ देखें')} <FaArrowRight aria-hidden='true' /></a>
+            <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-white/40 bg-white/[0.08] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/70 hover:bg-white/15 sm:text-base'>{t('Get admission guidance', 'प्रवेश मार्गदर्शन पाएँ')}</a>
+            <a href='https://wa.me/917004374250?text=Hello%20EYEPEK%2C%20I%20would%20like%20to%20make%20an%20enquiry.' target='_blank' rel='noreferrer' className='inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-emerald-300/50 bg-emerald-500/15 px-5 py-4 text-sm font-bold text-white transition hover:bg-emerald-500/25 sm:text-base'>{t('WhatsApp us', 'WhatsApp करें')}</a>
           </div>
           <div className='mt-9 grid max-w-xl grid-cols-3 border-t border-white/15 pt-6'>
-            {[[t('Students', 'विद्यार्थी'),t('Guidance', 'मार्गदर्शन')],[t('Institutions', 'संस्थान'),t('Documentation', 'दस्तावेज़')],[t('Homes & offices', 'घर और दफ़्तर'),t('IT support', 'IT सहायता')]].map(([top,bottom],i) => <div key={top} className={i===1?'border-x border-white/15 px-3 sm:px-5':'px-1 sm:px-3'}><span className='block text-sm font-extrabold text-white sm:text-base'>{top}</span><span className='mt-1 block text-xs text-blue-200 sm:text-sm'>{bottom}</span></div>)}
+            {[[t('Students', 'विद्यार्थी'),t('Course guidance', 'कोर्स मार्गदर्शन')],[t('Colleges', 'कॉलेज'),t('Document support', 'दस्तावेज़ सहायता')],[t('Homes & offices', 'घर और दफ़्तर'),t('IT solutions', 'IT समाधान')]].map(([top,bottom],i) => <div key={top} className={i===1?'border-x border-white/15 px-3 sm:px-5':'px-1 sm:px-3'}><span className='block text-sm font-extrabold text-white sm:text-base'>{top}</span><span className='mt-1 block text-xs text-blue-200 sm:text-sm'>{bottom}</span></div>)}
           </div>
         </div>
         <div className='relative mx-auto w-full max-w-xl md:pl-3'>
           <div className='absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#f5a623]/70 via-blue-500/60 to-cyan-300/50 opacity-80 blur-xl' aria-hidden='true' />
           <div className='relative rounded-[1.8rem] border border-white/20 bg-white/10 p-2 shadow-2xl shadow-black/30 backdrop-blur-sm'>
             <div className='relative overflow-hidden rounded-[1.35rem]'>
-              <img src='/images/students-campus.jpg' alt={t('Students learning together on a campus', 'कैंपस में साथ पढ़ते विद्यार्थी')} className='h-[330px] w-full object-cover sm:h-[440px]' />
+              <img src='/images/students-campus.jpg' alt={t('Students collaborating around a laptop in a modern campus learning space', 'आधुनिक कैंपस में लैपटॉप के साथ मिलकर पढ़ते विद्यार्थी')} className='h-[330px] w-full object-cover sm:h-[440px]' width='1200' height='800' fetchPriority='high' decoding='async' />
               <div className='absolute inset-0 bg-gradient-to-t from-[#071a33]/90 via-[#071a33]/10 to-transparent' />
               <div className='absolute inset-x-0 bottom-0 p-6 sm:p-8'>
                 <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffca76]'>{t('Learn · Connect · Grow', 'सीखें · जुड़ें · आगे बढ़ें')}</p>
