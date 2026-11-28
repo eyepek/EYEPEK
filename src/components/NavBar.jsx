@@ -13,24 +13,6 @@ const serviceLinks = [
   { label: 'Business & Institution Support', labelHi: 'कॉलेज और संस्थान सहायता', to: '/services/business-support' },
 ];
 
-const guidanceLinks = [
-  { label: 'Student Guidance', labelHi: 'छात्र मार्गदर्शन', detail: 'Plan your next education step', detailHi: 'पढ़ाई का अगला कदम तय करें', href: '/#audience', icon: FaGraduationCap },
-  { label: 'Career & Job Support', labelHi: 'करियर और नौकरी सहायता', detail: 'Explore skills and career options', detailHi: 'कौशल और करियर विकल्प जानें', href: '/#national-services', icon: FaUserTie },
-  { label: 'Courses & Learning', labelHi: 'कोर्स और सीखना', detail: 'Build knowledge and practical skills', detailHi: 'ज्ञान और व्यावहारिक कौशल बढ़ाएँ', href: '/#how-it-works', icon: FaBookOpen },
-  { label: 'Computer Learning', labelHi: 'कंप्यूटर सीखना', detail: 'Get support with digital skills', detailHi: 'डिजिटल कौशल सीखने में मदद पाएँ', href: '/#national-services', icon: FaLaptopCode },
-  { label: 'Admission & Documentation', labelHi: 'प्रवेश और दस्तावेज़', detail: 'Get help understanding the process', detailHi: 'प्रक्रिया को समझने में सहायता पाएँ', href: '/#admissions', icon: FaClipboardCheck },
-];
-
-const journeyLinks = [
-  { label: 'Explore Your Options', labelHi: 'अपने विकल्प जानें', detail: 'Discover learning and support pathways', detailHi: 'पढ़ाई और सहायता के रास्ते देखें', href: '/#audience', icon: FaRoute },
-  { label: 'Career', labelHi: 'करियर', detail: 'Explore career paths, skills and job guidance', detailHi: 'करियर, कौशल और नौकरी मार्गदर्शन देखें', href: '/#national-services', icon: FaBriefcase },
-  { label: 'Set Your Goals', labelHi: 'अपने लक्ष्य तय करें', detail: 'Choose a practical next step for your future', detailHi: 'अपने भविष्य का अगला कदम चुनें', href: '/#about', icon: FaBullseye },
-  { label: 'Course & Admission Guidance', labelHi: 'कोर्स और प्रवेश मार्गदर्शन', detail: 'Ask about courses, admission steps and documents', detailHi: 'कोर्स, प्रवेश प्रक्रिया और दस्तावेज़ों के बारे में पूछें', href: '/#admissions', icon: FaRegCalendarCheck },
-  { label: 'Admissions, Affiliation & Documents Guide', labelHi: 'प्रवेश, संबद्धता और दस्तावेज़ मार्गदर्शन', detail: 'Understand each process in plain language', detailHi: 'हर प्रक्रिया को आसान भाषा में समझें', href: '/#service-roadmap', icon: FaClipboardCheck },
-  { label: 'Free Admission Checklist', labelHi: 'निःशुल्क प्रवेश चेकलिस्ट', detail: 'Build and print your document checklist', detailHi: 'दस्तावेज़ सूची बनाएँ और प्रिंट करें', href: '/admission-checklist', icon: FaClipboardCheck },
-  { label: 'Course & Career Finder', labelHi: 'कोर्स और करियर खोजें', detail: 'Explore courses that fit your interests', detailHi: 'अपनी रुचि के कोर्स जानें', href: '/course-finder', icon: FaGraduationCap },
-];
-
 const NavBar = () => {
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
