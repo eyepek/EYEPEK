@@ -12,6 +12,7 @@ import AdmissionChecklist from './pages/AdmissionChecklist'
 import CourseFinder from './pages/CourseFinder'
 import { LanguageProvider } from './LanguageContext'
 import AIChatWidget from './components/AIChatWidget'
+import QuickActions from './components/QuickActions'
 import { useLocation } from 'react-router-dom'
 import LearningPlatform from './pages/LearningPlatform'
 
@@ -37,6 +38,7 @@ const App = () => {
      </Routes>
      <Footer/>
      <AIChatWidget/>
+     <QuickActions/>
     </div>
     </LanguageProvider>
   )
