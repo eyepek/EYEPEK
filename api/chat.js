@@ -6,6 +6,18 @@ const MODEL = 'gemini-3.5-flash-lite';
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
+  // Preserve the database health endpoint without a separate serverless function.
+  if (req.method === 'GET' && req.query?.health === 'db') {
+    if (!process.env.DATABASE_URL) return res.status(503).json({ ok: false, database: 'not_configured' });
+    try {
+      const [rows] = await getDb().query('SELECT 1 AS connected');
+      return res.status(200).json({ ok: true, database: rows?.[0]?.connected === 1 ? 'connected' : 'unknown' });
+    } catch (error) {
+      console.error('Database health check failed:', error?.code || error?.message || 'unknown');
+      return res.status(503).json({ ok: false, database: 'unavailable' });
+    }
+  }
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
