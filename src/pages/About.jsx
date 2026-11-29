@@ -43,14 +43,14 @@ const serviceGroups = [
 
 const About = () => (
   <main className='min-h-screen bg-white text-slate-800'>
-    <section className='bg-[#102b4e] px-5 py-16 text-white sm:px-8 md:py-20'>
-      <div className='mx-auto max-w-6xl'>
-        <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffbd59]'>About EYEPEK</p>
+    <section className='relative isolate overflow-hidden bg-[#f2f7ff] px-5 py-16 text-[#102b4e] sm:px-8 md:py-20'>
+      <div className='absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-blue-200/60 blur-3xl' aria-hidden='true' />\n      <div className='mx-auto max-w-6xl'>
+        <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#df8914]'>About EYEPEK</p>
         <h1 className='mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl'>Education guidance, institutional documentation and practical technology support.</h1>
-        <p className='mt-6 max-w-4xl text-base leading-8 text-blue-100 sm:text-lg'>EYEPEK is an Education & Technology Services platform that helps students, educational institutions, households and businesses understand their requirements and take practical next steps. We bring course and admission guidance, college affiliation and compliance documentation support, and IT services together in one place.</p>
+        <p className='mt-6 max-w-4xl text-base leading-8 text-slate-600 sm:text-lg'>EYEPEK is an Education & Technology Services platform that helps students, educational institutions, households and businesses understand their requirements and take practical next steps. We bring course and admission guidance, college affiliation and compliance documentation support, and IT services together in one place.</p>
         <div className='mt-8 flex flex-wrap gap-3'>
           <Link to='/contact' className='rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e]'>Contact EYEPEK</Link>
-          <Link to='/services/education' className='rounded-xl border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10'>Explore services</Link>
+          <Link to='/services/education' className='rounded-xl border border border-blue-200 bg-white px-6 py-3.5 font-bold text-[#183f78] shadow-sm transition hover:border-blue-400 hover:bg-blue-50'>Explore services</Link>
         </div>
       </div>
     </section>
