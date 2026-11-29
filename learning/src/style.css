@@ -220,3 +220,18 @@
 @media(max-width:760px){.learning-app.learning-auth{padding:12px!important}.learning-auth .auth-card{grid-template-columns:1fr!important;border-radius:18px!important}.learning-auth .auth-brand{min-height:0!important;padding:25px!important}.learning-auth .auth-brand .brand{margin-bottom:22px!important}.learning-auth .auth-brand h1{font-size:30px!important}.learning-auth .auth-panel{padding:25px!important}.learning-auth .auth-panel h2{font-size:23px!important}}
 @media(max-width:560px){.student-topbar{padding:0 14px}.student-brand small{letter-spacing:1px}.student-logout{padding:8px 10px}.student-action-card{min-height:0}.admin-main{padding:18px 13px}.admin-topbar{align-items:flex-start}.admin-top-right{gap:7px}.admin-user-chip{display:none}}
 @media(prefers-reduced-motion:reduce){.learning-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Advanced multi-role registration form */
+.learning-auth .registration-section-title{margin:18px 0 0;padding:13px 14px;border:1px solid #e3ebf5;border-radius:12px;background:linear-gradient(100deg,#f3f8ff,#fff8ef);color:#194a7d;font:800 12px Manrope;letter-spacing:.5px}
+.learning-auth .registration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;margin:0 0 5px}
+.learning-auth .registration-field{display:grid;gap:7px;min-width:0}
+.learning-auth .registration-field.full{grid-column:1/-1}
+.learning-auth .registration-field input,.learning-auth .registration-field select,.learning-auth .registration-field textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #dce5ef;border-radius:10px;padding:12px 13px;background:#fff;color:#17365d;font:inherit;font-size:13px}
+.learning-auth .registration-field textarea{line-height:1.6}
+.admin-profile-details{margin-top:12px;padding:11px 13px;border:1px solid #e3eaf3;border-radius:10px;background:#f8fbff}
+.admin-profile-details summary{cursor:pointer;color:#1769d2;font-size:12px;font-weight:800}
+.admin-profile-details>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 15px;margin-top:10px}
+.admin-profile-details p{margin:3px 0;color:#61748d;font-size:11px;overflow-wrap:anywhere}
+.admin-profile-details p b{color:#244667}
+@media(max-width:560px){.learning-auth .registration-fields{grid-template-columns:1fr}.learning-auth .registration-field.full{grid-column:auto}.admin-profile-details>div{grid-template-columns:1fr}}
