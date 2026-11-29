@@ -195,3 +195,28 @@
 @media(max-width:980px){.student-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-hero{padding:32px}.student-hero-art{transform:scale(.85)}}
 @media(max-width:650px){.student-topbar{height:66px;padding:0 15px}.student-secure{display:none}.student-main{padding:20px 14px}.student-hero{grid-template-columns:1fr;padding:25px 22px;border-radius:18px}.student-hero-art{display:none}.student-hero h1{font-size:30px}.student-hero p{font-size:12px}.student-welcome-row{align-items:start;flex-direction:column;margin:25px 0 14px}.student-welcome-row h2{font-size:20px}.student-profile-chip{width:100%;max-width:none}.student-action-grid{grid-template-columns:1fr;gap:10px}.student-action-card{min-height:0;padding:17px}.student-action-card p{min-height:0}.student-status-panel{align-items:flex-start;padding:15px;flex-wrap:wrap}.student-status-tag{margin-left:56px}.student-footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.student-action-card{transition:none}}
+
+
+/* EYEPEK Learning — premium responsive polish */
+.learning-app.learning-auth{min-height:100svh!important;padding:clamp(18px,4vw,48px)!important;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 32%),linear-gradient(135deg,#f4f8ff 0%,#fff 52%,#fff6ec 100%)!important}
+.learning-auth .auth-card{width:min(100%,1080px)!important;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;border:1px solid #e4ebf5!important;border-radius:26px!important;box-shadow:0 28px 90px #12345d1c!important}
+.learning-auth .auth-brand{min-height:610px!important;padding:clamp(30px,5vw,62px)!important;background:linear-gradient(145deg,#0d2b50 0%,#14569c 68%,#217bd1 100%)!important;position:relative;isolation:isolate}
+.learning-auth .auth-brand:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;border:1px solid #ffffff24;border-radius:50%;right:-120px;bottom:-145px;box-shadow:0 0 0 34px #ffffff09,0 0 0 70px #ffffff07}
+.learning-auth .auth-panel{padding:clamp(28px,5vw,58px)!important;display:flex;flex-direction:column;justify-content:center}
+.learning-auth .auth-panel h2{letter-spacing:-.7px}
+.learning-auth .auth-panel input:focus,.learning-auth .auth-panel textarea:focus{border-color:#1769d2!important;box-shadow:0 0 0 3px #1769d21a;outline:0}
+.learning-auth .auth-panel button[type=submit]{min-height:48px;box-shadow:0 9px 20px #1769d230;transition:transform .18s,box-shadow .18s}
+.learning-auth .auth-panel button[type=submit]:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 13px 24px #1769d238}
+.learning-auth .auth-panel button:focus-visible,.learning-app button:focus-visible,.learning-app a:focus-visible{outline:3px solid #f3a34d!important;outline-offset:3px}
+.learning-auth .auth-panel button[type=button]{min-height:66px}
+.student-portal{background:linear-gradient(180deg,#f5f8fd 0%,#fff 100%)}
+.student-topbar{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid #e7edf5}
+.student-hero{box-shadow:0 18px 44px #12345d18}
+.student-action-card{display:flex;flex-direction:column}
+.student-action-card>a{margin-top:auto;padding-top:18px}
+.learning-app .admin-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.learning-app input,.learning-app select,.learning-app textarea{max-width:100%}
+.learning-app button:disabled{cursor:not-allowed;opacity:.58}
+@media(max-width:760px){.learning-app.learning-auth{padding:12px!important}.learning-auth .auth-card{grid-template-columns:1fr!important;border-radius:18px!important}.learning-auth .auth-brand{min-height:0!important;padding:25px!important}.learning-auth .auth-brand .brand{margin-bottom:22px!important}.learning-auth .auth-brand h1{font-size:30px!important}.learning-auth .auth-panel{padding:25px!important}.learning-auth .auth-panel h2{font-size:23px!important}}
+@media(max-width:560px){.student-topbar{padding:0 14px}.student-brand small{letter-spacing:1px}.student-logout{padding:8px 10px}.student-action-card{min-height:0}.admin-main{padding:18px 13px}.admin-topbar{align-items:flex-start}.admin-top-right{gap:7px}.admin-user-chip{display:none}}
+@media(prefers-reduced-motion:reduce){.learning-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
