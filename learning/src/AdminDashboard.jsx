@@ -14,6 +14,7 @@ const navItems = [
   { id: 'tutor-permissions', label: 'Tutor permissions', icon: ShieldCheck, group: 'Management' },
   { id: 'subjects', label: 'Subjects', icon: BookOpen, group: 'Management' },
   { id: 'courses', label: 'Courses', icon: GraduationCap, group: 'Management' },
+  { id: 'session-requests', label: 'Session requests', icon: CalendarDays, group: 'Operations' },
   { id: 'bookings', label: 'Bookings', icon: CalendarDays, group: 'Operations' },
   { id: 'sessions', label: 'Live sessions', icon: Video, group: 'Operations' },
   { id: 'assignments', label: 'Assignments', icon: ClipboardList, group: 'Academic' },
@@ -52,6 +53,7 @@ export default function AdminDashboard({ user, token, onLogout }) {
   const [search, setSearch] = useState('');
   const [paymentFilter, setPaymentFilter] = useState('all');
   const [sessionLinks, setSessionLinks] = useState({});
+  const [sessionRequests,setSessionRequests]=useState([]); const [approvedTutors,setApprovedTutors]=useState([]); const [requestTutors,setRequestTutors]=useState({}); const [requestLinks,setRequestLinks]=useState({});
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -93,7 +95,8 @@ export default function AdminDashboard({ user, token, onLogout }) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not load approval requests');
         setRows(data.users || []);
-      } else if (tab === 'settings') {
+      } else if (tab === 'session-requests') { const r=await fetch('/api/learning/session-requests',{headers:{Authorization:'Bearer '+token}}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Could not load session requests'); setSessionRequests(d.requests||[]); setApprovedTutors(d.tutors||[]); setRows([]); }
+      else if (tab === 'settings') {
         const data = await api('settings');
         setSettings({ ...defaults, ...(data.settings || {}) });
       } else {
@@ -108,6 +111,9 @@ export default function AdminDashboard({ user, token, onLogout }) {
     if (activeTab === 'dashboard') loadOverview();
     else loadResource(activeTab);
   }, [activeTab, loadOverview, loadResource]);
+
+  async function assignSessionRequest(id){ await act('Tutor assigned and session scheduled.',async()=>{const r=await fetch('/api/learning/session-requests',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,action:'assign',tutorId:requestTutors[id],classroomUrl:requestLinks[id]})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not assign tutor');}); }
+  async function rejectSessionRequest(id){ await act('Request rejected.',async()=>{const r=await fetch('/api/learning/session-requests',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({id,action:'reject'})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not reject request');}); }
 
   async function refresh({ clearNotice = true } = {}) {
     if (clearNotice) setNotice('');
@@ -250,6 +256,7 @@ export default function AdminDashboard({ user, token, onLogout }) {
         <div className="admin-notice-card"><Activity size={18}/><div><b>Admin safety notice</b><p>Admin accounts are protected from user-management actions. Payment records are read-only; payment capture and refunds must be handled through the payment provider.</p></div></div>
       </div> : <div className="admin-content">
         <div className="admin-toolbar"><div><span>{activeTab.toUpperCase()} MANAGEMENT</span><p>Manage and review EYEPEK Learning records.</p></div><div className="admin-toolbar-actions">{activeTab === 'payments' && <select className="admin-select" value={paymentFilter} onChange={e=>setPaymentFilter(e.target.value)}><option value="all">All payment statuses</option><option value="paid">Paid</option><option value="created">Created / Pending</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select>}<div className="admin-search"><Search size={15}/><input placeholder="Search records…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div></div>
+        {activeTab === 'session-requests' && <div className="admin-records">{sessionRequests.length===0?<div className="admin-empty">No session requests received yet.</div>:sessionRequests.map(r=><article className="admin-record" key={r.id}><div className="admin-record-main"><div><span className="admin-role">Request #{r.id} • {r.status}</span><h3>{r.subject}</h3><p>Student: {r.studentName} ({r.studentEmail})</p><p>Preferred: {date(r.preferredStart)} • {r.durationMinutes} minutes</p><p>{r.message||'No additional message'}</p><p>Assigned tutor: {r.tutorName||'Not assigned'}</p></div></div>{r.status==='requested'&&<div className="admin-inline-actions"><select className="admin-select" value={requestTutors[r.id]||''} onChange={e=>setRequestTutors(p=>({...p,[r.id]:e.target.value}))}><option value="">Select approved tutor</option>{approvedTutors.map(t=><option key={t.id} value={t.id}>{t.fullName}</option>)}</select><input className="admin-select" style={{minWidth:260}} placeholder="HTTPS meeting link (Zoom/Meet)" value={requestLinks[r.id]||''} onChange={e=>setRequestLinks(p=>({...p,[r.id]:e.target.value}))}/><button className="admin-btn primary" disabled={saving||!requestTutors[r.id]||!/^https:\/\//i.test(requestLinks[r.id]||'')} onClick={()=>assignSessionRequest(r.id)}>Assign tutor & schedule</button><button className="admin-btn danger" disabled={saving} onClick={()=>rejectSessionRequest(r.id)}>Reject</button></div>}{r.classroomUrl&&<a className="admin-link-btn" href={r.classroomUrl} target="_blank" rel="noreferrer">Open classroom link</a>}</article>)}</div>}
         {activeTab === 'payments' && <div className="admin-module-summary"><div><span>Total payments</span><b>{paymentTotals.count}</b></div><div><span>Successful</span><b>{paymentTotals.paid}</b></div><div><span>Collected amount</span><b>{money(paymentTotals.paidAmount)}</b></div><div><span>Failed / Refunded</span><b>{paymentTotals.failed + paymentTotals.refunded}</b></div></div>}
         {activeTab === 'sessions' && <div className="admin-module-summary"><div><span>Total sessions</span><b>{sessionTotals.total}</b></div><div><span>Live now</span><b>{sessionTotals.live}</b></div><div><span>Scheduled</span><b>{sessionTotals.scheduled}</b></div><div><span>Finished</span><b>{sessionTotals.finished}</b></div></div>}
         {activeTab === 'announcements' && <form className="admin-add-form" onSubmit={async e=>{e.preventDefault();await act('Announcement created.',async()=>{await api('announcements','POST',announcement);setAnnouncement({title:'',message:'',audience:'all',status:'draft'});});}}><input placeholder="Announcement title" value={announcement.title} onChange={e=>setAnnouncement(p=>({...p,title:e.target.value}))}/><textarea placeholder="Write announcement..." value={announcement.message} onChange={e=>setAnnouncement(p=>({...p,message:e.target.value}))}/><select className="admin-select" value={announcement.audience} onChange={e=>setAnnouncement(p=>({...p,audience:e.target.value}))}><option value="all">All users</option><option value="student">Students</option><option value="tutor">Tutors</option><option value="institution">Institutions</option></select><select className="admin-select" value={announcement.status} onChange={e=>setAnnouncement(p=>({...p,status:e.target.value}))}><option value="draft">Save draft</option><option value="published">Publish now</option></select><button className="admin-btn primary" disabled={saving||announcement.title.trim().length<3||announcement.message.trim().length<3}><Plus size={15}/> Create announcement</button></form>}
