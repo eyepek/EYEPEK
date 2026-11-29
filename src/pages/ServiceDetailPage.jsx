@@ -202,17 +202,17 @@ const ServiceDetailPage = () => {
 
   return (
     <main className="min-h-[70vh] bg-gradient-to-br from-blue-50 via-white to-orange-50/60 text-slate-900">
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#102b4e] via-[#17457f] to-[#2864a8] text-white">
-        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-orange-400/20 blur-3xl" aria-hidden="true" />
+      <section className="relative isolate overflow-hidden border-b border-blue-100 bg-[radial-gradient(circle_at_85%_15%,rgba(59,124,232,.16),transparent_30%),linear-gradient(135deg,#f4f8ff,#ffffff_60%,#fff8ee)] text-[#102b4e]">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-orange-300/30 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-blue-300/10 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 md:px-10 md:py-16">
-          <p className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-200">{t("EYEPEK · Services","EYEPEK · सेवाएँ")}</p>
-          <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl md:text-5xl">{content.title}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-blue-50 sm:text-lg">{content.intro}</p>
+          <p className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-700">{t("EYEPEK · Services","EYEPEK · सेवाएँ")}</p>
+          <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-[1.12] text-[#102b4e] sm:text-4xl md:text-5xl">{content.title}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">{content.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">Enquire now <FaArrowRight aria-hidden="true" /></Link>
-            <a href="tel:+917004374250" className="inline-flex items-center gap-2 rounded-xl border border-white/45 bg-white/5 px-6 py-3 font-bold text-white transition hover:bg-white hover:text-blue-950"><FaPhoneAlt aria-hidden="true" /> Call 7004374250</a>
-            {serviceSlug === 'online-tutoring' && <Link to="/learning" className="inline-flex items-center gap-2 rounded-xl border border-white/45 bg-white/10 px-6 py-3 font-bold text-white transition hover:bg-white hover:text-blue-950">{t("Open EYEPEK Learning","EYEPEK Learning खोलें")} <FaArrowRight aria-hidden="true" /></Link>}
+            <a href="tel:+917004374250" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50"><FaPhoneAlt aria-hidden="true" /> Call 7004374250</a>
+            {serviceSlug === 'online-tutoring' && <Link to="/learning" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50">{t("Open EYEPEK Learning","EYEPEK Learning खोलें")} <FaArrowRight aria-hidden="true" /></Link>}
           </div>
         </div>
       </section>
