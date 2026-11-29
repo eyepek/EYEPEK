@@ -104,6 +104,46 @@
 }
 
 @layer components {
+  :root {
+    --eyepek-ink: #102b4e;
+    --eyepek-blue: #2864d7;
+    --eyepek-orange: #f5a623;
+  }
+
+  ::selection {
+    background: #dbeafe;
+    color: #102b4e;
+  }
+
+  a, button, input, select, textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  input, select, textarea {
+    border-radius: 0.8rem;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  main {
+    overflow-wrap: break-word;
+  }
+
+  @media (hover: hover) {
+    main article[class*="rounded-2xl"][class*="border"] {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    main article[class*="rounded-2xl"][class*="border"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(16, 43, 78, 0.08);
+      border-color: #c5d8f5;
+    }
+  }
+
   main > section {
     scroll-margin-top: 6rem;
   }
