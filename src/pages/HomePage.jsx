@@ -104,21 +104,21 @@ const HomePage = () => {
             <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
             {t('Education & Technology Services', 'शिक्षा और तकनीकी सेवाएँ')}
           </div>
-          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('A smarter way to move forward', 'आगे बढ़ने का बेहतर रास्ता')}</p>
+          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Education. College Support. Online Learning.', 'शिक्षा। कॉलेज सहायता। ऑनलाइन पढ़ाई।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
-            {hi ? <>आपका अगला कदम। <span className='text-[#ffb13b]'>हमारा साथ।</span></> : <>Big goals.<br/><span className='text-[#ffb13b]'>Clear direction.</span></>}
+            {hi ? <>सही मार्गदर्शन। <span className='text-[#ffb13b]'>बेहतर भविष्य।</span></> : <>Your Future.<br/><span className='text-[#ffb13b]'>Our Guidance.</span></>}
           </h1>
           <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
-            {t('From course and admission guidance to college documentation, online tutoring and practical IT solutions — get the right support to take your next step.', 'कोर्स और प्रवेश मार्गदर्शन से लेकर कॉलेज दस्तावेज़, ऑनलाइन ट्यूटरिंग और IT समाधान तक — अपने अगले कदम के लिए सही सहायता पाएँ।')}
+            {t('Explore admission guidance, college affiliation and AICTE documentation support, and online tutoring — all in one place. EYEPEK helps students and institutions take their next step with clarity.', 'प्रवेश मार्गदर्शन, कॉलेज संबद्धता और AICTE दस्तावेज़ सहायता से लेकर ऑनलाइन ट्यूटरिंग तक — विद्यार्थियों और संस्थानों के लिए सही सहयोग, एक ही जगह।')}
           </p>
           <div className='mt-9 flex flex-wrap items-center gap-3'>
             <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore courses', 'कोर्स देखें')} <FaArrowRight aria-hidden='true' /></a>
             <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 bg-white/[0.07] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/50 hover:bg-white/15 sm:text-base'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')}</a>
           </div>
           <div className='mt-11 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-sm text-blue-100'>
-            <span className='inline-flex items-center gap-2'><FaGraduationCap className='text-[#ffbd59]'/> {t('Student guidance', 'विद्यार्थी मार्गदर्शन')}</span>
-            <span className='inline-flex items-center gap-2'><FaUniversity className='text-[#ffbd59]'/> {t('Institution support', 'संस्थान सहायता')}</span>
-            <span className='inline-flex items-center gap-2'><FaTools className='text-[#ffbd59]'/> {t('IT solutions', 'IT समाधान')}</span>
+            <span className='inline-flex items-center gap-2'><FaGraduationCap className='text-[#ffbd59]'/> {t('Admission guidance', 'प्रवेश मार्गदर्शन')}</span>
+            <span className='inline-flex items-center gap-2'><FaUniversity className='text-[#ffbd59]'/> {t('College affiliation support', 'कॉलेज संबद्धता सहायता')}</span>
+            <span className='inline-flex items-center gap-2'><FaTools className='text-[#ffbd59]'/> {t('Online tutoring', 'ऑनलाइन ट्यूटरिंग')}</span>
           </div>
         </div>
         <div className='relative mx-auto w-full max-w-[590px] md:pl-2'>
@@ -158,13 +158,13 @@ const HomePage = () => {
             <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-blue-800'><FaBuilding /></span>
             <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I represent a College','मैं कॉलेज का प्रतिनिधित्व करता हूँ')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('College Affiliation & AICTE Support','कॉलेज संबद्धता और AICTE सहायता')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-blue-800'>{t('Institution support','संस्थान सहायता')} <FaArrowRight /></span></span>
           </a>
-          <a href='/services/it-support' className='group flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
-            <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-2xl text-slate-800'><FaLaptop /></span>
-            <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I need IT Support','मुझे IT सहायता चाहिए')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('Computer, Network & Technical Services','कंप्यूटर, नेटवर्क और तकनीकी सेवाएँ')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-blue-800'>{t('Get IT support','IT सहायता पाएँ')} <FaArrowRight /></span></span>
-          </a>
           <a href='/services/online-tutoring' className='group flex items-center gap-4 rounded-2xl border border-violet-100 bg-violet-50/70 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
             <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-2xl text-violet-800'><FaGraduationCap /></span>
             <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I need an Online Tutor','मुझे ऑनलाइन ट्यूटर चाहिए')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('Subject support and tutor enquiries','विषय सहायता और ट्यूटर संबंधी पूछताछ')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-violet-800'>{t('Explore online tutoring','ऑनलाइन ट्यूटरिंग देखें')} <FaArrowRight /></span></span>
+          </a>
+                    <a href='/services/it-support' className='group flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
+            <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-2xl text-slate-800'><FaLaptop /></span>
+            <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I need IT Support','मुझे IT सहायता चाहिए')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('Computer, Network & Technical Services','कंप्यूटर, नेटवर्क और तकनीकी सेवाएँ')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-blue-800'>{t('Get IT support','IT सहायता पाएँ')} <FaArrowRight /></span></span>
           </a>
         </div>
       </div>
