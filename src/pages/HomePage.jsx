@@ -95,45 +95,48 @@ const HomePage = () => {
   const t = (english, hindi) => hi ? hindi : english;
   return (
   <main className='bg-white text-slate-900'>
-    <section className='relative isolate overflow-hidden bg-[#f4f8ff] text-[#102b4e]'>
-      <div className='absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_18%,rgba(59,124,232,0.13),transparent_28%),radial-gradient(circle_at_8%_88%,rgba(245,166,35,0.12),transparent_25%)]' />
-      <div className='mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.02fr_0.98fr] md:px-10 md:py-20 lg:gap-16'>
+    <section className='relative isolate overflow-hidden bg-[#071a33] text-white'>
+      <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_40%,rgba(35,104,205,.38),transparent_38%),radial-gradient(circle_at_8%_100%,rgba(245,166,35,.14),transparent_28%)]' />
+      <div className='absolute -right-32 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-white/10' aria-hidden='true' />
+      <div className='mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.03fr_.97fr] md:px-10 md:py-20 lg:gap-14'>
         <div className='relative z-10 max-w-2xl'>
-          <div className='mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/85 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-blue-800 shadow-sm'>
-            <span className='h-2 w-2 rounded-full bg-[#f5a623]' />
-            {t('Education · Tutoring · Institution Support · Technology', 'शिक्षा · ट्यूटरिंग · संस्थान सहायता · तकनीक')}
+          <div className='mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-100 backdrop-blur'>
+            <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
+            {t('Education & Technology Services', 'शिक्षा और तकनीकी सेवाएँ')}
           </div>
-          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.18em] text-[#df8914]'>{t('Learn better. Move forward.', 'बेहतर सीखें। आगे बढ़ें।')}</p>
-          <h1 className='max-w-[680px] text-[2.55rem] font-black leading-[1.08] tracking-[-0.045em] text-[#102b4e] sm:text-[3.25rem] lg:text-[3.85rem]'>
-            {hi ? <>आपके सपनों को <span className='text-[#2864d7]'>सही दिशा</span> देने में EYEPEK आपके साथ।</> : <>Your next big step deserves <span className='text-[#2864d7]'>the right support.</span></>}
+          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('A smarter way to move forward', 'आगे बढ़ने का बेहतर रास्ता')}</p>
+          <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
+            {hi ? <>आपका अगला कदम। <span className='text-[#ffb13b]'>हमारा साथ।</span></> : <>Big goals.<br/><span className='text-[#ffb13b]'>Clear direction.</span></>}
           </h1>
-          <p className='mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg'>
-            {t('From course and admission guidance to college documentation, online tutoring and practical IT solutions — find the help you need, all in one place.', 'कोर्स और प्रवेश मार्गदर्शन से लेकर कॉलेज दस्तावेज़, ऑनलाइन ट्यूटरिंग और IT समाधान तक — अपनी ज़रूरत की सहायता एक ही जगह पाएँ।')}
+          <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
+            {t('From course and admission guidance to college documentation, online tutoring and practical IT solutions — get the right support to take your next step.', 'कोर्स और प्रवेश मार्गदर्शन से लेकर कॉलेज दस्तावेज़, ऑनलाइन ट्यूटरिंग और IT समाधान तक — अपने अगले कदम के लिए सही सहायता पाएँ।')}
           </p>
-          <div className='mt-8 flex flex-wrap gap-3'>
-            <a href='/course-finder' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-lg shadow-orange-900/10 transition hover:-translate-y-0.5 hover:bg-[#ffc15c] sm:text-base'>{t('Find your course', 'अपना कोर्स खोजें')} <FaArrowRight aria-hidden='true' /></a>
-            <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-blue-200 bg-white px-6 py-4 text-sm font-extrabold text-[#183f78] shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50 sm:text-base'>{t('Talk to our team', 'हमारी टीम से बात करें')}</a>
-            <a href='https://wa.me/917004374250?text=Hello%20EYEPEK%2C%20I%20would%20like%20to%20make%20an%20enquiry.' target='_blank' rel='noreferrer' className='inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-4 py-4 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 sm:text-base'>{t('WhatsApp us', 'WhatsApp करें')} <span aria-hidden='true'>↗</span></a>
+          <div className='mt-9 flex flex-wrap items-center gap-3'>
+            <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore courses', 'कोर्स देखें')} <FaArrowRight aria-hidden='true' /></a>
+            <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 bg-white/[0.07] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/50 hover:bg-white/15 sm:text-base'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')}</a>
           </div>
-          <div className='mt-10 grid max-w-xl grid-cols-3 border-t border-blue-100 pt-6'>
-            {[[t('Students', 'विद्यार्थी'),t('Course guidance', 'कोर्स मार्गदर्शन')],[t('Institutions', 'संस्थान'),t('Document support', 'दस्तावेज़ सहायता')],[t('Homes & offices', 'घर और दफ़्तर'),t('IT solutions', 'IT समाधान')]].map(([top,bottom],i) => <div key={top} className={i===1?'border-x border-blue-100 px-3 sm:px-5':'px-1 sm:px-3'}><span className='block text-sm font-extrabold text-[#183f78] sm:text-base'>{top}</span><span className='mt-1 block text-xs text-slate-500 sm:text-sm'>{bottom}</span></div>)}
+          <div className='mt-11 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-sm text-blue-100'>
+            <span className='inline-flex items-center gap-2'><FaGraduationCap className='text-[#ffbd59]'/> {t('Student guidance', 'विद्यार्थी मार्गदर्शन')}</span>
+            <span className='inline-flex items-center gap-2'><FaUniversity className='text-[#ffbd59]'/> {t('Institution support', 'संस्थान सहायता')}</span>
+            <span className='inline-flex items-center gap-2'><FaTools className='text-[#ffbd59]'/> {t('IT solutions', 'IT समाधान')}</span>
           </div>
         </div>
-        <div className='relative mx-auto w-full max-w-xl md:pl-3'>
-          <div className='absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-blue-300/70 via-sky-200/60 to-orange-200/70 opacity-80 blur-2xl' aria-hidden='true' />
-          <div className='relative rounded-[2rem] border border-white bg-white p-3 shadow-[0_28px_80px_rgba(16,43,78,0.16)]'>
-            <div className='relative overflow-hidden rounded-[1.45rem]'>
-              <img src='/images/students-campus.jpg' alt={t('Students collaborating around a laptop in a modern campus learning space', 'आधुनिक कैंपस में लैपटॉप के साथ मिलकर पढ़ते विद्यार्थी')} className='h-[330px] w-full object-cover sm:h-[430px]' width='1200' height='800' fetchPriority='high' decoding='async' />
-              <div className='absolute inset-0 bg-gradient-to-t from-[#071a33]/85 via-[#071a33]/5 to-transparent' />
+        <div className='relative mx-auto w-full max-w-[590px] md:pl-2'>
+          <div className='absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-blue-400/40 via-sky-300/10 to-orange-300/30 blur-2xl' aria-hidden='true' />
+          <div className='relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-2 shadow-[0_35px_90px_rgba(0,0,0,.35)] backdrop-blur-sm'>
+            <div className='relative overflow-hidden rounded-[1.5rem]'>
+              <img src='/images/students-campus.jpg' alt={t('Students learning together in a modern campus', 'आधुनिक कैंपस में साथ पढ़ते विद्यार्थी')} className='h-[350px] w-full object-cover sm:h-[455px]' width='1200' height='800' fetchPriority='high' decoding='async' />
+              <div className='absolute inset-0 bg-gradient-to-t from-[#071a33]/90 via-[#071a33]/10 to-transparent' />
+              <div className='absolute left-5 top-5 rounded-full border border-white/25 bg-[#071a33]/55 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-md'>{t('YOUR JOURNEY STARTS HERE', 'आपकी शुरुआत यहाँ से')}</div>
               <div className='absolute inset-x-0 bottom-0 p-6 sm:p-8'>
-                <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffca76]'>{t('Your journey starts here', 'आपकी शुरुआत यहाँ से')}</p>
-                <p className='mt-2 max-w-sm text-2xl font-extrabold leading-tight text-white sm:text-3xl'>{t('One team. Clear guidance. Better next steps.', 'एक टीम। स्पष्ट मार्गदर्शन। बेहतर अगले कदम।')}</p>
+                <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffbd59]'>{t('One platform. Multiple ways to grow.', 'एक प्लेटफॉर्म। आगे बढ़ने के कई रास्ते।')}</p>
+                <p className='mt-3 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl'>{t('Learn. Build. Move ahead.', 'सीखें। बनाएँ। आगे बढ़ें।')}</p>
               </div>
             </div>
           </div>
           <div className='relative mx-auto mt-4 grid max-w-md grid-cols-2 gap-3 sm:absolute sm:-bottom-7 sm:-left-8 sm:mt-0 sm:w-[calc(100%+1rem)] sm:max-w-none'>
-            <div className='rounded-2xl border border-blue-100 bg-white p-4 shadow-xl shadow-blue-950/10'><span className='block text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#df8914]'>{t('Education', 'शिक्षा')}</span><span className='mt-1 block text-sm font-bold text-[#183f78]'>{t('Student & college support', 'विद्यार्थी और कॉलेज सहायता')}</span></div>
-            <div className='rounded-2xl border border-blue-100 bg-white p-4 shadow-xl shadow-blue-950/10'><span className='block text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#df8914]'>{t('Technology', 'तकनीक')}</span><span className='mt-1 block text-sm font-bold text-[#183f78]'>{t('IT & digital solutions', 'IT और डिजिटल समाधान')}</span></div>
+            <div className='rounded-2xl border border-white/15 bg-[#123b72] p-4 shadow-2xl shadow-black/20'><span className='block text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#ffbd59]'>{t('Education', 'शिक्षा')}</span><span className='mt-1 block text-sm font-bold text-white'>{t('Courses & admissions', 'कोर्स और प्रवेश')}</span></div>
+            <div className='rounded-2xl border border-white/15 bg-[#123b72] p-4 shadow-2xl shadow-black/20'><span className='block text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#ffbd59]'>{t('Technology', 'तकनीक')}</span><span className='mt-1 block text-sm font-bold text-white'>{t('IT & digital support', 'IT और डिजिटल सहायता')}</span></div>
           </div>
         </div>
       </div>
