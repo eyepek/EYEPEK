@@ -176,7 +176,9 @@ export default function AdminDashboard({ user, token, onLogout }) {
     if (!filtered.length) return <div className="admin-empty">No records found.</div>;
 
     if (activeTab === 'approvals') return <div className="admin-records">{filtered.map(row => <article className="admin-record" key={row.id}>
-      <div className="admin-record-main"><div className="admin-avatar">{String(row.fullName || 'U').slice(0,1).toUpperCase()}</div><div><span className="admin-role">{row.role}</span><h3>{row.fullName}</h3><p>{row.email}</p><p>{row.role === 'tutor' ? (row.headline || 'Tutor profile awaiting review') : (row.institutionName || 'Institution profile awaiting review')}</p><small>Registered {date(row.createdAt)}</small></div></div>
+      <div className="admin-record-main"><div className="admin-avatar">{String(row.fullName || 'U').slice(0,1).toUpperCase()}</div><div><span className="admin-role">{row.role}</span><h3>{row.fullName}</h3><p>{row.email}</p><p>{row.role === 'tutor' ? (row.headline || 'Tutor profile awaiting review') : (row.institutionName || 'Institution profile awaiting review')}</p>
+        {row.profileDetails && <details className="admin-profile-details"><summary>View submitted registration details</summary><div>{Object.entries(typeof row.profileDetails === 'string' ? JSON.parse(row.profileDetails || '{}') : row.profileDetails).map(([key,value])=><p key={key}><b>{key.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUpperCase())}:</b> {String(value ?? '—')}</p>)}</div></details>}
+        <small>Registered {date(row.createdAt)}</small></div></div>
       <div className="admin-actions"><button className="admin-btn primary" disabled={saving} onClick={() => approveUser(row.id, 'approve')}><Check size={14}/> Approve</button><button className="admin-btn danger" disabled={saving} onClick={() => approveUser(row.id, 'reject')}><X size={14}/> Reject</button></div>
     </article>)}</div>;
 
