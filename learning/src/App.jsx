@@ -180,13 +180,13 @@ export default function App() {
   );
 
   return (
-    <div className="learning-app" style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:'28px 16px',background:'linear-gradient(135deg,#edf4fc,#f8faff)'}}>
-      <div style={{width:'min(100%,980px)',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',background:'#fff',borderRadius:22,overflow:'hidden',boxShadow:'0 24px 70px #12345d18',border:'1px solid #e7edf5'}}>
-        <section style={{background:'linear-gradient(145deg,#102e55,#1769d2)',color:'#fff',padding:'clamp(28px,5vw,54px)',display:'flex',flexDirection:'column',justifyContent:'space-between',minHeight:520}}>
+    <div className="learning-app learning-auth" style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:'28px 16px',background:'linear-gradient(135deg,#edf4fc,#f8faff)'}}>
+      <div className="auth-card" style={{width:'min(100%,980px)',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',background:'#fff',borderRadius:22,overflow:'hidden',boxShadow:'0 24px 70px #12345d18',border:'1px solid #e7edf5'}}>
+        <section className="auth-brand" style={{background:'linear-gradient(145deg,#102e55,#1769d2)',color:'#fff',padding:'clamp(28px,5vw,54px)',display:'flex',flexDirection:'column',justifyContent:'space-between',minHeight:520}}>
           <div><div className="brand" style={{padding:0,marginBottom:55}}><div className="brand-mark">E<span>+</span></div><div><b style={{color:'#fff'}}>EYEPEK</b><small>LEARNING</small></div></div><span className="hero-kicker"><GraduationCap size={14}/> LEARN • TEACH • GROW</span><h1 style={{fontFamily:'Manrope',fontSize:'clamp(30px,4vw,42px)',lineHeight:1.15,margin:'18px 0'}}>A better way to learn together.</h1><p style={{color:'#d4e5fa',fontSize:14,lineHeight:1.8}}>Connect learners, tutors and institutions in one learning workspace.</p></div>
           <div style={{fontSize:12,color:'#c3d8f0'}}>Secure accounts • Role-based access • Online learning</div>
         </section>
-        <section style={{padding:'clamp(25px,5vw,52px)'}}>
+        <section className="auth-panel" style={{padding:'clamp(25px,5vw,52px)'}}>
           <div style={{display:'flex',gap:8,marginBottom:28}}>
             {mode !== 'admin-login' && <button onClick={()=>{setMode('login');setError('');setMessage('')}} style={tabStyle(mode==='login')}> <LogIn size={15}/> Sign in</button>}
             {mode !== 'admin-login' && <button onClick={()=>{setMode('register');setError('');setMessage('')}} style={tabStyle(mode==='register')}><UserPlus size={15}/> Register</button>}
