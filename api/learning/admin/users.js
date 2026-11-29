@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
       const [rows] = await db.execute(
-        `SELECT u.id, u.full_name AS fullName, u.email, u.role, u.status, u.created_at AS createdAt,
+        `SELECT u.id, u.full_name AS fullName, u.email, u.role, u.status, u.created_at AS createdAt, u.profile_details AS profileDetails,
                 tp.headline, tp.bio, tp.hourly_rate_paise AS hourlyRatePaise,
                 tp.approval_status AS approvalStatus, ip.institution_name AS institutionName,
                 ip.approval_status AS institutionApprovalStatus
