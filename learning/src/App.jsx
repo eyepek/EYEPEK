@@ -17,6 +17,7 @@ export default function App() {
   const [role, setRole] = useState('student');
   const [fullName, setFullName] = useState('');
   const [institutionName, setInstitutionName] = useState('');
+  const [profileDetails, setProfileDetails] = useState({});
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -48,7 +49,7 @@ export default function App() {
     try {
       const endpoint = mode === 'register' ? '/register' : '/login';
       const payload = mode === 'register'
-        ? { fullName, email, password, role, ...(role === 'institution' ? { institutionName } : {}) }
+        ? { fullName, email, password, role, profileDetails: { ...profileDetails, ...(role === 'institution' ? { institutionName } : {}) }, ...(role === 'institution' ? { institutionName } : {}) }
         : { email, password, ...(mode === 'admin-login' ? { adminOnly: true } : {}) };
       const response = await fetch(API + endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
@@ -189,7 +190,7 @@ export default function App() {
         <section className="auth-panel" style={{padding:'clamp(25px,5vw,52px)'}}>
           <div style={{display:'flex',gap:8,marginBottom:28}}>
             {mode !== 'admin-login' && <button onClick={()=>{setMode('login');setError('');setMessage('')}} style={tabStyle(mode==='login')}> <LogIn size={15}/> Sign in</button>}
-            {mode !== 'admin-login' && <button onClick={()=>{setMode('register');setError('');setMessage('')}} style={tabStyle(mode==='register')}><UserPlus size={15}/> Register</button>}
+            {mode !== 'admin-login' && <button onClick={()=>{setMode('register');setProfileDetails({});setError('');setMessage('')}} style={tabStyle(mode==='register')}><UserPlus size={15}/> Register</button>}
           </div>
           <h2 style={{fontFamily:'Manrope',fontSize:25,color:'#17365d',margin:'0 0 8px'}}>{mode==='register'?'Create your account':mode==='admin-login'?'Private administrator sign in':'Welcome back'}</h2>
           <p style={{fontSize:13,color:'#71839b',margin:'0 0 24px'}}>{mode==='register'?'Choose your account type to get started.':mode==='admin-login'?'Private administrator access.':'Sign in to continue to your workspace.'}</p>
@@ -202,6 +203,13 @@ export default function App() {
               <label style={labelStyle}>Full name</label>
               <input required minLength={2} maxLength={120} value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Enter your full name" style={inputStyle}/>
               {role==='institution' && <><label style={labelStyle}>Institution name</label><input required value={institutionName} onChange={e=>setInstitutionName(e.target.value)} placeholder="Enter institution name" style={inputStyle}/></>}
+              {role!=='institution' ? null : <div className="registration-section-title">Institution details</div>}
+              <div className="registration-fields">
+                {({"student":[["phone","Mobile number","tel",true],["country","Country","text",true],["city","City","text",true],["educationLevel","Current education level","select",true,["School","Higher Secondary","Undergraduate","Postgraduate","Professional","Other"]],["classCourse","Class / Course / Degree","text",true],["subjects","Subjects of interest (comma separated)","text",true],["learningGoals","What do you want to learn?","textarea",false],["learningMode","Preferred learning mode","select",true,["Online","Offline","Both"]]],"tutor":[["phone","Mobile number","tel",true],["country","Country","text",true],["city","City","text",true],["qualification","Highest qualification","text",true],["specialization","Specialization","text",true],["subjects","Subjects you can teach (comma separated)","text",true],["experienceYears","Teaching experience (years)","number",true],["languages","Languages known","text",true],["hourlyRate","Expected hourly fee (INR)","number",true],["availability","Weekly availability","text",false],["bio","Professional introduction / teaching approach","textarea",true],["profileLink","LinkedIn / portfolio URL (optional)","url",false]],"institution":[["institutionType","Institution type","select",true,["School","College","University","Coaching Institute","Training Centre","Other"]],["registrationNumber","Institution registration / affiliation number","text",false],["website","Official website","url",false],["phone","Official contact number","tel",true],["contactPerson","Authorised contact person","text",true],["designation","Contact person designation","text",false],["address","Full institution address","textarea",true],["city","City","text",true],["country","Country","text",true],["coursesOffered","Courses / programmes offered","textarea",true],["studentStrength","Approximate student strength","number",false]]})[role].map(([key,label,type,required,options]) => <div className={type==='textarea'?'registration-field full':'registration-field'} key={key}>
+                  <label style={labelStyle}>{label}{required?' *':''}</label>
+                  {type==='textarea' ? <textarea required={required} maxLength={4000} rows={4} value={profileDetails[key]||''} onChange={e=>setProfileDetails(p=>({...p,[key]:e.target.value}))} placeholder={label} style={{...inputStyle,resize:'vertical'}}/> : type==='select' ? <select required={required} value={profileDetails[key]||''} onChange={e=>setProfileDetails(p=>({...p,[key]:e.target.value}))} style={inputStyle}><option value="">Select {label.toLowerCase()}</option>{options.map(option=><option key={option}>{option}</option>)}</select> : <input required={required} type={type} min={type==='number'?0:undefined} max={type==='number'?60:undefined} maxLength={type==='number'?undefined:255} value={profileDetails[key]||''} onChange={e=>setProfileDetails(p=>({...p,[key]:e.target.value}))} placeholder={label} style={inputStyle}/>}
+                </div>)}
+              </div>
             </>}
             <label style={labelStyle}>Email address</label>
             <input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" style={inputStyle}/>
