@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow','POST'); return json(res,405,{error:'Method not allowed'}); }
   if (!process.env.JWT_SECRET) return json(res,503,{error:'Authentication is not configured'});
   try {
-    const { fullName, email, password, role = 'student', institutionName } = req.body || {};
+    const { fullName, email, password, role = 'student', institutionName, profileDetails = {} } = req.body || {};
     const name = String(fullName || '').trim();
     const mail = String(email || '').trim().toLowerCase();
     if (name.length < 2 || name.length > 120) return json(res,400,{error:'Enter your full name'});
@@ -18,6 +18,7 @@ export default async function handler(req, res) {
     if (typeof password !== 'string' || password.length < 8 || password.length > 128) return json(res,400,{error:'Password must be 8–128 characters'});
     if (!['student','tutor','institution'].includes(role)) return json(res,400,{error:'Invalid account type'});
     if (role === 'institution' && String(institutionName || '').trim().length < 2) return json(res,400,{error:'Enter institution name'});
+    if (!profileDetails || typeof profileDetails !== 'object' || Array.isArray(profileDetails) || JSON.stringify(profileDetails).length > 12000) return json(res,400,{error:'Invalid profile details'});
     const db = getDb();
     const [existing] = await db.execute('SELECT id FROM learning_users WHERE email=? LIMIT 1',[mail]);
     if (existing.length) return json(res,409,{error:'An account with this email already exists'});
@@ -25,8 +26,8 @@ export default async function handler(req, res) {
     const derived = await scrypt(password,salt,64);
     const passwordHash = salt + ':' + Buffer.from(derived).toString('hex');
     const [result] = await db.execute(
-      'INSERT INTO learning_users(full_name,email,password_hash,role,status) VALUES(?,?,?,?,?)',
-      [name,mail,passwordHash,role,role === 'student' ? 'active' : 'pending']
+      'INSERT INTO learning_users(full_name,email,password_hash,role,status,profile_details) VALUES(?,?,?,?,?,?)',
+      [name,mail,passwordHash,role,role === 'student' ? 'active' : 'pending',JSON.stringify(profileDetails)]
     );
     if (role === 'tutor') await db.execute('INSERT INTO learning_tutor_profiles(user_id) VALUES(?)',[result.insertId]);
     if (role === 'institution') await db.execute('INSERT INTO learning_institution_profiles(user_id,institution_name) VALUES(?,?)',[result.insertId,String(institutionName).trim()]);
