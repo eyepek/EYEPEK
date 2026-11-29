@@ -124,7 +124,7 @@ export default function App() {
   const Icon = selectedRole.icon;
 
   if (user?.role === 'admin') return <AdminDashboard user={user} token={token} onLogout={logout} />;
-  if (user?.role === 'student') return <StudentDashboard user={user} onLogout={logout} />;
+  if (user?.role === 'student') return <StudentDashboard user={user} token={token} onLogout={logout} />;
   if (user?.role === 'tutor') return <TutorDashboard user={user} token={token} onLogout={logout} />;
 
   if (user) return (
