@@ -58,6 +58,17 @@ const serviceCategories = [
   },
   {
     number: '03',
+    image: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80',
+    imageAlt: 'Tutor helping a student with online learning',
+    title: 'Tutoring & Online Learning', titleHi: 'ट्यूटरिंग और ऑनलाइन पढ़ाई',
+    slug: 'online-tutoring',
+    label: 'For students and parents', labelHi: 'विद्यार्थियों और अभिभावकों के लिए',
+    description: 'Explore subject tutoring enquiries and learning support for students.', descriptionHi: 'विद्यार्थियों के लिए विषय-आधारित ट्यूटरिंग और पढ़ाई संबंधी सहायता पाएँ।',
+    includes: ['Subject-wise tutoring enquiries', 'Online and offline learning options', 'Tutor and student registration enquiries'], includesHi: ['विषय के अनुसार ट्यूटरिंग पूछताछ', 'ऑनलाइन और ऑफलाइन पढ़ाई के विकल्प', 'ट्यूटर और विद्यार्थी पंजीकरण पूछताछ'],
+    color: 'border-violet-600',
+  },
+  {
+    number: '04',
     image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
     imageAlt: 'IT technician working with computer equipment',
     title: 'IT & Computer Support', titleHi: 'आईटी और कंप्यूटर सहायता',
@@ -68,7 +79,7 @@ const serviceCategories = [
     color: 'border-red-600',
   },
   {
-    number: '04',
+    number: '05',
     image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80',
     imageAlt: 'Electrician working on a home installation',
     title: 'Home Services', titleHi: 'घरेलू सेवाएँ',
@@ -102,14 +113,14 @@ const HomePage = () => {
         <div className='relative z-10 max-w-2xl'>
           <div className='mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-100 backdrop-blur'>
             <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
-            {t('Education & Technology Services', 'शिक्षा और तकनीकी सेवाएँ')}
+            {t('Admission & Career Consultancy', 'एडमिशन और करियर कंसल्टेंसी')}
           </div>
-          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Education. College Support. Online Learning.', 'शिक्षा। कॉलेज सहायता। ऑनलाइन पढ़ाई।')}</p>
+          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Admission. Career Guidance. Your Next Step.', 'एडमिशन। करियर मार्गदर्शन। आपका अगला कदम।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
             {hi ? <>सही मार्गदर्शन। <span className='text-[#ffb13b]'>बेहतर भविष्य।</span></> : <>Your Future.<br/><span className='text-[#ffb13b]'>Our Guidance.</span></>}
           </h1>
           <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
-            {t('Explore admission guidance, college affiliation and AICTE documentation support, and online tutoring — all in one place. EYEPEK helps students and institutions take their next step with clarity.', 'प्रवेश मार्गदर्शन, कॉलेज संबद्धता और AICTE दस्तावेज़ सहायता से लेकर ऑनलाइन ट्यूटरिंग तक — विद्यार्थियों और संस्थानों के लिए सही सहयोग, एक ही जगह।')}
+            {t('Start with admission and career guidance. EYEPEK helps students explore courses, understand eligibility, compare college options and prepare their admission documents. We also support educational institutions.', 'कोर्स, पात्रता, कॉलेज विकल्प और प्रवेश दस्तावेज़ों को समझने में EYEPEK आपकी मदद करता है। साथ ही शैक्षणिक संस्थानों को भी आवश्यक मार्गदर्शन और सहायता प्रदान करता है।')}
           </p>
           <div className='mt-9 flex flex-wrap items-center gap-3'>
             <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore courses', 'कोर्स देखें')} <FaArrowRight aria-hidden='true' /></a>
