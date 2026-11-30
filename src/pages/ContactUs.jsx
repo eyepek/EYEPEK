@@ -31,7 +31,9 @@ export default function ContactUs() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, action: 'contact' })
       });
-      const data = await response.json();
+      const responseText = await response.text();
+      let data = {};
+      try { data = responseText ? JSON.parse(responseText) : {}; } catch { throw new Error('The enquiry service returned an unreadable response.'); }
       if (!response.ok) throw new Error(data.error || 'Enquiry could not be saved.');
       setStatus(hi
         ? 'धन्यवाद! आपकी पूछताछ EYEPEK को मिल गई है। हमारी टीम आपसे संपर्क करेगी।'
@@ -48,9 +50,7 @@ export default function ContactUs() {
       ].join('\n');
       const url = `mailto:info.eyepek@gmail.com?subject=${encodeURIComponent('EYEPEK Support service enquiry')}&body=${encodeURIComponent(enquiry)}`;
       setEmailUrl(url);
-      setStatus(hi
-        ? 'अभी enquiry database में save नहीं हो सकी। आप नीचे दिए Email या WhatsApp विकल्प से भेज सकते हैं।'
-        : 'The enquiry could not be saved right now. Please use the Email or WhatsApp option below.');
+      setStatus(`${hi ? 'अभी enquiry database में save नहीं हो सकी।' : 'The enquiry could not be saved right now.'} ${error.message || ''} ${hi ? 'नीचे दिए Email या WhatsApp विकल्प से भेज सकते हैं।' : 'Please use the Email or WhatsApp option below.'}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -88,14 +88,17 @@ export default function ContactUs() {
                 <input required autoComplete='name' value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("Full name","पूरा नाम")} />
               </label>
               <label className='block text-sm font-semibold text-slate-700'>{t("Your phone number","आपका फ़ोन नंबर")}
-                <input required type='tel' autoComplete='tel' value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("Phone number","फ़ोन नंबर")} />
+                <input required type='tel' autoComplete='tel' inputMode='tel' pattern='[+0-9() -]{7,20}' value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("Phone number","फ़ोन नंबर")} />
               </label>
             </div>
             <label className='block text-sm font-semibold text-slate-700'>{t("What do you need help with?","आपको किस तरह की सहायता चाहिए?")}
-              <select value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 bg-white px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'><option value=''>{t('Select a service','सेवा चुनें')}</option><option value='Education and admission guidance'>{t('Education & admission guidance','शिक्षा और प्रवेश मार्गदर्शन')}</option><option value='College affiliation and documentation'>{t('College affiliation & documentation','कॉलेज संबद्धता और दस्तावेज़')}</option><option value='IT and computer support'>{t('IT & computer support','IT और कंप्यूटर सहायता')}</option><option value='Home services'>{t('Home services','घरेलू सेवाएँ')}</option><option value='Business and office support'>{t('Business and office support','व्यवसाय और ऑफिस सहायता')}</option><option value='Other'>{t('Other','अन्य')}</option></select>
+              <select value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 bg-white px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'><option value=''>{t('Select a service','सेवा चुनें')}</option><option value='Education and admission guidance'>{t('Education & admission guidance','शिक्षा और प्रवेश मार्गदर्शन')}</option><option value='Online tutoring'>{t('Online tutoring','ऑनलाइन ट्यूटरिंग')}</option><option value='College affiliation and documentation'>{t('College affiliation & documentation','कॉलेज संबद्धता और दस्तावेज़')}</option><option value='IT and computer support'>{t('IT & computer support','IT और कंप्यूटर सहायता')}</option><option value='Home services'>{t('Home services','घरेलू सेवाएँ')}</option><option value='Business and office support'>{t('Business and office support','व्यवसाय और ऑफिस सहायता')}</option><option value='Other'>{t('Other','अन्य')}</option></select>
               <datalist id='course-options'>
                 {courses.map((course) => <option key={course} value={course} />)}
               </datalist>
+            </label>
+            <label className='block text-sm font-semibold text-slate-700'>{t("Course or subject (optional)","कोर्स या विषय (ज़रूरी नहीं)")}
+              <input list='course-options' value={form.course} onChange={(e) => setForm({ ...form, course: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("e.g. BCA, BBA, Mathematics, Python","जैसे BCA, BBA, गणित, Python")} />
             </label>
             <label className='block text-sm font-semibold text-slate-700'>{t("Your question (optional)","आपका सवाल (ज़रूरी नहीं)")}
               <textarea rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className='mt-2 w-full rounded-md border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100' placeholder={t("What would you like to know?","आप क्या जानना चाहते हैं?")} />
@@ -105,9 +108,9 @@ export default function ContactUs() {
               <button type='button' onClick={handleWhatsApp} className='rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3.5 font-bold text-emerald-800 transition hover:bg-emerald-100'>{t("Continue on WhatsApp","WhatsApp पर जारी रखें")}</button>
             </div>
             <p className='text-xs text-slate-500'>{t("WhatsApp opens a draft for you to review and send.","WhatsApp पर संदेश का ड्राफ़्ट खुलेगा; भेजने से पहले उसे जाँच लें।")}</p>
-            {status && <p role='status' className='rounded-md bg-blue-50 p-4 text-sm leading-6 text-blue-950'>{status} <a href={emailUrl} className='ml-1 font-bold underline'>Open email</a></p>}
+            {status && <p role='status' className='rounded-md bg-blue-50 p-4 text-sm leading-6 text-blue-950'>{status} {emailUrl && <a href={emailUrl} className='ml-1 font-bold underline'>{t('Open email','ईमेल खोलें')}</a>}</p>}
           </form>
-          <p className='mt-5 text-xs leading-5 text-slate-500'>Your enquiry is submitted to EYEPEK through the website. If database submission is temporarily unavailable, use the email or WhatsApp fallback.</p>
+          <p className='mt-5 text-xs leading-5 text-slate-500'>{t('Your details are used only to respond to this enquiry. If website submission is temporarily unavailable, use the email or WhatsApp option.','आपकी जानकारी का उपयोग केवल इस पूछताछ का जवाब देने के लिए किया जाएगा। वेबसाइट से भेजने में समस्या हो तो Email या WhatsApp विकल्प चुनें।')}</p>
         </section>
       </div>
     </main>
