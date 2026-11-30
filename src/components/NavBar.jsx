@@ -6,11 +6,11 @@ import InstallAppButton from './InstallAppButton';
 import { useLanguage } from '../LanguageContext';
 
 const serviceLinks = [
-  { label: 'Education Services', labelHi: 'शिक्षा सेवाएँ', to: '/services/education' },
+  { label: 'Admission & Career Consultancy', labelHi: 'एडमिशन और करियर कंसल्टेंसी', to: '/services/education' },
+  { label: 'College Affiliation & AICTE Support', labelHi: 'कॉलेज संबद्धता और AICTE सहायता', to: '/services/business-support' },
   { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', to: '/services/online-tutoring' },
-  { label: 'IT & Computer Support', labelHi: 'आईटी और कंप्यूटर सहायता', to: '/services/it-support' },
-  { label: 'Home Services', labelHi: 'घरेलू सेवाएँ', to: '/services/home-services' },
-  { label: 'Business & Institution Support', labelHi: 'कॉलेज और संस्थान सहायता', to: '/services/business-support' },
+  { label: 'IT & Technology Services', labelHi: 'आईटी और टेक्नोलॉजी सेवाएँ', to: '/services/it-support' },
+  { label: 'Other Services', labelHi: 'अन्य सेवाएँ', to: '/services/home-services' },
 ];
 
 const NavBar = () => {
@@ -44,7 +44,7 @@ const NavBar = () => {
     <header className='sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-[0_8px_30px_rgba(16,43,78,0.06)] backdrop-blur-xl'>
       <div className={`${isScrolled ? 'hidden' : 'block'} border-b border-[#244a78] bg-[#123b72] px-4 text-white sm:px-6 md:px-10`}>
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 py-2 sm:flex-row sm:justify-between sm:gap-3'>
-          <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Your Partner in Education & Institutional Support', 'शिक्षा और संस्थागत सहयोग का भरोसेमंद साथी')}</p>
+          <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Admission & Career Guidance for Your Future', 'एडमिशन और करियर मार्गदर्शन का भरोसेमंद साथी')}</p>
           <div className='flex flex-wrap items-center justify-center gap-3 sm:gap-5'>
             <div className='inline-flex items-center rounded-full border border-white/30 bg-white/10 p-0.5' aria-label={t('Choose language', 'भाषा चुनें')}>
               <button type='button' onClick={() => setLanguage('en')} aria-pressed={language === 'en'} className={`rounded-full px-2.5 py-1.5 text-xs font-bold transition ${language === 'en' ? 'bg-white text-[#123b72]' : 'text-blue-100 hover:text-white'}`}>EN</button>
@@ -93,7 +93,7 @@ const NavBar = () => {
           </div>
           <Link to='/learning' onClick={closeMenu} className={`${navClass('/learning')} shrink-0 whitespace-nowrap text-xs lg:text-sm`}>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
           <Link to='/contact' onClick={closeMenu} className={navClass('/contact')}>{t('Contact', 'संपर्क')}</Link>
-          <Link to='/course-finder' onClick={closeMenu} className='w-full rounded-xl bg-[#f5a623] px-5 py-3 text-center text-sm font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] lg:ml-1 lg:w-auto'>{t('Admissions', 'प्रवेश')}</Link>
+          <Link to='/course-finder' onClick={closeMenu} className='w-full rounded-xl bg-[#f5a623] px-5 py-3 text-center text-sm font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] lg:ml-1 lg:w-auto'>{t('Admission Help', 'एडमिशन सहायता')}</Link>
           <div className='pt-2 lg:hidden xl:block [&_a]:w-full [&_a]:justify-center'><InstallAppButton /></div>
         </nav>
       </div>
