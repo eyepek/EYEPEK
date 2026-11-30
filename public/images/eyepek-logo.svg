@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140" role="img" aria-labelledby="title">
-  <title id="title">EYEPEK — Education, College Support and Online Learning</title>
-  <rect x="2" y="7" width="96" height="96" rx="24" fill="#172554"/>
-  <path d="M18 43 L39 25 L55 36 L76 17" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M67 17 H76 V26" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15 54 Q30 47 47 56 V80 Q30 72 15 80 Z" fill="#ffffff"/>
-  <path d="M50 56 Q67 47 85 54 V80 Q67 72 50 80 Z" fill="#ffffff"/>
-  <path d="M49 57 V81" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
-  <text x="116" y="73" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="800" letter-spacing="-1.5" fill="#172554">EYEPEK</text>
-  <text x="118" y="111" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing=".6" fill="#f97316">EDUCATION • COLLEGE SUPPORT</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="150" viewBox="0 0 620 150" role="img" aria-labelledby="title desc">
+<title id="title">EYEPEK — Education and College Support</title><desc id="desc">EYEPEK wordmark with open book, blue eye-shaped arc and orange rising path.</desc>
+<defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2867c7"/><stop offset="1" stop-color="#102b55"/></linearGradient><linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#f07818"/></linearGradient></defs>
+<g transform="translate(8 10)"><path d="M10 65C20 22 75 5 116 34c13 9 22 23 25 38-18-16-39-23-61-20-24 3-44 15-60 34" fill="none" stroke="url(#navy)" stroke-width="9" stroke-linecap="round"/><path d="M18 89c24 24 65 30 99 11 13-7 23-18 29-31" fill="none" stroke="url(#orange)" stroke-width="8" stroke-linecap="round"/><path d="M24 73c17-8 34-7 50 3v33c-16-10-33-11-50-3zM78 76c16-10 33-11 50-3v33c-17-8-34-7-50 3z" fill="#fff" stroke="#17427d" stroke-width="4" stroke-linejoin="round"/><path d="M76 77v34" stroke="#f28a25" stroke-width="3.5" stroke-linecap="round"/><path d="M78 22l10-10 10 10" fill="none" stroke="#f28a25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M166 22v104" stroke="#dbe5f2" stroke-width="2"/><text x="190" y="82" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="800" letter-spacing="-2.2" fill="#173b70">EYE<tspan fill="#f28a25">PEK</tspan></text><text x="194" y="112" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" letter-spacing="2.1" fill="#315783">EDUCATION • COLLEGE SUPPORT</text><path d="M194 126h74" stroke="#f28a25" stroke-width="4" stroke-linecap="round"/></svg>
