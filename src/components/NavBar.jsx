@@ -58,7 +58,7 @@ const NavBar = () => {
       </div>
       <div className='mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 md:px-10 md:py-2.5 lg:gap-5'>
         <Link to='/' onClick={closeMenu} aria-label='EYEPEK home' className='shrink-0'>
-          <img src='/images/eyepek-logo.svg' alt='EYEPEK' className='block h-auto w-[138px] sm:w-[165px] md:w-[185px]' />
+          <img src='/images/eyepek-logo.svg' alt='EYEPEK' className='block h-auto w-[170px] sm:w-[195px] md:w-[225px] lg:w-[235px]' />
         </Link>
         <button type='button' aria-label={isOpen ? 'Close navigation' : 'Open navigation'} aria-controls='primary-navigation' aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className='inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-blue-950 shadow-sm transition hover:border-orange-300 hover:bg-orange-50 lg:hidden'>
           <IoMdMenu className='h-7 w-7' />
