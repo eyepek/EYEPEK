@@ -1,5 +1,5 @@
-import { getDb } from '../../_lib/db.js';
-import { requireUser } from '../../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { requireUser } from '../_lib/auth.js';
 
 const send=(res,status,body)=>res.status(status).json(body);
 export default async function handler(req,res){
