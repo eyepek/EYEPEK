@@ -14,16 +14,6 @@
       "dest": "/api/chat?health=db"
     },
     {
-      "src": "^/api/learning/(.*)$",
-      "has": [
-        {
-          "type": "host",
-          "value": "^(?:www[.])?eyepek[.]com$"
-        }
-      ],
-      "dest": "https://eyepek-eyepeks-projects.vercel.app/api/learning/$1"
-    },
-    {
       "handle": "filesystem"
     },
     {
