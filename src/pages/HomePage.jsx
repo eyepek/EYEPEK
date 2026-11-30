@@ -98,7 +98,7 @@ const HomePage = () => {
     <section className='relative isolate overflow-hidden bg-[#071a33] text-white'>
       <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_40%,rgba(35,104,205,.38),transparent_38%),radial-gradient(circle_at_8%_100%,rgba(245,166,35,.14),transparent_28%)]' />
       <div className='absolute -right-32 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-white/10' aria-hidden='true' />
-      <div className='mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.03fr_.97fr] md:px-10 md:py-20 lg:gap-14'>
+      <div className='mx-auto grid min-h-0 max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 md:min-h-[650px] md:grid-cols-[1.03fr_.97fr] md:gap-10 md:px-10 md:py-20 lg:gap-14'>
         <div className='relative z-10 max-w-2xl'>
           <div className='mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-100 backdrop-blur'>
             <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
@@ -114,6 +114,7 @@ const HomePage = () => {
           <div className='mt-9 flex flex-wrap items-center gap-3'>
             <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore courses', 'कोर्स देखें')} <FaArrowRight aria-hidden='true' /></a>
             <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 bg-white/[0.07] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/50 hover:bg-white/15 sm:text-base'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')}</a>
+            <a href='https://wa.me/917004374250?text=Hello%20EYEPEK%2C%20I%20need%20guidance.' target='_blank' rel='noreferrer' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-emerald-300/40 bg-emerald-500/15 px-6 py-4 text-sm font-bold text-white transition hover:bg-emerald-500/25 sm:text-base'>{t('WhatsApp us', 'WhatsApp करें')}</a>
           </div>
           <div className='mt-10 border-t border-white/15 pt-6'>
             <p className='mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-200'>{t('Explore our three core services', 'हमारी तीन मुख्य सेवाएँ')}</p>
@@ -187,7 +188,7 @@ const HomePage = () => {
         <div className="mb-10 grid gap-4 border-b border-blue-100 pb-7 text-left lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-10">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">
-              <span className="h-2 w-2 rounded-full bg-[#f5a623]" /> {t("One platform. Two specialist divisions.", "एक प्लेटफॉर्म। दो विशेषज्ञ विभाग।")}
+              <span className="h-2 w-2 rounded-full bg-[#f5a623]" /> {t("One platform. Education, institutions & technology.", "एक प्लेटफॉर्म। शिक्षा, संस्थान और तकनीक।")}
             </p>
             <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight text-[#183f78] sm:text-4xl md:text-[2.7rem]">
               {t("Education & Technology. One Trusted Partner.", "शिक्षा और तकनीक के लिए आपका भरोसेमंद साथी।")}
