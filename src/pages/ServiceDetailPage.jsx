@@ -18,7 +18,7 @@ const servicePages = {
       'College shortlisting support and questions to compare before applying',
       'Eligibility review guidance and a list of points to confirm with the institution',
       'Admission document checklist, document organisation and application-readiness support',
-      'Guidance on university notices, semester forms and other student academic processes';
+      'Guidance on university notices, semester forms and other student academic processes',
     ],
     note: 'Course availability, eligibility, fees, admissions, affiliation, and approvals must be confirmed with the relevant institution or authority. EYEPEK does not guarantee admission or official approval.',
   },
