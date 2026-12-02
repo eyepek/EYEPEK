@@ -55,41 +55,6 @@ export default async function handler(req, res) {
         });
       }
 
-      if (resource === 'support') {
-        const status=String(req.body?.status||'');
-        if(!['open','in_progress','resolved','closed'].includes(status)) return json(res,400,{error:'Invalid ticket status'});
-        await db.execute('UPDATE learning_support_tickets SET status=?,admin_reply=? WHERE id=?',[status,req.body?.adminReply==null?null:String(req.body.adminReply).slice(0,10000)||null,id]);
-        return json(res,200,{ok:true});
-      }
-      if (resource === 'announcements') {
-        const status=String(req.body?.status||'');
-        if(!['draft','published','archived'].includes(status)) return json(res,400,{error:'Invalid announcement status'});
-        await db.execute('UPDATE learning_announcements SET status=?,published_at=IF(?=\'published\',COALESCE(published_at,CURRENT_TIMESTAMP),published_at) WHERE id=?',[status,status,id]);
-        return json(res,200,{ok:true});
-      }
-      if (resource === 'coupons') {
-        if(typeof req.body?.isActive!=='boolean') return json(res,400,{error:'Coupon active state required'});
-        await db.execute('UPDATE learning_coupons SET is_active=? WHERE id=?',[req.body.isActive,id]);
-        return json(res,200,{ok:true});
-      }
-      if (resource === 'reviews') {
-        const status=String(req.body?.status||'');
-        if(!['pending','published','hidden'].includes(status)) return json(res,400,{error:'Invalid review status'});
-        await db.execute('UPDATE learning_reviews SET status=? WHERE id=?',[status,id]);
-        return json(res,200,{ok:true});
-      }
-      if (resource === 'certificates') {
-        if(String(req.body?.status||'')!=='revoked') return json(res,400,{error:'Only certificate revocation is supported'});
-        await db.execute('UPDATE learning_certificates SET status=' + "'revoked'" + ' WHERE id=?',[id]);
-        return json(res,200,{ok:true});
-      }
-      if (resource === 'payouts') {
-        const status=String(req.body?.status||'');
-        if(!['approved','rejected','processing','paid'].includes(status)) return json(res,400,{error:'Invalid payout status'});
-        if(status==='paid') return json(res,409,{error:'Mark paid only after completing the actual bank transfer and verifying its reference'});
-        await db.execute('UPDATE learning_tutor_payouts SET status=?,reviewed_by=? WHERE id=?',[status,admin.id,id]);
-        return json(res,200,{ok:true});
-      }
       if (resource === 'users') {
         const [rows] = await db.execute(
           `SELECT u.id,u.full_name AS fullName,u.email,u.role,u.status,u.created_at AS createdAt,
@@ -240,6 +205,55 @@ export default async function handler(req, res) {
         const [result] = await db.execute('UPDATE website_enquiries SET status=? WHERE id=?',[status,id]);
         if (!result.affectedRows) return json(res, 404, { error: 'Enquiry not found' });
         return json(res, 200, { ok: true });
+      }
+      if (resource === 'support') {
+        const status = String(req.body?.status || '');
+        const id = Number(req.body?.id);
+        if (!Number.isSafeInteger(id) || id < 1) return json(res, 400, { error: 'A valid ticket ID is required' });
+        if (!['open','in_progress','resolved','closed'].includes(status)) return json(res, 400, { error: 'Invalid ticket status' });
+        const reply = req.body?.adminReply == null ? null : String(req.body.adminReply).slice(0,10000) || null;
+        const [result] = await db.execute('UPDATE learning_support_tickets SET status=?,admin_reply=? WHERE id=?',[status,reply,id]);
+        if (!result.affectedRows) return json(res,404,{error:'Support ticket not found'});
+        return json(res,200,{ok:true});
+      }
+      if (resource === 'announcements') {
+        const id = Number(req.body?.id), status = String(req.body?.status || '');
+        if (!Number.isSafeInteger(id) || id < 1) return json(res,400,{error:'A valid announcement ID is required'});
+        if (!['draft','published','archived'].includes(status)) return json(res,400,{error:'Invalid announcement status'});
+        const [result] = await db.execute("UPDATE learning_announcements SET status=?,published_at=IF(?='published',COALESCE(published_at,CURRENT_TIMESTAMP),published_at) WHERE id=?",[status,status,id]);
+        if (!result.affectedRows) return json(res,404,{error:'Announcement not found'});
+        return json(res,200,{ok:true});
+      }
+      if (resource === 'coupons') {
+        const id = Number(req.body?.id);
+        if (!Number.isSafeInteger(id) || id < 1 || typeof req.body?.isActive !== 'boolean') return json(res,400,{error:'Valid coupon ID and active state are required'});
+        const [result] = await db.execute('UPDATE learning_coupons SET is_active=? WHERE id=?',[req.body.isActive,id]);
+        if (!result.affectedRows) return json(res,404,{error:'Coupon not found'});
+        return json(res,200,{ok:true});
+      }
+      if (resource === 'reviews') {
+        const id = Number(req.body?.id), status = String(req.body?.status || '');
+        if (!Number.isSafeInteger(id) || id < 1) return json(res,400,{error:'A valid review ID is required'});
+        if (!['pending','published','hidden'].includes(status)) return json(res,400,{error:'Invalid review status'});
+        const [result] = await db.execute('UPDATE learning_reviews SET status=? WHERE id=?',[status,id]);
+        if (!result.affectedRows) return json(res,404,{error:'Review not found'});
+        return json(res,200,{ok:true});
+      }
+      if (resource === 'certificates') {
+        const id = Number(req.body?.id);
+        if (!Number.isSafeInteger(id) || id < 1 || String(req.body?.status || '') !== 'revoked') return json(res,400,{error:'Valid certificate ID and revoked status are required'});
+        const [result] = await db.execute("UPDATE learning_certificates SET status='revoked' WHERE id=?",[id]);
+        if (!result.affectedRows) return json(res,404,{error:'Certificate not found'});
+        return json(res,200,{ok:true});
+      }
+      if (resource === 'payouts') {
+        const id = Number(req.body?.id), status = String(req.body?.status || '');
+        if (!Number.isSafeInteger(id) || id < 1) return json(res,400,{error:'A valid payout ID is required'});
+        if (!['approved','rejected','processing','paid'].includes(status)) return json(res,400,{error:'Invalid payout status'});
+        if (status === 'paid') return json(res,409,{error:'Mark paid only after completing the actual bank transfer and verifying its reference'});
+        const [result] = await db.execute('UPDATE learning_tutor_payouts SET status=?,reviewed_by=? WHERE id=?',[status,admin.id,id]);
+        if (!result.affectedRows) return json(res,404,{error:'Payout not found'});
+        return json(res,200,{ok:true});
       }
       if (resource === 'users') {
         const status = String(req.body?.status || '');
