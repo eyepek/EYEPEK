@@ -19,12 +19,10 @@ import EnquiryDashboard from './pages/EnquiryDashboard'
 
 const App = () => {
   const location = useLocation()
-  if (location.pathname.startsWith('/learning')) return <LearningPlatform />
   return (
     <LanguageProvider>
-    <div>
+    {location.pathname.startsWith('/learning') ? <LearningPlatform /> : <div>
      <NavBar/>
-
      <Routes>
       <Route path='/' element={<HomePage/>}/>
       <Route path='/contact' element={<ContactUs/>}/>
@@ -41,7 +39,7 @@ const App = () => {
      <Footer/>
      <AIChatWidget/>
      <QuickActions/>
-    </div>
+    </div>}
     </LanguageProvider>
   )
 }
