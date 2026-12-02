@@ -88,13 +88,13 @@ const NavBar = () => {
             <div id='resources-dropdown' className={`${journeyOpen ? 'block' : 'hidden'} mt-2 rounded-xl border border-slate-200 bg-white py-2 shadow-xl lg:absolute lg:right-0 lg:top-full lg:mt-2 lg:w-72`}>
               <Link to='/guides' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Guides & useful information', 'गाइड और उपयोगी जानकारी')}</Link>
               <Link to='/admission-checklist' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Admission checklist', 'प्रवेश चेकलिस्ट')}</Link>
-              <div className='hidden shrink-0 lg:block [&_a]:h-11 [&_a]:gap-2 [&_a]:pr-3 [&_a_span:first-child]:text-[12px]'><InstallAppButton /></div>
           <Link to='/course-finder' onClick={closeMenu} className='mx-2 my-1 block rounded-lg px-4 py-3 text-sm font-medium text-blue-950 hover:bg-blue-50'>{t('Course & career finder', 'कोर्स और करियर खोजें')}</Link>
             </div>
           </div>
           <Link to='/learning' onClick={closeMenu} className={`${navClass('/learning')} shrink-0 whitespace-nowrap text-xs lg:text-sm`}>{t('EYEPEK Learning', 'EYEPEK लर्निंग')}</Link>
           <Link to='/contact' onClick={closeMenu} className={navClass('/contact')}>{t('Contact', 'संपर्क')}</Link>
           <Link to='/course-finder' onClick={closeMenu} className='group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ffbd45] to-[#f39a16] px-4 py-2.5 text-center text-[13px] font-extrabold text-[#102b4e] shadow-[0_7px_18px_rgba(243,154,22,0.22)] ring-1 ring-orange-300/60 transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(243,154,22,0.3)] lg:ml-1 lg:w-auto lg:whitespace-nowrap'><FaGraduationCap aria-hidden='true' className='h-4 w-4' />{t('Admission Help', 'एडमिशन सहायता')}<FaArrowRight aria-hidden='true' className='h-3 w-3 transition-transform group-hover:translate-x-0.5' /></Link>
+          <div className='hidden shrink-0 lg:block [&_a]:h-11 [&_a]:gap-2 [&_a]:pr-3 [&_a_span:first-child]:text-[12px]'><InstallAppButton /></div>
           <div className='pt-2 lg:hidden [&_a]:w-full [&_a]:justify-center'><InstallAppButton /></div>
         </nav>
       </div>
