@@ -5,22 +5,25 @@ import { useLanguage } from '../LanguageContext';
 
 const servicePages = {
   education: {
-    title: 'Admissions & Student Document Support',
+    title: 'Admission & Career Consultancy',
     processTitle: 'How admission guidance works',
     process: ['Choose a course and shortlist colleges.', 'Confirm eligibility, fees, availability and dates with the college.', 'Prepare the documents on the institution’s latest checklist.', 'Apply directly to the institution; it makes the admission decision.'],
     metaTitle: 'Admission Guidance & Documents Support | EYEPEK',
     description: 'Get guidance on course options, college admission steps, eligibility questions, application documents, and career pathways with EYEPEK.',
-    intro: 'Understand your course options, admission steps, and the documents to prepare.',
+    intro: 'Get clear guidance on choosing a course, understanding eligibility, exploring college options, preparing admission documents and planning your next academic step.',
     services: [
-      'Course and career guidance for BBA, BCA, MBA, MCA, and other courses',
-      'Admission process information and application-step guidance',
-      'Admission document checklists and document organisation',
-      'Help identifying eligibility and application questions to confirm with the relevant institution',
+      'Course selection guidance for BBA, BCA, MBA, MCA, undergraduate, postgraduate and selected professional programmes',
+      'Career pathway discussions based on your education, interests and goals',
+      'Admission process guidance, application timelines and important steps',
+      'College shortlisting support and questions to compare before applying',
+      'Eligibility review guidance and a list of points to confirm with the institution',
+      'Admission document checklist, document organisation and application-readiness support',
+      'Guidance on university notices, semester forms and other student academic processes';
     ],
     note: 'Course availability, eligibility, fees, admissions, affiliation, and approvals must be confirmed with the relevant institution or authority. EYEPEK does not guarantee admission or official approval.',
   },
   'online-tutoring': {
-    title: 'Online Tutoring Services',
+    title: 'Online Tutoring & Learning',
     processTitle: 'How online tutoring works',
     process: [
       'Open EYEPEK Learning and register as a student, or contact our team to ask about tutoring.',
@@ -32,11 +35,12 @@ const servicePages = {
     description: 'EYEPEK is developing an online tutoring network for school, college, computer and programming learning. Contact our team to enquire about current tutor availability and tutor onboarding.',
     intro: 'Explore subject-focused online tutoring support and ask EYEPEK about suitable tutor options.',
     services: [
-      'Online tutoring enquiries for school and college subjects',
-      'Computer, programming and practical digital-skills learning',
-      'One-to-one subject support, subject to tutor availability',
-      'Concept clarification, assignment guidance and exam preparation support',
-      'Tutor registration and teaching-profile submission through EYEPEK Learning',
+      'School and college subject tutoring enquiries across selected subjects',
+      'Computer fundamentals, programming and practical digital-skills learning',
+      'One-to-one and small-group learning enquiries, subject to tutor availability',
+      'Concept clarification, practice support and exam preparation guidance',
+      'Assignment and project concept support (not submission or academic misconduct)',
+      'Tutor onboarding enquiries and teaching-profile review through EYEPEK Learning',
     ],
     note: 'Tutor discovery, session booking and live-classroom features are still in development. Current tutor availability, session arrangements and fees must be confirmed with EYEPEK. Tutor accounts are subject to profile review.',
   },
@@ -48,13 +52,14 @@ const servicePages = {
     description: 'EYEPEK IT support includes computer troubleshooting, software and operating system installation, printer support, Wi-Fi, networking, CCTV, and maintenance assistance.',
     intro: 'Practical technical support for home users, students, offices, and small businesses.',
     services: [
-      'Computer and laptop troubleshooting and repair support',
-      'Windows and software installation support',
-      'Printer installation, configuration, and troubleshooting',
-      'Wi-Fi, router, and local network setup support',
-      'CCTV and security camera installation support',
-      'Server and office equipment assistance',
-      'Remote support and maintenance requests, subject to availability',
+      'Desktop, laptop and computer troubleshooting with repair coordination',
+      'Windows installation, driver setup and software configuration',
+      'Printer installation, sharing, scanning and troubleshooting',
+      'Wi-Fi, router, LAN and small-office networking setup',
+      'CCTV camera installation and basic system configuration support',
+      'Office IT setup, server and peripheral assistance',
+      'Website, database and mobile-app project enquiries',
+      'Remote troubleshooting, on-site visits and AMC enquiries, subject to availability',
     ],
     note: 'Please contact EYEPEK to confirm service availability, visit arrangements, and pricing before booking.',
   },
@@ -66,11 +71,12 @@ const servicePages = {
     description: 'Ask EYEPEK about home maintenance support, plumbing, electrician work, fan and light fitting, appliance installation, AC support, and CCTV setup.',
     intro: 'Get help coordinating everyday home maintenance and installation needs.',
     services: [
-      'Plumbing and common household maintenance requests',
-      'Electrician services and fan or light fitting',
-      'Appliance installation and repair support',
-      'AC installation support and related maintenance requests',
+      'Plumbing and routine household maintenance enquiries',
+      'Electrical work, switchboard, fan and light fitting',
+      'Appliance installation and repair coordination',
+      'AC installation, servicing and maintenance enquiries',
       'CCTV and home security camera setup',
+      'Visit scheduling and estimate confirmation before work begins',
     ],
     note: 'Service coverage and technician availability may vary by location. Confirm details and pricing with EYEPEK before arranging work.',
   },
@@ -82,11 +88,13 @@ const servicePages = {
     description: 'EYEPEK provides process and documentation guidance for college affiliation, AICTE-related paperwork, compliance and renewals, plus institution and business support.',
     intro: 'Organised process and documentation guidance for colleges, institutions, and businesses.',
     services: [
-      'College affiliation process and documentation guidance',
-      'AICTE-related document organisation and process guidance',
-      'Compliance and renewal paperwork support',
-      'Business document organisation and project report assistance',
-      'Office computer, printer, Wi-Fi, network, and equipment support',
+      'University affiliation and continuation-of-affiliation process guidance',
+      'AICTE-related applicability checks and documentation organisation, where relevant',
+      'College establishment and institutional documentation checklists',
+      'Faculty, governing body, infrastructure and statutory record organisation',
+      'Compliance, inspection-readiness and renewal paperwork support',
+      'Project reports, declarations, proceedings and institutional file preparation',
+      'Office IT, computer, printer and networking assistance for institutions',
     ],
     note: 'EYEPEK provides process guidance and documentation support only. AICTE, government, university, and regulatory approvals or affiliation decisions are made solely by the relevant authorities.',
   },
@@ -218,43 +226,46 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1fr_0.7fr] md:px-10 md:py-20">
-        <div>
-          <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-700">{t("How we can help","हम कैसे मदद कर सकते हैं")}</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-blue-950">{t("Services and support","सेवाएँ और सहायता")}</h2>
-          <p className="mt-4 leading-7 text-slate-600">{content.description}</p>
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.35fr_0.65fr] md:px-10 md:py-16">
+        <div className="min-w-0">
+          <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">{t("Practical support, clear next steps","व्यावहारिक सहायता, स्पष्ट अगले कदम")}</p>
+            <h2 className="mt-3 text-2xl font-extrabold text-blue-950 sm:text-3xl">{t("What EYEPEK can help you with","EYEPEK किन कामों में मदद कर सकता है")}</h2>
+            <p className="mt-4 leading-7 text-slate-600">{content.description}</p>
+          </div>
           {content.process?.length > 0 && (
-            <section className="mt-8 rounded-2xl border border-blue-100 bg-white p-6">
-              <h2 className="text-xl font-extrabold text-blue-950">{content.processTitle}</h2>
-              <ol className="mt-4 space-y-3">
+            <section className="mt-8 rounded-3xl border border-blue-100 bg-[#f5f9ff] p-6 sm:p-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">{t("Simple 4-step process","चार आसान चरण")}</p>
+              <h2 className="mt-2 text-xl font-extrabold text-blue-950">{content.processTitle}</h2>
+              <ol className="mt-5 grid gap-4 sm:grid-cols-2">
                 {content.process.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-sm leading-6 text-slate-700">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-900">{index + 1}</span>
+                  <li key={step} className="flex gap-3 rounded-xl border border-blue-100 bg-white p-4 text-sm leading-6 text-slate-700">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#173f70] font-bold text-white">{index + 1}</span>
                     <span>{step}</span>
                   </li>
                 ))}
               </ol>
             </section>
           )}
-          <ul className="mt-7 space-y-4">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {content.services.map((item) => (
-              <li key={item} className="flex gap-3 rounded-xl border border-blue-100 bg-white p-4 shadow-sm">
+              <li key={item} className="flex h-full gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <FaCheckCircle className="mt-1 shrink-0 text-orange-500" aria-hidden="true" />
-                <span className="leading-7 text-slate-700">{item}</span>
+                <span className="text-sm leading-6 text-slate-700">{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm leading-6 text-slate-700">{content.note}</p>
+          <div className="mt-7 rounded-2xl border border-orange-200 bg-orange-50 p-5"><p className="text-xs font-extrabold uppercase tracking-wider text-orange-800">{t("Important information","महत्वपूर्ण जानकारी")}</p><p className="mt-2 text-sm leading-6 text-slate-700">{content.note}</p></div>
         </div>
 
         <aside className="h-fit rounded-3xl border border-blue-100 bg-white p-7 shadow-xl shadow-blue-950/5 md:sticky md:top-24">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-orange-700">{t("Need help?","मदद चाहिए?")}</p>
           <h2 className="mt-3 text-2xl font-extrabold text-blue-950">{t("Talk to EYEPEK","EYEPEK से बात करें")}</h2>
-          <p className="mt-3 leading-7 text-slate-600">{t("Tell us what you need. Our team can help you understand the next step and confirm availability.","अपनी ज़रूरत बताएँ। हमारी टीम अगला कदम समझने और उपलब्धता की पुष्टि करने में मदद करेगी।")}</p>
+          <p className="mt-3 leading-7 text-slate-600">{t("Share a few details about your requirement. We will help clarify the next step, documents, availability and estimated charges before you proceed.","अपनी ज़रूरत की जानकारी दें। आगे बढ़ने से पहले हम अगले कदम, दस्तावेज़, उपलब्धता और अनुमानित शुल्क समझने में मदद करेंगे।")}</p><div className="mt-5 space-y-3 rounded-2xl bg-blue-50 p-4 text-sm text-blue-950"><p className="flex gap-2"><FaCheckCircle className="mt-0.5 shrink-0 text-orange-500"/> {t("Clear communication and practical guidance","स्पष्ट बातचीत और उपयोगी मार्गदर्शन")}</p><p className="flex gap-2"><FaCheckCircle className="mt-0.5 shrink-0 text-orange-500"/> {t("Confirm scope and charges before work","काम से पहले सेवा और शुल्क की पुष्टि")}</p><p className="flex gap-2"><FaCheckCircle className="mt-0.5 shrink-0 text-orange-500"/> {t("No guarantee of third-party approvals or admission","प्रवेश या बाहरी मंज़ूरी की गारंटी नहीं")}</p></div>
           <a href="tel:+917004374250" className="mt-6 block rounded-xl bg-blue-950 px-5 py-3.5 text-center font-bold text-white transition hover:bg-blue-800">{t("Call +91 70043 74250","+91 70043 74250 पर कॉल करें")}</a>
           <a href="https://wa.me/917004374250" className="mt-3 block rounded-xl border border-green-200 bg-green-50 px-5 py-3.5 text-center font-bold text-green-800 transition hover:bg-green-100">{t("WhatsApp EYEPEK","EYEPEK को WhatsApp करें")}</a>
           <a href="mailto:info.eyepek@gmail.com" className="mt-3 block break-words rounded-xl border border-slate-200 px-5 py-3.5 text-center font-bold text-blue-900 transition hover:bg-blue-50">info.eyepek@gmail.com</a>
-          <Link to="/#student-support" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-900 hover:text-orange-600">View all services <FaArrowRight aria-hidden="true" /></Link>
+          <Link to="/#student-support" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-900 hover:text-orange-600">{t("View all services","सभी सेवाएँ देखें")} <FaArrowRight aria-hidden="true" /></Link>
         </aside>
       </section>
     </main>
