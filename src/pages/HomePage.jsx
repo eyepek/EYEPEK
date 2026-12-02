@@ -157,6 +157,22 @@ const HomePage = () => {
       </div>
     </section>
 
+    <section className='relative z-10 border-b border-blue-100 bg-[#f4f8ff] px-5 py-9 sm:px-8 md:px-10'>
+      <div className='mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] md:items-center'>
+        <div className='rounded-2xl border border-blue-100 bg-white p-5 shadow-sm'>
+          <p className='text-3xl font-black tracking-tight text-[#174b88]'>13+ Years</p>
+          <p className='mt-1 text-sm font-bold text-slate-800'>Education Experience</p>
+          <p className='mt-1 text-xs leading-5 text-slate-500'>Guidance and support across student and institutional education needs</p>
+        </div>
+        <div className='hidden h-14 w-px bg-blue-200 md:block' />
+        <div className='rounded-2xl border border-orange-100 bg-white p-5 shadow-sm'>
+          <p className='text-3xl font-black tracking-tight text-[#d97706]'>16+ Years</p>
+          <p className='mt-1 text-sm font-bold text-slate-800'>IT Experience</p>
+          <p className='mt-1 text-xs leading-5 text-slate-500'>Practical technology, computer and IT support experience</p>
+        </div>
+      </div>
+    </section>
+
     <section id='audience' className='relative z-10 bg-white px-5 py-10 sm:px-8 md:px-10 md:py-14'>
       <div className='mx-auto max-w-7xl'>
         <div className='text-center'>

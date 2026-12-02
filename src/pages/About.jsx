@@ -54,6 +54,20 @@ const About = () => (
         </div>
       </div>
     </section>
+    <section className='mx-auto max-w-6xl px-5 pt-10 sm:px-8'>
+      <div className='grid gap-4 sm:grid-cols-2'>
+        <article className='rounded-2xl border border-blue-100 bg-blue-50/70 p-6'>
+          <p className='text-3xl font-black text-[#174b88]'>13+ Years</p>
+          <h2 className='mt-1 text-lg font-extrabold text-[#183f78]'>Education Experience</h2>
+          <p className='mt-2 text-sm leading-6 text-slate-600'>Education guidance, student support and institutional documentation experience.</p>
+        </article>
+        <article className='rounded-2xl border border-orange-100 bg-orange-50/70 p-6'>
+          <p className='text-3xl font-black text-[#d97706]'>16+ Years</p>
+          <h2 className='mt-1 text-lg font-extrabold text-[#183f78]'>IT Experience</h2>
+          <p className='mt-2 text-sm leading-6 text-slate-600'>Technology and IT experience across computer systems and practical support.</p>
+        </article>
+      </div>
+    </section>
     <section className='mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16'>
       <div className='grid gap-6 md:grid-cols-2'>
         <article className='rounded-2xl border border-blue-100 bg-blue-50/60 p-6'>

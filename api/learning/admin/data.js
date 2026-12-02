@@ -2,7 +2,7 @@ import { getDb } from '../../_lib/db.js';
 import { requireUser } from '../../_lib/auth.js';
 
 const json = (res, status, body) => res.status(status).json(body);
-const allowedResources = new Set(['overview','users','subjects','courses','bookings','sessions','assignments','submissions','payments','settings','support','announcements','coupons','reviews','attendance','certificates','payouts','audit']);
+const allowedResources = new Set(['enquiries','overview','users','subjects','courses','bookings','sessions','assignments','submissions','payments','settings','support','announcements','coupons','reviews','attendance','certificates','payouts','audit']);
 
 async function requireAdmin(req, res) {
   const auth = requireUser(req, res);
@@ -25,6 +25,13 @@ export default async function handler(req, res) {
     if (!allowedResources.has(resource)) return json(res, 400, { error: 'Unknown admin resource' });
 
     if (req.method === 'GET') {
+      if (resource === 'enquiries') {
+        const [rows] = await db.execute(
+          `SELECT id,name,phone,service,course,message,source,status,created_at AS createdAt,updated_at AS updatedAt
+           FROM website_enquiries ORDER BY created_at DESC LIMIT 500`
+        );
+        return json(res, 200, { ok: true, rows });
+      }
       if (resource === 'overview') {
         const queries = [
           "SELECT COUNT(*) AS total, SUM(status='active') AS active, SUM(status='pending') AS pending, SUM(status='suspended') AS suspended FROM learning_users WHERE role<>'admin'",
@@ -227,6 +234,13 @@ export default async function handler(req, res) {
     if (req.method === 'PATCH') {
       const id = Number(req.body?.id);
       if (!Number.isSafeInteger(id) || id < 1) return json(res, 400, { error: 'A valid record id is required' });
+      if (resource === 'enquiries') {
+        const status = String(req.body?.status || '');
+        if (!['new','contacted','follow_up','converted','closed'].includes(status)) return json(res, 400, { error: 'Invalid enquiry status' });
+        const [result] = await db.execute('UPDATE website_enquiries SET status=? WHERE id=?',[status,id]);
+        if (!result.affectedRows) return json(res, 404, { error: 'Enquiry not found' });
+        return json(res, 200, { ok: true });
+      }
       if (resource === 'users') {
         const status = String(req.body?.status || '');
         if (!['active','suspended'].includes(status)) return json(res, 400, { error: 'Status must be active or suspended' });

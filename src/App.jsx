@@ -15,6 +15,7 @@ import AIChatWidget from './components/AIChatWidget'
 import QuickActions from './components/QuickActions'
 import { useLocation } from 'react-router-dom'
 import LearningPlatform from './pages/LearningPlatform'
+import EnquiryDashboard from './pages/EnquiryDashboard'
 
 const App = () => {
   const location = useLocation()
@@ -27,6 +28,7 @@ const App = () => {
      <Routes>
       <Route path='/' element={<HomePage/>}/>
       <Route path='/contact' element={<ContactUs/>}/>
+      <Route path='/admin/enquiries' element={<EnquiryDashboard/>}/>
       <Route path='/profile' element={<Profile/>}/>
       <Route path='/about' element={<About/>}/>
       <Route path='/services/:serviceSlug' element={<ServiceDetailPage/>}/>
