@@ -22,8 +22,15 @@ const services = <ServiceInfo>[
   ServiceInfo('AICTE Documentation', 'Where regulations apply, AICTE is a separate approval process. EYEPEK can help organise records and paperwork; the authority reviews and decides.', Icons.verified_outlined, 'AICTE दस्तावेज़', 'जहाँ नियम लागू हों, AICTE की मंज़ूरी अलग प्रक्रिया है। EYEPEK रिकॉर्ड और कागज़ात व्यवस्थित करने में मदद करता है; निर्णय प्राधिकरण का होता है।'),
   ServiceInfo('Documents & Compliance', 'Make a preparation checklist, arrange records, and check what the college or authority asks for. Requirements differ by course and institution.', Icons.description_outlined, 'दस्तावेज़ और अनुपालन', 'तैयारी की सूची बनाएँ, रिकॉर्ड व्यवस्थित करें और कॉलेज या प्राधिकरण की माँगी जानकारी जाँचें। ज़रूरतें कोर्स और संस्थान के अनुसार बदलती हैं।'),
   ServiceInfo('Renewals & Reporting', 'Guidance with periodic renewals, reporting and document preparation.', Icons.sync, 'नवीनीकरण और रिपोर्टिंग', 'समय-समय पर नवीनीकरण, रिपोर्ट और दस्तावेज़ मार्गदर्शन।'),
-  ServiceInfo('Consultation', 'Speak with the EYEPEK team about your requirements.', Icons.support_agent, 'परामर्श', 'अपनी ज़रूरतों के बारे में EYEPEK टीम से बात करें।'),
-  ServiceInfo('Computer & IT Support', 'Computer, software, networking, CCTV and maintenance support.', Icons.computer, 'कंप्यूटर और IT सहायता', 'कंप्यूटर, सॉफ्टवेयर, नेटवर्क, CCTV और रखरखाव सहायता।'),
+  ServiceInfo('Online Tutoring', 'Explore subject-wise online and offline tutoring options for school, college and professional learning.', Icons.cast_for_education, 'ऑनलाइन ट्यूटरिंग', 'स्कूल, कॉलेज और प्रोफेशनल पढ़ाई के लिए विषय के अनुसार ऑनलाइन और ऑफलाइन ट्यूटरिंग विकल्प जानें।'),
+  ServiceInfo('Tutor Registration', 'Tutors can enquire about joining the EYEPEK learning network and sharing their subject expertise.', Icons.person_add_alt_1, 'ट्यूटर पंजीकरण', 'ट्यूटर EYEPEK लर्निंग नेटवर्क से जुड़ने और अपनी विषय विशेषज्ञता साझा करने के बारे में पूछ सकते हैं।'),
+  ServiceInfo('Consultation', 'Speak with the EYEPEK team about your requirements and the next practical steps.', Icons.support_agent, 'परामर्श', 'अपनी ज़रूरतों और अगले व्यावहारिक कदमों के बारे में EYEPEK टीम से बात करें।'),
+  ServiceInfo('Computer & IT Support', 'Computer and laptop troubleshooting, software installation, printer setup and maintenance.', Icons.computer, 'कंप्यूटर और IT सहायता', 'कंप्यूटर और लैपटॉप समस्या समाधान, सॉफ्टवेयर इंस्टॉलेशन, प्रिंटर सेटअप और रखरखाव।'),
+  ServiceInfo('Networking & CCTV', 'Wi-Fi, office networking, CCTV installation coordination and technical troubleshooting.', Icons.router, 'नेटवर्किंग और CCTV', 'Wi-Fi, ऑफिस नेटवर्किंग, CCTV इंस्टॉलेशन समन्वय और तकनीकी समस्या समाधान।'),
+  ServiceInfo('Website & App Development', 'Enquire about business websites, web applications and mobile app development.', Icons.devices, 'वेबसाइट और ऐप डेवलपमेंट', 'बिजनेस वेबसाइट, वेब एप्लिकेशन और मोबाइल ऐप डेवलपमेंट के बारे में पूछें।'),
+  ServiceInfo('Database & ISP Solutions', 'Database design and management guidance, plus internet service provider technology solutions.', Icons.storage, 'डेटाबेस और ISP समाधान', 'डेटाबेस डिजाइन व मैनेजमेंट मार्गदर्शन और इंटरनेट सेवा प्रदाता तकनीकी समाधान।'),
+  ServiceInfo('Home Services', 'Enquire about plumbing, electrician, appliance installation, AC and routine home maintenance.', Icons.home_repair_service, 'घरेलू सेवाएँ', 'प्लंबिंग, इलेक्ट्रीशियन, उपकरण इंस्टॉलेशन, AC और घर के नियमित रखरखाव के बारे में पूछें।'),
+  ServiceInfo('Business & Office Support', 'Practical support enquiries for office setup, documentation, technology and day-to-day business needs.', Icons.business_center, 'व्यवसाय और ऑफिस सहायता', 'ऑफिस सेटअप, दस्तावेज़, तकनीक और रोज़मर्रा की व्यावसायिक ज़रूरतों के लिए सहायता पूछें।'),
 ];
 
 class EyepekApp extends StatelessWidget {
@@ -108,7 +115,7 @@ class Home extends StatelessWidget {
         const SizedBox(height: 10),
         Text(_t("Education guidance,\nmade clearer.", "शिक्षा का मार्गदर्शन,\nअब और आसान।"), style: TextStyle(color: Colors.white, fontSize: 29, height: 1.15, fontWeight: FontWeight.w800)),
         const SizedBox(height: 10),
-        Text(_t("Get practical guidance for college admissions, affiliation processes and AICTE related documentation.", "कॉलेज प्रवेश, संबद्धता प्रक्रिया और AICTE से जुड़े दस्तावेज़ों पर उपयोगी मार्गदर्शन पाएँ।"), style: TextStyle(color: Colors.white, height: 1.5)),
+        Text(_t("Explore education, college documentation, online tutoring, IT, website and app development, networking, home and business support—all in one place.", "शिक्षा, कॉलेज दस्तावेज़, ऑनलाइन ट्यूटरिंग, IT, वेबसाइट व ऐप डेवलपमेंट, नेटवर्किंग, घरेलू और व्यावसायिक सहायता—सब एक जगह जानें।"), style: TextStyle(color: Colors.white, height: 1.5)),
         const SizedBox(height: 18),
         FilledButton.icon(onPressed: () => go(3), style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: navy), icon: const Icon(Icons.chat_outlined), label: Text(_t("Talk to our team", "हमारी टीम से बात करें"))),
       ]),
@@ -116,7 +123,7 @@ class Home extends StatelessWidget {
     SliverToBoxAdapter(child: _heading(_t('How EYEPEK can help', 'EYEPEK कैसे मदद करता है'), () => go(1))),
     SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 16), sliver: SliverGrid.count(
       crossAxisCount: 2, crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.48,
-      children: services.take(4).map((s) => _serviceTile(s, () => go(1))).toList(),
+      children: services.map((s) => _serviceTile(s, () => go(1))).toList(),
     )),
     SliverToBoxAdapter(child: _heading(_t('Explore courses', 'कोर्स देखें'), () => go(2))),
     SliverToBoxAdapter(child: SizedBox(height: 108, child: ListView(
