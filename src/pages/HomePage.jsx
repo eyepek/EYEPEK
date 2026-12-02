@@ -115,9 +115,9 @@ const HomePage = () => {
             <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
             {t('Admission & Career Consultancy', 'एडमिशन और करियर कंसल्टेंसी')}
           </div>
-          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Admission. Career Guidance. Your Next Step.', 'एडमिशन। करियर मार्गदर्शन। आपका अगला कदम।')}</p>
+          <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Admission guidance. Career clarity. A future of possibilities.', 'एडमिशन मार्गदर्शन। करियर की स्पष्टता। संभावनाओं से भरा भविष्य।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
-            {hi ? <>सही मार्गदर्शन। <span className='text-[#ffb13b]'>बेहतर भविष्य।</span></> : <>Your Future.<br/><span className='text-[#ffb13b]'>Our Guidance.</span></>}
+            {hi ? <>अपने सपनों को दिशा दें। <span className='text-[#ffb13b]'>अपना भविष्य सँवारें।</span></> : <>Find Your Path.<br/><span className='text-[#ffb13b]'>Shape Your Future.</span></>}
           </h1>
           <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
             {t('Start with admission and career guidance. EYEPEK helps students explore courses, understand eligibility, compare college options and prepare their admission documents. We also support educational institutions.', 'कोर्स, पात्रता, कॉलेज विकल्प और प्रवेश दस्तावेज़ों को समझने में EYEPEK आपकी मदद करता है। साथ ही शैक्षणिक संस्थानों को भी आवश्यक मार्गदर्शन और सहायता प्रदान करता है।')}
@@ -145,7 +145,7 @@ const HomePage = () => {
               <div className='absolute left-5 top-5 rounded-full border border-white/25 bg-[#071a33]/55 px-4 py-2 text-xs font-bold tracking-wide text-white backdrop-blur-md'>{t('YOUR JOURNEY STARTS HERE', 'आपकी शुरुआत यहाँ से')}</div>
               <div className='absolute inset-x-0 bottom-0 p-6 sm:p-8'>
                 <p className='text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffbd59]'>{t('One platform. Multiple ways to grow.', 'एक प्लेटफॉर्म। आगे बढ़ने के कई रास्ते।')}</p>
-                <p className='mt-3 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl'>{t('Learn. Build. Move ahead.', 'सीखें। बनाएँ। आगे बढ़ें।')}</p>
+                <p className='mt-3 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl'>{t('Life begins here.', 'ज़िंदगी की नई शुरुआत यहीं से।')}</p>
               </div>
             </div>
           </div>
