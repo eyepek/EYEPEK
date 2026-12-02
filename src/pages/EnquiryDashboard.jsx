@@ -15,6 +15,7 @@ export default function EnquiryDashboard() {
   const [password, setPassword] = useState('');
   const [rows, setRows] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -79,7 +80,13 @@ export default function EnquiryDashboard() {
     }
   };
 
-  const filteredRows = useMemo(() => filter === 'all' ? rows : rows.filter(row => row.status === filter), [rows, filter]);
+  const filteredRows = useMemo(() => rows.filter(row => {
+    const matchesStatus = filter === 'all' || row.status === filter;
+    const query = search.trim().toLowerCase();
+    const matchesSearch = !query || [row.name, row.phone, row.service, row.course, row.message]
+      .some(value => String(value || '').toLowerCase().includes(query));
+    return matchesStatus && matchesSearch;
+  }), [rows, filter, search]);
   const count = (status) => rows.filter(row => row.status === status).length;
 
   if (!token) return (
@@ -114,7 +121,7 @@ export default function EnquiryDashboard() {
         <div className='mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5'>
           {[{value: rows.length,label:'Total enquiries'},{value:count('new'),label:'New'},{value:count('contacted'),label:'Contacted'},{value:count('follow_up'),label:'Follow-up'},{value:count('converted'),label:'Converted'}].map(item => <article key={item.label} className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'><p className='text-2xl font-black text-blue-950'>{item.value}</p><p className='mt-1 text-xs font-semibold text-slate-500'>{item.label}</p></article>)}
         </div>
-        <div className='mt-7 flex flex-wrap items-center justify-between gap-3'><h2 className='text-xl font-extrabold text-blue-950'>Enquiry records</h2><select value={filter} onChange={e => setFilter(e.target.value)} className='rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm'><option value='all'>All statuses</option>{statusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>
+        <div className='mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'><h2 className='text-xl font-extrabold text-blue-950'>Enquiry records</h2><div className='flex flex-col gap-2 sm:flex-row'><input type='search' value={search} onChange={e => setSearch(e.target.value)} placeholder='Search name, phone, service or course' aria-label='Search enquiries' className='min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm sm:w-72' /><select value={filter} onChange={e => setFilter(e.target.value)} aria-label='Filter enquiries by status' className='rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm'><option value='all'>All statuses</option>{statusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div></div>
         <div className='mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm'>
           {busy && <p className='p-4 text-sm text-slate-500'>Loading enquiries…</p>}
           {!busy && filteredRows.length === 0 && <p className='p-8 text-center text-sm text-slate-500'>No enquiries found for this filter.</p>}

@@ -162,13 +162,13 @@ const HomePage = () => {
         <div className='rounded-2xl border border-blue-100 bg-white p-5 shadow-sm'>
           <p className='text-3xl font-black tracking-tight text-[#174b88]'>13+ Years</p>
           <p className='mt-1 text-sm font-bold text-slate-800'>Education Experience</p>
-          <p className='mt-1 text-xs leading-5 text-slate-500'>Guidance and support across student and institutional education needs</p>
+          <p className='mt-1 text-xs leading-5 text-slate-500'>Education guidance and institutional support experience since 2013</p>
         </div>
         <div className='hidden h-14 w-px bg-blue-200 md:block' />
         <div className='rounded-2xl border border-orange-100 bg-white p-5 shadow-sm'>
           <p className='text-3xl font-black tracking-tight text-[#d97706]'>16+ Years</p>
           <p className='mt-1 text-sm font-bold text-slate-800'>IT Experience</p>
-          <p className='mt-1 text-xs leading-5 text-slate-500'>Practical technology, computer and IT support experience</p>
+          <p className='mt-1 text-xs leading-5 text-slate-500'>Technology and IT support experience since 2010</p>
         </div>
       </div>
     </section>

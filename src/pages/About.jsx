@@ -59,12 +59,12 @@ const About = () => (
         <article className='rounded-2xl border border-blue-100 bg-blue-50/70 p-6'>
           <p className='text-3xl font-black text-[#174b88]'>13+ Years</p>
           <h2 className='mt-1 text-lg font-extrabold text-[#183f78]'>Education Experience</h2>
-          <p className='mt-2 text-sm leading-6 text-slate-600'>Education guidance, student support and institutional documentation experience.</p>
+          <p className='mt-2 text-sm leading-6 text-slate-600'>Education guidance, student support and institutional documentation experience since 2013.</p>
         </article>
         <article className='rounded-2xl border border-orange-100 bg-orange-50/70 p-6'>
           <p className='text-3xl font-black text-[#d97706]'>16+ Years</p>
           <h2 className='mt-1 text-lg font-extrabold text-[#183f78]'>IT Experience</h2>
-          <p className='mt-2 text-sm leading-6 text-slate-600'>Technology and IT experience across computer systems and practical support.</p>
+          <p className='mt-2 text-sm leading-6 text-slate-600'>Technology and IT experience across computer systems and practical support since 2010.</p>
         </article>
       </div>
     </section>
