@@ -73,10 +73,13 @@ export default function ContactUs() {
       <div className='mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8'>
         <section className='relative overflow-hidden rounded-[1.75rem] bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,.38),transparent_38%),linear-gradient(145deg,#071a33,#174b88)] p-7 text-white shadow-[0_24px_60px_rgba(16,43,78,.18)] md:p-10'>
           <p className='text-sm font-bold uppercase tracking-[0.2em] text-orange-300'>{t("Contact & service enquiries","संपर्क और सेवा पूछताछ")}</p>
-          <h1 className='mt-4 text-3xl font-extrabold md:text-4xl'>{t("Book a Free Consultation with EYEPEK.","EYEPEK के साथ निःशुल्क प्रारंभिक परामर्श लें।")}</h1>
-          <p className='mt-5 leading-7 text-blue-100'>{t("Tell us whether you need student guidance, college documentation, IT support or home services. We will review your enquiry and help clarify the next practical step.","बताएँ कि आपको विद्यार्थी मार्गदर्शन, कॉलेज दस्तावेज़, IT सहायता या घरेलू सेवाओं में मदद चाहिए। हम आपकी पूछताछ देखकर अगला व्यावहारिक कदम स्पष्ट करने में मदद करेंगे।")}</p>
-          <a className='mt-8 inline-flex rounded-md bg-orange-500 px-6 py-3 font-bold text-white hover:bg-orange-400' href='tel:7004374250'>{t("Call 7004374250","7004374250 पर कॉल करें")}</a>
-          <p className='mt-6 text-sm text-blue-100'>{t("Our team can help you understand course information and identify what to confirm directly with the relevant institution.","हमारी टीम कोर्स की जानकारी समझने और संबंधित संस्थान से किन बातों की पुष्टि करनी है, यह जानने में मदद कर सकती है।")}</p>
+          <h1 className='mt-5 max-w-md text-3xl font-extrabold leading-tight !text-white md:text-4xl' style={{ color: '#ffffff' }}>{t("Let's talk about your next step.","आइए, आपके अगले कदम पर बात करें।")}</h1>
+          <p className='mt-5 max-w-lg text-base leading-8 text-blue-100'>{t("Whether you are planning your education, seeking college documentation support or need reliable technology services, EYEPEK is here to help you find a clear way forward.","चाहे आप अपनी पढ़ाई की योजना बना रहे हों, कॉलेज दस्तावेज़ों में सहायता चाहते हों या तकनीकी सेवाओं की ज़रूरत हो—EYEPEK आपको सही दिशा समझने में मदद करेगा।")}</p>
+          <a className='mt-8 inline-flex items-center justify-center rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffc15c]' href='tel:+917004374250'>{t("Call us: 70043 74250","कॉल करें: 70043 74250")}</a>
+          <div className='mt-8 border-t border-white/15 pt-6'>
+            <p className='text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300'>{t("A helpful first conversation","एक उपयोगी पहली बातचीत")}</p>
+            <p className='mt-2 max-w-md text-sm leading-7 text-blue-100'>{t("Tell us what you need. We will help clarify the available options and what you should confirm with the relevant institution or service provider.","हमें अपनी ज़रूरत बताएँ। हम उपलब्ध विकल्पों और संबंधित संस्थान या सेवा प्रदाता से पुष्टि की जाने वाली बातों को स्पष्ट करने में मदद करेंगे।")}</p>
+          </div>
         </section>
 
         <section className='rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_rgba(16,43,78,.07)] sm:p-8 md:p-10'>
