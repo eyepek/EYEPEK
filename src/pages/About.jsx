@@ -64,7 +64,7 @@ const About = () => (
       <div className='mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_.85fr]'>
         <div>
           <p className='inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'>About EYEPEK</p>
-          <h1 className='mt-6 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl md:text-6xl'>Guidance that brings your next step into focus.</h1>
+          <h1 className='mt-6 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight !text-white sm:text-5xl md:text-6xl' style={{ color: '#ffffff' }}>Guidance that brings your next step into focus.</h1>
           <p className='mt-6 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg'>EYEPEK is an Education & Technology Services platform supporting students, families, educational institutions and businesses. We bring education guidance, institutional documentation support and practical IT services together—so you can understand your options and move forward with greater clarity.</p>
           <div className='mt-8 flex flex-wrap gap-3'>
             <Link to='/contact' className='inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>Talk to EYEPEK <FaArrowRight /></Link>
