@@ -157,22 +157,6 @@ const HomePage = () => {
       </div>
     </section>
 
-    <section className='relative z-10 border-b border-blue-100 bg-[#f4f8ff] px-5 py-9 sm:px-8 md:px-10'>
-      <div className='mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] md:items-center'>
-        <div className='rounded-2xl border border-blue-100 bg-white p-5 shadow-sm'>
-          <p className='text-3xl font-black tracking-tight text-[#174b88]'>13+ Years</p>
-          <p className='mt-1 text-sm font-bold text-slate-800'>Education Experience</p>
-          <p className='mt-1 text-xs leading-5 text-slate-500'>Education guidance and institutional support experience since 2013</p>
-        </div>
-        <div className='hidden h-14 w-px bg-blue-200 md:block' />
-        <div className='rounded-2xl border border-orange-100 bg-white p-5 shadow-sm'>
-          <p className='text-3xl font-black tracking-tight text-[#d97706]'>16+ Years</p>
-          <p className='mt-1 text-sm font-bold text-slate-800'>IT Experience</p>
-          <p className='mt-1 text-xs leading-5 text-slate-500'>Technology and IT support experience since 2010</p>
-        </div>
-      </div>
-    </section>
-
     <section id='audience' className='relative z-10 bg-white px-5 py-10 sm:px-8 md:px-10 md:py-14'>
       <div className='mx-auto max-w-7xl'>
         <div className='text-center'>
@@ -370,6 +354,22 @@ const HomePage = () => {
           <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>{t('A clear way forward','आगे बढ़ने का स्पष्ट रास्ता')}</p>
           <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>{t('Why people come to EYEPEK','लोग EYEPEK से क्यों जुड़ते हैं')}</h2>
           <p className='mt-5 text-base leading-8 text-slate-600'>{t('When information is scattered, it is difficult to know what to do next. We aim to make the first conversation easier: understand the requirement, organise the questions, explain the practical steps and help you connect with the appropriate institution or service.','जब जानकारी अलग-अलग जगह बिखरी हो, तो अगला कदम समझना मुश्किल हो सकता है। हमारा उद्देश्य पहली बातचीत को आसान बनाना है: ज़रूरत समझना, सवाल व्यवस्थित करना, व्यावहारिक चरण बताना और आपको संबंधित संस्थान या सेवा से जुड़ने में मदद करना।')}</p>
+
+          <section className='relative z-10 mt-8 rounded-2xl border border-blue-100 bg-[#f4f8ff] px-5 py-9 sm:px-8 md:px-10'>
+                <div className='mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] md:items-center'>
+                  <div className='rounded-2xl border border-blue-100 bg-white p-5 shadow-sm'>
+                    <p className='text-3xl font-black tracking-tight text-[#174b88]'>13+ Years</p>
+                    <p className='mt-1 text-sm font-bold text-slate-800'>Education Experience</p>
+                    <p className='mt-1 text-xs leading-5 text-slate-500'>Education guidance and institutional support experience since 2013</p>
+                  </div>
+                  <div className='hidden h-14 w-px bg-blue-200 md:block' />
+                  <div className='rounded-2xl border border-orange-100 bg-white p-5 shadow-sm'>
+                    <p className='text-3xl font-black tracking-tight text-[#d97706]'>16+ Years</p>
+                    <p className='mt-1 text-sm font-bold text-slate-800'>IT Experience</p>
+                    <p className='mt-1 text-xs leading-5 text-slate-500'>Technology and IT support experience since 2010</p>
+                  </div>
+                </div>
+              </section>
           <a href='/contact' className='mt-7 inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>{t('Start a conversation','बातचीत शुरू करें')}<FaArrowRight/></a>
         </div>
         <div className='grid gap-4 sm:grid-cols-2'>
