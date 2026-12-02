@@ -1,7 +1,7 @@
 {
   "packageId": "com.eyepek.college",
   "host": "www.eyepek.com",
-  "name": "EYEPEK College",
+  "name": "EYEPEK",
   "launcherName": "EYEPEK",
   "display": "standalone",
   "themeColor": "#172554",
@@ -20,8 +20,8 @@
     "path": "./eyepek-upload-key.jks",
     "alias": "eyepek-upload"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://www.eyepek.com/manifest.webmanifest",
@@ -43,5 +43,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.1"
 }
