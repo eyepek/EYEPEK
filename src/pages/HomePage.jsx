@@ -202,11 +202,11 @@ const HomePage = () => {
               <span className="h-2 w-2 rounded-full bg-[#f5a623]" /> {t("One platform. Education, institutions & technology.", "एक प्लेटफॉर्म। शिक्षा, संस्थान और तकनीक।")}
             </p>
             <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight text-[#183f78] sm:text-4xl md:text-[2.7rem]">
-              {t("Education & Technology. One Trusted Partner.", "शिक्षा और तकनीक के लिए आपका भरोसेमंद साथी।")}
+              {t("Practical guidance. Clear next steps.", "व्यावहारिक मार्गदर्शन। अगले कदमों की स्पष्टता।")}
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-7 text-slate-600 sm:text-base lg:justify-self-end">
-            {t("From student guidance and college documentation to practical IT solutions, get the support you need in one place.", "विद्यार्थी मार्गदर्शन और कॉलेज दस्तावेज़ों से लेकर IT सेवाओं तक, अपनी ज़रूरत की सहायता एक ही जगह पाएँ।")}
+            {t("We help students, institutions and businesses understand their options, organise requirements and take informed next steps across education and technology.", "हम विद्यार्थियों, संस्थानों और व्यवसायों को शिक्षा और तकनीक से जुड़े विकल्प समझने, ज़रूरतें व्यवस्थित करने और सोच-समझकर अगले कदम उठाने में मदद करते हैं।")}
           </p>
         </div>
 
@@ -352,8 +352,8 @@ const HomePage = () => {
       <div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center'>
         <div>
           <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>{t('A clear way forward','आगे बढ़ने का स्पष्ट रास्ता')}</p>
-          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>{t('Why people come to EYEPEK','लोग EYEPEK से क्यों जुड़ते हैं')}</h2>
-          <p className='mt-5 text-base leading-8 text-slate-600'>{t('When information is scattered, it is difficult to know what to do next. We aim to make the first conversation easier: understand the requirement, organise the questions, explain the practical steps and help you connect with the appropriate institution or service.','जब जानकारी अलग-अलग जगह बिखरी हो, तो अगला कदम समझना मुश्किल हो सकता है। हमारा उद्देश्य पहली बातचीत को आसान बनाना है: ज़रूरत समझना, सवाल व्यवस्थित करना, व्यावहारिक चरण बताना और आपको संबंधित संस्थान या सेवा से जुड़ने में मदद करना।')}</p>
+          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>{t('A clearer way to move forward','आगे बढ़ने का अधिक स्पष्ट रास्ता')}</h2>
+          <p className='mt-5 text-base leading-8 text-slate-600'>{t('Big decisions become easier when the information is clear. EYEPEK starts by understanding your requirement, explaining practical options and helping you prepare the right questions and documents. We aim to make every interaction clear, useful and transparent.','जब जानकारी स्पष्ट हो, तो बड़े फैसले लेना आसान होता है। EYEPEK आपकी ज़रूरत समझकर व्यावहारिक विकल्प बताने और सही सवाल व दस्तावेज़ तैयार करने में मदद करता है। हमारा प्रयास हर बातचीत को स्पष्ट, उपयोगी और पारदर्शी बनाना है।')}</p>
 
           <section className='relative z-10 mt-8 rounded-2xl border border-blue-100 bg-[#f4f8ff] px-5 py-9 sm:px-8 md:px-10'>
                 <div className='mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] md:items-center'>
