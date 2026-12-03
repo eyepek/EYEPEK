@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import NavBar from './components/NavBar'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
@@ -19,6 +19,51 @@ import EnquiryDashboard from './pages/EnquiryDashboard'
 
 const App = () => {
   const location = useLocation()
+
+  useEffect(() => {
+    const path = location.pathname.replace(/\\/$/, '') || '/'
+    const serviceNames = {
+      education: ['Course & Admission Guidance | EYEPEK', 'Get course selection, BBA, BCA, MBA, MCA and nursing admission guidance, eligibility information and document checklists.'],
+      'business-support': ['College Affiliation & AICTE Documentation Support | EYEPEK', 'Get process guidance for college affiliation, applicable AICTE documentation, institutional compliance and renewal records.'],
+      'online-tutoring': ['Online Tutoring & Learning Support | EYEPEK', 'Explore online and offline tutoring enquiries, subject-wise learning support and tutor registration with EYEPEK.'],
+      'it-support': ['Computer, Laptop & IT Support Services | EYEPEK', 'Practical computer, laptop, software, printer, Wi-Fi, networking, CCTV and remote IT support.'],
+      'home-services': ['Home Maintenance Services | EYEPEK', 'Enquire about home maintenance, electrical, plumbing, installation and CCTV support services.'],
+    }
+    const pages = {
+      '/': ['Education & Admission Guidance, College Support & IT Services | EYEPEK', 'EYEPEK helps students with BBA, BCA, MBA, MCA and nursing course guidance, supports colleges with affiliation and AICTE-related documentation, offers tutoring enquiries and IT support.'],
+      '/about': ['About EYEPEK | Education & Technology Services', 'Learn about EYEPEK and its education guidance, college documentation support, online tutoring and practical IT services.'],
+      '/contact': ['Contact EYEPEK | Admission, College & IT Support Enquiries', 'Contact EYEPEK for course and admission guidance, college affiliation documentation support, tutoring enquiries and IT services.'],
+    }
+    let page = pages[path]
+    if (path.startsWith('/services/')) page = serviceNames[path.split('/')[2]] || null
+    if (!page) return
+    const [title, description] = page
+    document.title = title
+    const setMeta = (selector, attribute, value, create) => {
+      let element = document.head.querySelector(selector)
+      if (!element) {
+        element = document.createElement('meta')
+        element.setAttribute(create[0], create[1])
+        document.head.appendChild(element)
+      }
+      element.setAttribute(attribute, value)
+    }
+    setMeta('meta[name="description"]', 'content', description, ['name', 'description'])
+    setMeta('meta[property="og:title"]', 'content', title, ['property', 'og:title'])
+    setMeta('meta[property="og:description"]', 'content', description, ['property', 'og:description'])
+    setMeta('meta[property="og:url"]', 'content', 'https://www.eyepek.com' + path, ['property', 'og:url'])
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image', ['name', 'twitter:card'])
+    setMeta('meta[name="twitter:title"]', 'content', title, ['name', 'twitter:title'])
+    setMeta('meta[name="twitter:description"]', 'content', description, ['name', 'twitter:description'])
+    let canonical = document.head.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = 'https://www.eyepek.com' + path
+  }, [location.pathname])
+
   return (
     <LanguageProvider>
     {location.pathname.startsWith('/learning') ? <LearningPlatform /> : <div>
