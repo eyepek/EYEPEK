@@ -21,7 +21,7 @@ const App = () => {
   const location = useLocation()
 
   useEffect(() => {
-    const path = location.pathname.replace(/\\/$/, '') || '/'
+    const path = (location.pathname.endsWith('/') && location.pathname !== '/') ? location.pathname.slice(0, -1) : location.pathname
     const serviceNames = {
       education: ['Course & Admission Guidance | EYEPEK', 'Get course selection, BBA, BCA, MBA, MCA and nursing admission guidance, eligibility information and document checklists.'],
       'business-support': ['College Affiliation & AICTE Documentation Support | EYEPEK', 'Get process guidance for college affiliation, applicable AICTE documentation, institutional compliance and renewal records.'],
