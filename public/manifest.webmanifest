@@ -2,7 +2,7 @@
   "id": "/",
   "name": "EYEPEK",
   "short_name": "EYEPEK",
-  "description": "Education guidance, IT support, home services, and business support from EYEPEK.",
+  "description": "Education and admission guidance, college affiliation documentation support, online tutoring enquiries, and IT support services from EYEPEK.",
   "lang": "en-IN",
   "start_url": "/",
   "scope": "/",
@@ -10,7 +10,9 @@
   "orientation": "portrait-primary",
   "background_color": "#f8fafc",
   "theme_color": "#172554",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "/images/eyepek-app-icon-192.png",
