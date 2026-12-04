@@ -379,6 +379,7 @@ const HomePage = () => {
                     <p className='mt-1 text-xs leading-5 text-slate-500'>Computer systems, software, networking and practical IT support experience since 2010</p>
                   </div>
                 </div>
+                <p className='mt-3 text-xs leading-5 text-slate-500'>{t('These figures describe professional experience in education and IT since the stated years; they are not student-count or placement claims.', 'ये आँकड़े बताए गए वर्षों से शिक्षा और IT क्षेत्र के पेशेवर अनुभव को दर्शाते हैं; ये विद्यार्थियों की संख्या या प्लेसमेंट के दावे नहीं हैं।')}</p>
               </section>
           <a href='/contact' className='mt-7 inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>{t('Start a conversation','बातचीत शुरू करें')}<FaArrowRight/></a>
         </div>
