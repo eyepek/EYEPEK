@@ -126,10 +126,10 @@ const HomePage = () => {
           </div>
           <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Education Guidance. Institutional Support. Clearer Opportunities.', 'शिक्षा मार्गदर्शन। संस्थागत सहायता। बेहतर अवसर।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
-            {hi ? <>एडमिशन मार्गदर्शन। <span className='text-[#ffb13b]'>AICTE सहायता और कॉलेज संबद्धता।</span></> : <>Admissions.<br/><span className='text-[#ffb13b]'>AICTE Support & College Affiliation.</span></>}
+            {hi ? <>एडमिशन मार्गदर्शन। <span className='text-[#ffb13b]'>AICTE सहायता और कॉलेज संबद्धता।</span></> : <>Admissions.<br/><span className='text-[#ffb13b]'>AICTE Support. College Affiliation.</span></>}
           </h1>
           <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
-            {t('From student admissions to AICTE-related documentation and college affiliation processes, EYEPEK provides practical guidance to students, colleges and institutions—helping you understand requirements, organise documents and take the next step with confidence.', 'विद्यार्थियों के एडमिशन से लेकर AICTE से जुड़े दस्तावेज़ों और कॉलेज संबद्धता प्रक्रिया तक—EYEPEK विद्यार्थियों, कॉलेजों और संस्थानों को आवश्यकताओं को समझने, दस्तावेज़ व्यवस्थित करने और अगले कदम की योजना बनाने में मदद करता है।')}
+            {t('For students, EYEPEK provides course selection and admission guidance. For colleges and institutions, we offer independent AICTE-related documentation support and university affiliation process guidance—helping you understand requirements, organise records and plan the next step.', 'विद्यार्थियों के एडमिशन से लेकर AICTE से जुड़े दस्तावेज़ों और कॉलेज संबद्धता प्रक्रिया तक—EYEPEK विद्यार्थियों, कॉलेजों और संस्थानों को आवश्यकताओं को समझने, दस्तावेज़ व्यवस्थित करने और अगले कदम की योजना बनाने में मदद करता है।')}
           </p>
           <div className='mt-9 flex flex-wrap items-center gap-3'>
             <a href='#national-services' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore Our Services', 'हमारी सेवाएँ देखें')} <FaArrowRight aria-hidden='true' /></a>
