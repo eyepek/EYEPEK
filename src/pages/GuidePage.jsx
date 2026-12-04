@@ -184,11 +184,11 @@ const guides = {
     related: '/services/it-support',
   },
 
-  'bihar-college-admission-checklist': {
-    category: 'Bihar Admissions',
-    title: 'College Admission in Bihar: A Student Document and Verification Checklist',
-    description: 'A practical Bihar-focused checklist for students comparing BBA, BCA, MBA and MCA colleges, preparing admission documents and verifying course details before paying fees.',
-    intro: 'Students applying to colleges in Bihar should compare the course, institution and admission conditions carefully. The exact eligibility, dates and document list depend on the university, institution, programme and admission session.',
+  'college-admission-document-checklist': {
+    category: 'Admission Guidance',
+    title: 'College Admission: Student Document and Verification Checklist',
+    description: 'A practical checklist for students comparing BBA, BCA, MBA and MCA colleges, preparing admission documents and verifying course details before paying fees.',
+    intro: 'Students applying to colleges should compare the course, institution and admission conditions carefully. The exact eligibility, dates and document list depend on the university, institution, programme and admission session.',
     sections: [
       ['1. Shortlist the right course and institution', 'Compare the programme you want to study, the awarding university, course mode, duration, subjects, facilities and location. For BBA, BCA, MBA and MCA, read the current programme information rather than relying only on advertisements.'],
       ['2. Verify affiliation and course status', 'Check the institution and the specific programme through the relevant university and official regulator or council, wherever applicable. Confirm the current academic session and approved intake directly with the competent authority.'],
@@ -200,10 +200,10 @@ const guides = {
     note: 'EYEPEK can help students understand course options, admission steps and document checklists for BBA, BCA, MBA and MCA. This is general guidance, not an official admission notice. Current eligibility, recognition, fees, dates and admission decisions must be confirmed with the relevant institution and authority.',
     related: '/services/education',
   },
-  'bihar-college-affiliation-document-preparation': {
-    category: 'Bihar College Documentation',
-    title: 'College Affiliation in Bihar: How to Prepare an Organised Document File',
-    description: 'A practical guide for educational institutions in Bihar to organise affiliation, governance, faculty, infrastructure and compliance records before checking the latest official requirements.',
+  'college-affiliation-document-preparation': {
+    category: 'College Documentation',
+    title: 'College Affiliation: How to Prepare an Organised Document File',
+    description: 'A practical guide for educational institutions to organise affiliation, governance, faculty, infrastructure and compliance records before checking the latest official requirements.',
     intro: 'Affiliation documentation should begin with the latest official notice from the relevant university or authority. Requirements vary by institution type, programme, location and academic session, so a generic checklist cannot replace the prescribed one.',
     sections: [
       ['1. Identify the correct university and application route', 'Confirm the affiliating university, programme, application category, academic session, applicable regulations, portal and submission deadline. Use the current official notification and formats.'],
@@ -216,10 +216,10 @@ const guides = {
     note: 'EYEPEK provides process guidance and documentation organisation support for institutions. EYEPEK is not a university, AICTE or government authority and cannot grant affiliation or guarantee approval. Final requirements and decisions rest with the competent authority.',
     related: '/services/business-support',
   },
-  'bihar-computer-printer-wifi-support-checklist': {
-    category: 'IT Support in Bihar',
+  'computer-printer-wifi-support-checklist': {
+    category: 'IT Support',
     title: 'Computer, Printer and Wi-Fi Problems: A Safe First-Check Guide',
-    description: 'A simple checklist for students, homes and offices in Bihar to narrow down common laptop, desktop, printer and Wi-Fi issues before arranging technical support.',
+    description: 'A simple checklist for students, homes and offices to narrow down common laptop, desktop, printer and Wi-Fi issues before arranging technical support.',
     intro: 'When a computer, printer or Wi-Fi connection stops working, a few safe checks can help identify the issue. Protect important files and avoid opening electrical equipment or changing advanced settings if you are unsure.',
     sections: [
       ['1. Identify what is affected', 'Check whether the issue affects one device or several devices. Note when it started, any recent update or change, and the exact error message. This information helps narrow down the cause.'],
