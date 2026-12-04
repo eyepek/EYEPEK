@@ -139,8 +139,8 @@ const HomePage = () => {
             <p className='mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-200'>{t('Explore our three core services', 'हमारी तीन मुख्य सेवाएँ')}</p>
             <div className='grid gap-2 sm:grid-cols-3'>
               <a href='/course-finder' className='group inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-3 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-[#ffbd59] hover:bg-white/15'><FaGraduationCap className='shrink-0 text-[#ffbd59]'/> <span>{t('Admission guidance', 'प्रवेश मार्गदर्शन')}</span><FaArrowRight className='ml-auto shrink-0 text-xs text-[#ffbd59]'/></a>
-              <a href='/services/business-support' className='group inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-3 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-[#ffbd59] hover:bg-white/15'><FaUniversity className='shrink-0 text-[#ffbd59]'/> <span>{t('AICTE documentation support', 'AICTE दस्तावेज़ सहायता')}</span><FaArrowRight className='ml-auto shrink-0 text-xs text-[#ffbd59]'/></a>
-              <a href='/services/business-support' className='group inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-3 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-[#ffbd59] hover:bg-white/15'><FaFileAlt className='shrink-0 text-[#ffbd59]'/> <span>{t('College affiliation guidance', 'कॉलेज संबद्धता मार्गदर्शन')}</span><FaArrowRight className='ml-auto shrink-0 text-xs text-[#ffbd59]'/></a>
+              <a href='/services/aicte-documentation' className='group inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-3 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-[#ffbd59] hover:bg-white/15'><FaUniversity className='shrink-0 text-[#ffbd59]'/> <span>{t('AICTE documentation support', 'AICTE दस्तावेज़ सहायता')}</span><FaArrowRight className='ml-auto shrink-0 text-xs text-[#ffbd59]'/></a>
+              <a href='/services/college-affiliation' className='group inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-3 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-[#ffbd59] hover:bg-white/15'><FaFileAlt className='shrink-0 text-[#ffbd59]'/> <span>{t('College affiliation guidance', 'कॉलेज संबद्धता मार्गदर्शन')}</span><FaArrowRight className='ml-auto shrink-0 text-xs text-[#ffbd59]'/></a>
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@ const HomePage = () => {
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 02", "मुख्य सेवा 02")}</span>
               <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("AICTE Documentation Support", "AICTE दस्तावेज़ सहायता")}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("Guidance on applicable AICTE processes, document preparation, institutional records, compliance requirements and renewal-related paperwork.", "जहाँ लागू हो, AICTE प्रक्रिया, दस्तावेज़ तैयार करने, संस्थागत रिकॉर्ड, अनुपालन आवश्यकताओं और नवीनीकरण संबंधी कागज़ात पर मार्गदर्शन।")}</p>
-              <a href="/services/business-support" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore AICTE support", "AICTE सहायता देखें")} <FaArrowRight /></a>
+              <a href="/services/aicte-documentation" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore AICTE support", "AICTE सहायता देखें")} <FaArrowRight /></a>
             </div>
           </article>
           <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -252,7 +252,7 @@ const HomePage = () => {
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 03", "मुख्य सेवा 03")}</span>
               <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("College Affiliation Support", "कॉलेज संबद्धता सहायता")}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("Understand affiliation procedures, university coordination, institutional documentation, renewals and the records colleges may need to organise.", "संबद्धता प्रक्रिया, विश्वविद्यालय समन्वय, संस्थागत दस्तावेज़, नवीनीकरण और कॉलेजों के आवश्यक रिकॉर्ड व्यवस्थित करने में मार्गदर्शन पाएँ।")}</p>
-              <a href="/services/business-support" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore affiliation support", "संबद्धता सहायता देखें")} <FaArrowRight /></a>
+              <a href="/services/college-affiliation" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore affiliation support", "संबद्धता सहायता देखें")} <FaArrowRight /></a>
             </div>
           </article>
         </div>
