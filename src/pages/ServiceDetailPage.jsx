@@ -4,6 +4,42 @@ import { FaArrowRight, FaCheckCircle, FaPhoneAlt, FaLaptopCode, FaDesktop, FaNet
 import { useLanguage } from '../LanguageContext';
 
 const servicePages = {
+  'aicte-documentation': {
+    title: 'AICTE Documentation & Compliance Support',
+    processTitle: 'How AICTE documentation support works',
+    process: ['Identify the institution, programme and the AICTE requirements that apply.', 'Review the latest official notices, approval handbook and applicable checklist.', 'Organise institutional information and supporting documents for internal review.', 'The institution submits its application through the official channel; AICTE and the competent authority make all decisions.'],
+    metaTitle: 'AICTE Documentation Support & Compliance Guidance | EYEPEK',
+    description: 'EYEPEK offers process guidance and documentation support for applicable AICTE-related requirements, institutional records, compliance preparation and renewal paperwork. Official approval decisions remain with AICTE and the competent authority.',
+    intro: 'Practical guidance for colleges and educational institutions preparing applicable AICTE-related documentation, institutional records, compliance information and renewal paperwork.',
+    services: [
+      'Guidance to understand which AICTE processes and requirements may apply to an institution or programme',
+      'AICTE-related document checklist preparation using current official guidance',
+      'Organisation of faculty, infrastructure, facilities and institutional records',
+      'Support arranging declarations, policies, proceedings and supporting documents',
+      'Compliance and renewal documentation preparation guidance',
+      'Internal document review for completeness and consistency before institutional submission',
+      'Guidance to identify official AICTE notices, portals and applicable deadlines',
+    ],
+    note: 'EYEPEK is an independent guidance and documentation support service, not AICTE or a government regulator. Applicability, eligibility, fees, deadlines and submission requirements must be verified from current official AICTE guidance. Only AICTE and the competent authorities can grant approval or make regulatory decisions.',
+  },
+  'college-affiliation': {
+    title: 'College Affiliation & University Documentation Support',
+    processTitle: 'How college affiliation support works',
+    process: ['Identify the university, state authority, college and proposed programmes.', 'Confirm the current affiliation rules, eligibility conditions and official checklist.', 'Organise land, building, faculty, governing body, infrastructure and institutional records as applicable.', 'The institution submits its application; the university or competent authority conducts review and makes the final decision.'],
+    metaTitle: 'College Affiliation & University Documentation Support | EYEPEK',
+    description: 'Get process guidance and documentation support for college affiliation, university coordination, institutional records, continuation of affiliation, compliance and renewal preparation with EYEPEK.',
+    intro: 'Structured process guidance for colleges and institutions preparing university affiliation applications, continuation records, institutional documents and compliance paperwork.',
+    services: [
+      'University affiliation process guidance for colleges and academic programmes',
+      'Affiliation and continuation-of-affiliation document checklist preparation',
+      'Organisation of governing body, trust or society and institutional records, as applicable',
+      'Guidance on faculty, infrastructure, land, building and facility documentation',
+      'Support arranging proceedings, declarations, policies and institutional reports',
+      'Compliance, inspection-readiness and renewal documentation guidance',
+      'University coordination and application-readiness support',
+    ],
+    note: 'Affiliation rules differ by university, state, course and academic session. EYEPEK provides independent process guidance and document organisation only; it is not a university or approval authority and cannot guarantee affiliation. Verify current requirements and decisions with the relevant university and competent authority.',
+  },
   education: {
     title: 'Admission & Career Consultancy',
     processTitle: 'How admission guidance works',
@@ -100,7 +136,26 @@ const servicePages = {
   },
 };
 
-const serviceHindi = { 'online-tutoring': {
+const serviceHindi = {
+ 'aicte-documentation': {
+  title:'AICTE दस्तावेज़ और अनुपालन सहायता', metaTitle:'AICTE दस्तावेज़ सहायता और अनुपालन मार्गदर्शन | EYEPEK',
+  description:'जहाँ लागू हो, AICTE प्रक्रिया, संस्थागत रिकॉर्ड, अनुपालन और नवीनीकरण संबंधी दस्तावेज़ों के लिए मार्गदर्शन। अंतिम निर्णय AICTE और सक्षम प्राधिकरण का होता है।',
+  intro:'कॉलेजों और शैक्षणिक संस्थानों के लिए लागू AICTE दस्तावेज़, संस्थागत रिकॉर्ड और अनुपालन तैयारी में व्यावहारिक मार्गदर्शन।',
+  processTitle:'AICTE दस्तावेज़ सहायता कैसे काम करती है',
+  process:['संस्थान और कोर्स के लिए लागू AICTE आवश्यकताओं की पहचान करें।','नवीनतम आधिकारिक सूचना और चेकलिस्ट देखें।','संस्थागत जानकारी और सहायक दस्तावेज़ व्यवस्थित करें।','संस्थान आधिकारिक माध्यम से आवेदन जमा करता है; निर्णय AICTE और सक्षम प्राधिकरण लेते हैं।'],
+  services:['लागू AICTE प्रक्रिया और आवश्यकताओं को समझने में मार्गदर्शन','AICTE दस्तावेज़ों की चेकलिस्ट और रिकॉर्ड व्यवस्थित करना','फैकल्टी, इंफ्रास्ट्रक्चर और संस्थागत जानकारी तैयार करने में सहायता','घोषणाएँ, नीतियाँ और कार्यवाही विवरण व्यवस्थित करना','अनुपालन और नवीनीकरण दस्तावेज़ों की तैयारी में मार्गदर्शन','आवेदन से पहले दस्तावेज़ों की पूर्णता जाँचने में सहायता'],
+  note:'EYEPEK स्वतंत्र मार्गदर्शन और दस्तावेज़ सहायता देता है; यह AICTE या सरकारी नियामक संस्था नहीं है। लागू नियम और समय-सीमा आधिकारिक AICTE स्रोत से जाँचें। मंज़ूरी का निर्णय केवल AICTE और सक्षम प्राधिकरण लेते हैं।',
+ },
+ 'college-affiliation': {
+  title:'कॉलेज संबद्धता और विश्वविद्यालय दस्तावेज़ सहायता', metaTitle:'कॉलेज संबद्धता और विश्वविद्यालय दस्तावेज़ सहायता | EYEPEK',
+  description:'कॉलेज संबद्धता, विश्वविद्यालय समन्वय, संस्थागत रिकॉर्ड, निरंतर संबद्धता, अनुपालन और नवीनीकरण के लिए प्रक्रिया व दस्तावेज़ मार्गदर्शन।',
+  intro:'कॉलेजों और संस्थानों के लिए विश्वविद्यालय संबद्धता आवेदन, संस्थागत दस्तावेज़ और अनुपालन तैयारी में व्यवस्थित मार्गदर्शन।',
+  processTitle:'कॉलेज संबद्धता सहायता कैसे काम करती है',
+  process:['संबंधित विश्वविद्यालय, राज्य प्राधिकरण, कॉलेज और कोर्स की पहचान करें।','वर्तमान संबद्धता नियम और आधिकारिक चेकलिस्ट की पुष्टि करें।','लागू होने पर भूमि, भवन, फैकल्टी, गवर्निंग बॉडी और इंफ्रास्ट्रक्चर रिकॉर्ड व्यवस्थित करें।','संस्थान आवेदन जमा करता है; अंतिम निर्णय विश्वविद्यालय या सक्षम प्राधिकरण का होता है।'],
+  services:['कॉलेज और कोर्स के लिए विश्वविद्यालय संबद्धता प्रक्रिया का मार्गदर्शन','नई और निरंतर संबद्धता के दस्तावेज़ों की चेकलिस्ट','गवर्निंग बॉडी, ट्रस्ट या सोसाइटी के रिकॉर्ड व्यवस्थित करना, जहाँ लागू हो','फैकल्टी, भूमि, भवन और इंफ्रास्ट्रक्चर दस्तावेज़ों में सहायता','कार्यवाही विवरण, घोषणाएँ, नीतियाँ और संस्थागत रिपोर्ट तैयार करने में मार्गदर्शन','अनुपालन, निरीक्षण तैयारी और नवीनीकरण दस्तावेज़ सहायता','विश्वविद्यालय समन्वय और आवेदन तैयारी में सहायता'],
+  note:'संबद्धता के नियम विश्वविद्यालय, राज्य, कोर्स और सत्र के अनुसार अलग होते हैं। EYEPEK स्वतंत्र प्रक्रिया और दस्तावेज़ मार्गदर्शन देता है; संबद्धता की गारंटी नहीं देता। वर्तमान नियम संबंधित विश्वविद्यालय से पक्के करें।',
+ },
+ 'online-tutoring': {
   title:'ऑनलाइन ट्यूटर और ट्यूशन सेवाएँ', metaTitle:'ऑनलाइन ट्यूटर और ट्यूशन सेवाएँ | EYEPEK',
   description:'स्कूल, कॉलेज, कंप्यूटर और प्रोग्रामिंग की पढ़ाई के लिए ऑनलाइन ट्यूटरिंग सहायता और ट्यूटर पंजीकरण की जानकारी।',
   intro:'विषय-आधारित ऑनलाइन पढ़ाई और ट्यूटर से जुड़ने के लिए EYEPEK से जानकारी पाएँ।',
