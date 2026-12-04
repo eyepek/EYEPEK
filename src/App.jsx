@@ -31,9 +31,9 @@ const App = () => {
       'home-services': ['Home Maintenance Services | EYEPEK', 'Enquire about home maintenance, electrical, plumbing, installation and CCTV support services.'],
     }
     const pages = {
-      '/': ['Admissions, AICTE & College Affiliation Support | EYEPEK', 'Explore admission guidance, AICTE-related documentation support and college affiliation process guidance with EYEPEK. Get help with eligibility, admission steps, institutional documents and compliance requirements.'],
-      '/about': ['About EYEPEK | Education & Technology Services', 'Learn about EYEPEK and its education guidance, college documentation support, online tutoring and practical IT services.'],
-      '/contact': ['Contact EYEPEK | Admission, College & IT Support Enquiries', 'Contact EYEPEK for course and admission guidance, college affiliation documentation support, tutoring enquiries and IT services.'],
+      '/': ['Admission Guidance, AICTE Documentation & College Affiliation | EYEPEK', 'EYEPEK offers admission and career guidance, AICTE-related documentation support where applicable, and college affiliation process guidance for students and educational institutions.'],
+      '/about': ['About EYEPEK | Admission, AICTE & College Affiliation Support', 'Learn about EYEPEK admission guidance, AICTE documentation support and college affiliation process guidance for students and institutions.'],
+      '/contact': ['Contact EYEPEK | Admission, AICTE & College Affiliation Enquiries', 'Contact EYEPEK for admission and career guidance, AICTE documentation support, college affiliation guidance and institutional documentation enquiries.'],
     }
     let page = pages[path]
     if (path.startsWith('/services/')) page = serviceNames[path.split('/')[2]] || null
