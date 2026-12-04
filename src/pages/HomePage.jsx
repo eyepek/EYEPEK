@@ -219,31 +219,40 @@ const HomePage = () => {
         </div>
 
         <div className="mb-10 grid items-stretch gap-5 md:grid-cols-3">
-          <article className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)]">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt={t("Students discussing study options", "पढ़ाई के विकल्पों पर चर्चा करते विद्यार्थी")} className="h-44 w-full object-cover" loading="lazy" />
+          <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt={t("Students exploring higher education options", "उच्च शिक्षा के विकल्प देखते विद्यार्थी")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("For students", "विद्यार्थियों के लिए")}</span>
+            </div>
             <div className="p-6">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Service 01", "सेवा 01")}</span>
-              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("Admission & Career Consultancy", "एडमिशन और करियर कंसल्टेंसी")}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Course selection, eligibility guidance, college options, admission steps and document checklists.", "कोर्स चयन, पात्रता मार्गदर्शन, कॉलेज विकल्प, प्रवेश प्रक्रिया और दस्तावेज़ चेकलिस्ट।")}</p>
-              <a href="/services/education" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore admission support", "प्रवेश सहायता देखें")} <FaArrowRight /></a>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 01", "मुख्य सेवा 01")}</span>
+              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("Admission & Career Guidance", "एडमिशन और करियर मार्गदर्शन")}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Explore BBA, BCA, MBA, MCA and nursing options with guidance on course selection, eligibility, college options, admission steps and required documents.", "BBA, BCA, MBA, MCA और नर्सिंग कोर्स के विकल्पों के साथ चयन, पात्रता, कॉलेज, प्रवेश प्रक्रिया और आवश्यक दस्तावेज़ों पर मार्गदर्शन पाएँ।")}</p>
+              <a href="/services/education" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore admission guidance", "एडमिशन मार्गदर्शन देखें")} <FaArrowRight /></a>
             </div>
           </article>
-          <article className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)]">
-            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt={t("College documentation on a desk", "मेज़ पर कॉलेज के दस्तावेज़")} className="h-44 w-full object-cover" loading="lazy" />
+          <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt={t("Institutional compliance documents", "संस्थान के अनुपालन दस्तावेज़")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("For institutions", "संस्थानों के लिए")}</span>
+            </div>
             <div className="p-6">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">{t("Service 02", "सेवा 02")}</span>
-              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("College Affiliation & AICTE Support", "कॉलेज संबद्धता और AICTE सहायता")}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Process guidance, affiliation documentation, AICTE-related paperwork, compliance and renewal support.", "प्रक्रिया मार्गदर्शन, संबद्धता दस्तावेज़, AICTE संबंधी कागज़ात, अनुपालन और नवीनीकरण सहायता।")}</p>
-              <a href="/services/business-support" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore institution support", "संस्थान सहायता देखें")} <FaArrowRight /></a>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 02", "मुख्य सेवा 02")}</span>
+              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("AICTE Documentation Support", "AICTE दस्तावेज़ सहायता")}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Guidance on applicable AICTE processes, document preparation, institutional records, compliance requirements and renewal-related paperwork.", "जहाँ लागू हो, AICTE प्रक्रिया, दस्तावेज़ तैयार करने, संस्थागत रिकॉर्ड, अनुपालन आवश्यकताओं और नवीनीकरण संबंधी कागज़ात पर मार्गदर्शन।")}</p>
+              <a href="/services/business-support" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore AICTE support", "AICTE सहायता देखें")} <FaArrowRight /></a>
             </div>
           </article>
-          <article className="overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)]">
-            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt={t("Tutor supporting a student", "विद्यार्थी की मदद करते ट्यूटर")} className="h-44 w-full object-cover" loading="lazy" />
+          <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt={t("Modern educational institution building", "आधुनिक शैक्षणिक संस्थान")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("For colleges", "कॉलेजों के लिए")}</span>
+            </div>
             <div className="p-6">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-violet-700">{t("Service 03", "सेवा 03")}</span>
-              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("Online Tutoring & Learning", "ऑनलाइन ट्यूटरिंग और लर्निंग")}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Subject-wise learning enquiries, online and offline tutoring options, and tutor registration.", "विषय-आधारित पढ़ाई, ऑनलाइन और ऑफलाइन ट्यूटरिंग विकल्प तथा ट्यूटर पंजीकरण।")}</p>
-              <a href="/services/online-tutoring" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore tutoring", "ट्यूटरिंग देखें")} <FaArrowRight /></a>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 03", "मुख्य सेवा 03")}</span>
+              <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("College Affiliation Support", "कॉलेज संबद्धता सहायता")}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{t("Understand affiliation procedures, university coordination, institutional documentation, renewals and the records colleges may need to organise.", "संबद्धता प्रक्रिया, विश्वविद्यालय समन्वय, संस्थागत दस्तावेज़, नवीनीकरण और कॉलेजों के आवश्यक रिकॉर्ड व्यवस्थित करने में मार्गदर्शन पाएँ।")}</p>
+              <a href="/services/business-support" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore affiliation support", "संबद्धता सहायता देखें")} <FaArrowRight /></a>
             </div>
           </article>
         </div>
