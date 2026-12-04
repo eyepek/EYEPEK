@@ -18,13 +18,21 @@ const primaryServices = [
   {
     number: '02',
     icon: FaUniversity,
-    title: 'College Affiliation & AICTE Support',
-    description: 'Structured documentation and process guidance for educational institutions preparing affiliation, approval-related or compliance submissions.',
-    items: ['Affiliation process guidance', 'AICTE-related documentation, where applicable', 'Faculty, infrastructure and compliance records'],
-    href: '/services/business-support',
+    title: 'AICTE Documentation Support',
+    description: 'Independent guidance for applicable AICTE-related documentation, institutional records, compliance preparation and renewal paperwork.',
+    items: ['Applicable AICTE process guidance', 'Institutional and faculty documentation', 'Compliance and renewal preparation'],
+    href: '/services/aicte-documentation',
   },
   {
     number: '03',
+    icon: FaUniversity,
+    title: 'College Affiliation Support',
+    description: 'Process guidance for university affiliation, continuation of affiliation, institutional records and compliance documentation.',
+    items: ['University affiliation guidance', 'College and institutional document checklists', 'Inspection-readiness and renewal support'],
+    href: '/services/college-affiliation',
+  },
+  {
+    number: '04',
     icon: FaLightbulb,
     title: 'Online Tutoring & Learning',
     description: 'Learning support for students and families looking for subject-based help and flexible online or offline tutoring options.',
@@ -65,7 +73,7 @@ const About = () => (
         <div>
           <p className='inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'>About EYEPEK</p>
           <h1 className='mt-6 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight !text-white sm:text-5xl md:text-6xl' style={{ color: '#ffffff' }}>Guidance that brings your next step into focus.</h1>
-          <p className='mt-6 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg'>EYEPEK is an Education & Technology Services platform supporting students, families, educational institutions and businesses. We bring education guidance, institutional documentation support and practical IT services together—so you can understand your options and move forward with greater clarity.</p>
+          <p className='mt-6 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg'>EYEPEK is an Education & Technology Services platform focused on three core services: admission and career guidance for students, AICTE-related documentation support where applicable, and college affiliation process guidance for educational institutions. We also provide tutoring enquiries and practical IT support.</p>
           <div className='mt-8 flex flex-wrap gap-3'>
             <Link to='/contact' className='inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>Talk to EYEPEK <FaArrowRight /></Link>
             <Link to='/services/education' className='rounded-xl border border-white/25 bg-white/[0.06] px-6 py-4 font-bold text-white transition hover:bg-white/10'>Explore services</Link>
@@ -95,7 +103,7 @@ const About = () => (
       <div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20'>
         <div>
           <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>Who we are</p>
-          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>A practical partner for education and technology needs.</h2>
+          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>Admission guidance, AICTE documentation and college affiliation support.</h2>
         </div>
         <div className='space-y-5 text-base leading-8 text-slate-600'>
           <p>Important decisions often come with paperwork, deadlines and questions. A student may need help comparing courses. A college may need to organise institutional records. A family or business may need dependable help with a computer or network issue.</p>
