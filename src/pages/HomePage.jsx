@@ -49,7 +49,7 @@ const serviceCategories = [
     number: '02',
     image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80',
     imageAlt: 'Business documents arranged on a desk',
-    title: 'College Affiliation & AICTE Support', titleHi: 'कॉलेज संबद्धता और AICTE सहायता',
+    title: 'College Affiliation Support', titleHi: 'कॉलेज संबद्धता सहायता',
     slug: 'business-support',
     label: 'For colleges and institutions', labelHi: 'कॉलेजों और संस्थानों के लिए',
     description: 'Process and documentation guidance for affiliation, AICTE-related paperwork, compliance, and renewals.', descriptionHi: 'कॉलेज संबद्धता, जहाँ लागू हो AICTE प्रक्रिया, अनुपालन और नवीनीकरण के लिए मार्गदर्शन।',
@@ -122,7 +122,7 @@ const HomePage = () => {
         <div className='relative z-10 max-w-2xl'>
           <div className='mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-100 backdrop-blur'>
             <span className='h-2 w-2 rounded-full bg-[#f5a623] shadow-[0_0_12px_rgba(245,166,35,.9)]' />
-            {t('Admission & Career Consultancy', 'एडमिशन और करियर कंसल्टेंसी')}
+            {t('Admission & Career Guidance', 'एडमिशन और करियर कंसल्टेंसी')}
           </div>
           <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Education Guidance. Institutional Support. Clearer Opportunities.', 'शिक्षा मार्गदर्शन। संस्थागत सहायता। बेहतर अवसर।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
@@ -177,7 +177,7 @@ const HomePage = () => {
             <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-2xl text-orange-700'><FaUserGraduate /></span>
             <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I am a Student','मैं विद्यार्थी हूँ')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('Course Finder & Admission Checklist','कोर्स फाइंडर और प्रवेश चेकलिस्ट')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-orange-700'>{t('Explore courses','कोर्स देखें')} <FaArrowRight /></span></span>
           </a>
-          <a href='/services/business-support' className='group flex items-center gap-4 rounded-2xl border border-blue-100 bg-[#f5f9ff] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
+          <a href='/services/college-affiliation' className='group flex items-center gap-4 rounded-2xl border border-blue-100 bg-[#f5f9ff] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
             <span className='flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-blue-800'><FaBuilding /></span>
             <span className='min-w-0'><strong className='block text-lg font-extrabold text-[#183f78]'>{t('I represent a College','मैं कॉलेज का प्रतिनिधित्व करता हूँ')}</strong><span className='mt-1 block text-sm text-slate-600'>{t('College Affiliation & AICTE Support','कॉलेज संबद्धता और AICTE सहायता')}</span><span className='mt-2 inline-flex items-center gap-2 text-sm font-bold text-blue-800'>{t('Institution support','संस्थान सहायता')} <FaArrowRight /></span></span>
           </a>
