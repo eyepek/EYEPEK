@@ -310,6 +310,16 @@ const ServiceDetailPage = () => {
               </li>
             ))}
           </ul>
+          {['education', 'aicte-documentation', 'college-affiliation'].includes(serviceSlug) && (
+            <nav aria-label="Related EYEPEK core services" className="mt-7 rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+              <h2 className="text-lg font-extrabold text-blue-950">{t("Explore our other core services", "हमारी अन्य मुख्य सेवाएँ देखें")}</h2>
+              <div className="mt-3 flex flex-wrap gap-3 text-sm font-bold">
+                <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/education">Admission & Career Guidance</Link>
+                <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/aicte-documentation">AICTE Documentation Support</Link>
+                <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/college-affiliation">College Affiliation Support</Link>
+              </div>
+            </nav>
+          )}
           <div className="mt-7 rounded-2xl border border-orange-200 bg-orange-50 p-5"><p className="text-xs font-extrabold uppercase tracking-wider text-orange-800">{t("Important information","महत्वपूर्ण जानकारी")}</p><p className="mt-2 text-sm leading-6 text-slate-700">{content.note}</p></div>
         </div>
 
