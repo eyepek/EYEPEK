@@ -6,8 +6,9 @@ import InstallAppButton from './InstallAppButton';
 import { useLanguage } from '../LanguageContext';
 
 const serviceLinks = [
-  { label: 'Admission & Career Consultancy', labelHi: 'एडमिशन और करियर कंसल्टेंसी', to: '/services/education' },
-  { label: 'College Affiliation & AICTE Support', labelHi: 'कॉलेज संबद्धता और AICTE सहायता', to: '/services/business-support' },
+  { label: 'Admission & Career Guidance', labelHi: 'एडमिशन और करियर मार्गदर्शन', to: '/services/education' },
+  { label: 'AICTE Documentation Support', labelHi: 'AICTE दस्तावेज़ सहायता', to: '/services/aicte-documentation' },
+  { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', to: '/services/college-affiliation' },
   { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', to: '/services/online-tutoring' },
   { label: 'IT & Technology Services', labelHi: 'आईटी और टेक्नोलॉजी सेवाएँ', to: '/services/it-support' },
   { label: 'Other Services', labelHi: 'अन्य सेवाएँ', to: '/services/home-services' },
@@ -44,7 +45,7 @@ const NavBar = () => {
     <header className='sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 shadow-[0_10px_35px_rgba(15,39,75,0.07)] backdrop-blur-2xl'>
       <div className={`${isScrolled ? 'hidden' : 'block'} border-b border-[#244a78] bg-[#123b72] px-4 text-white sm:px-6 md:px-10`}>
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 py-2 sm:flex-row sm:justify-between sm:gap-3'>
-          <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Admission & Career Guidance for Your Future', 'एडमिशन और करियर मार्गदर्शन का भरोसेमंद साथी')}</p>
+          <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Admission Guidance · AICTE Documentation · College Affiliation', 'एडमिशन मार्गदर्शन · AICTE दस्तावेज़ · कॉलेज संबद्धता')}</p>
           <div className='flex flex-wrap items-center justify-center gap-3 sm:gap-5'>
             <div className='inline-flex items-center rounded-full border border-white/30 bg-white/10 p-0.5' aria-label={t('Choose language', 'भाषा चुनें')}>
               <button type='button' onClick={() => setLanguage('en')} aria-pressed={language === 'en'} className={`rounded-full px-2.5 py-1.5 text-xs font-bold transition ${language === 'en' ? 'bg-white text-[#123b72]' : 'text-blue-100 hover:text-white'}`}>EN</button>
