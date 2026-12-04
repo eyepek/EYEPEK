@@ -100,6 +100,15 @@ const courseDescriptions = {
   GNM: ['General nursing study and patient-care foundations. Confirm current requirements with the institution.', 'सामान्य नर्सिंग और रोगी-देखभाल की बुनियाद। वर्तमान आवश्यकताएँ संस्थान से पक्की करें।'],
   'B.Sc. (Nursing)': ['Undergraduate nursing study combining health sciences and clinical learning.', 'स्वास्थ्य विज्ञान और क्लिनिकल सीख को जोड़ने वाला स्नातक नर्सिंग कोर्स।'],
 };
+const courseEligibility = {
+  BBA: ['Usually after Class 12; stream rules vary by college.', 'आमतौर पर 12वीं के बाद; स्ट्रीम के नियम कॉलेज के अनुसार बदल सकते हैं।'],
+  BCA: ['Usually after Class 12; mathematics or subject rules may vary.', 'आमतौर पर 12वीं के बाद; गणित या विषय संबंधी नियम अलग हो सकते हैं।'],
+  MBA: ['A bachelor’s degree is generally required; selection rules vary.', 'आमतौर पर स्नातक डिग्री आवश्यक होती है; चयन नियम अलग हो सकते हैं।'],
+  MCA: ['A bachelor’s degree is generally required; mathematics requirements may apply.', 'आमतौर पर स्नातक डिग्री आवश्यक होती है; गणित की शर्त लागू हो सकती है।'],
+  ANM: ['Usually after Class 12; age and subject rules vary.', 'आमतौर पर 12वीं के बाद; आयु और विषय संबंधी नियम अलग हो सकते हैं।'],
+  GNM: ['Usually after Class 12; science and other eligibility rules vary.', 'आमतौर पर 12वीं के बाद; विज्ञान और अन्य पात्रता नियम अलग हो सकते हैं।'],
+  'B.Sc. (Nursing)': ['Usually after Class 12 with science subjects; confirm current subject and entrance rules.', 'आमतौर पर विज्ञान विषयों के साथ 12वीं के बाद; विषय और प्रवेश परीक्षा के नियम जाँचें।'],
+};
 const HomePage = () => {
   const { language } = useLanguage();
   const hi = language === 'hi';
@@ -117,15 +126,14 @@ const HomePage = () => {
           </div>
           <p className='mb-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#ffbd59]'>{t('Admission guidance. Career clarity. A future of possibilities.', 'एडमिशन मार्गदर्शन। करियर की स्पष्टता। संभावनाओं से भरा भविष्य।')}</p>
           <h1 className='max-w-[720px] text-[2.8rem] font-black leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.35rem]'>
-            {hi ? <>अपने सपनों को दिशा दें। <span className='text-[#ffb13b]'>अपना भविष्य सँवारें।</span></> : <>Find Your Path.<br/><span className='text-[#ffb13b]'>Shape Your Future.</span></>}
+            {hi ? <>कॉलेज में दाखिले की सही राह। <span className='text-[#ffb13b]'>अपने भविष्य की नई शुरुआत।</span></> : <>College Admission.<br/><span className='text-[#ffb13b]'>A Clearer Way Forward.</span></>}
           </h1>
           <p className='mt-7 max-w-xl text-base leading-8 text-blue-100/90 sm:text-lg'>
-            {t('Start with admission and career guidance. EYEPEK helps students explore courses, understand eligibility, compare college options and prepare their admission documents. We also support educational institutions.', 'कोर्स, पात्रता, कॉलेज विकल्प और प्रवेश दस्तावेज़ों को समझने में EYEPEK आपकी मदद करता है। साथ ही शैक्षणिक संस्थानों को भी आवश्यक मार्गदर्शन और सहायता प्रदान करता है।')}
+            {t('Explore BBA, BCA, MBA, MCA and Nursing courses. Get clear guidance on eligibility, college options, admission steps and the documents you may need.', 'BBA, BCA, MBA, MCA और नर्सिंग कोर्स के विकल्प देखें। पात्रता, कॉलेज विकल्प, प्रवेश प्रक्रिया और ज़रूरी दस्तावेज़ों पर स्पष्ट मार्गदर्शन पाएँ।')}
           </p>
           <div className='mt-9 flex flex-wrap items-center gap-3'>
-            <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Explore courses', 'कोर्स देखें')} <FaArrowRight aria-hidden='true' /></a>
-            <a href='/contact?service=Education%20and%20admission%20guidance' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 bg-white/[0.07] px-6 py-4 text-sm font-bold text-white backdrop-blur transition hover:border-white/50 hover:bg-white/15 sm:text-base'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')}</a>
-            <a href='https://wa.me/917004374250?text=Hello%20EYEPEK%2C%20I%20need%20guidance.' target='_blank' rel='noreferrer' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-emerald-300/40 bg-emerald-500/15 px-6 py-4 text-sm font-bold text-white transition hover:bg-emerald-500/25 sm:text-base'>{t('WhatsApp us', 'WhatsApp करें')}</a>
+            <a href='/course-finder' className='inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#f5a623] px-6 py-4 text-sm font-extrabold text-[#102b4e] shadow-[0_12px_30px_rgba(245,166,35,.22)] transition hover:-translate-y-1 hover:bg-[#ffc15c] sm:text-base'>{t('Find Your Course', 'अपना कोर्स खोजें')} <FaArrowRight aria-hidden='true' /></a>
+            <a href='https://wa.me/917004374250?text=Hello%20EYEPEK%2C%20I%20need%20course%20and%20admission%20guidance.' target='_blank' rel='noreferrer' className='inline-flex min-h-14 items-center justify-center rounded-xl border border-emerald-300/40 bg-emerald-500/15 px-6 py-4 text-sm font-bold text-white transition hover:bg-emerald-500/25 sm:text-base'>{t('WhatsApp Us', 'WhatsApp करें')}</a>
           </div>
           <div className='mt-10 border-t border-white/15 pt-6'>
             <p className='mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-200'>{t('Explore our three core services', 'हमारी तीन मुख्य सेवाएँ')}</p>
@@ -324,9 +332,10 @@ const HomePage = () => {
               </div>
               <h3 className='mt-3 text-2xl font-extrabold tracking-tight text-[#142b4a]'>{course}</h3>
               <p className='mt-1 flex-1 text-xs leading-5 text-slate-700'>{t(courseDescriptions[course]?.[0] || 'Course details vary by institution.', courseDescriptions[course]?.[1] || 'कोर्स का विवरण संस्थान के अनुसार अलग हो सकता है।')}</p>
+              <p className='mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-[11px] leading-5 text-slate-700'><strong>{t('Typical entry route:', 'सामान्य प्रवेश मार्ग:')}</strong> {t(courseEligibility[course]?.[0] || 'Confirm current eligibility with the institution.', courseEligibility[course]?.[1] || 'वर्तमान पात्रता संबंधित संस्थान से पक्की करें।')}</p>
               <div className='mt-3 flex items-center justify-between border-t border-slate-500/15 pt-2.5'>
                 <span className='text-[11px] font-semibold text-slate-600'>{t('Course information','कोर्स की जानकारी')}</span>
-                <span className='inline-flex items-center gap-1 text-xs font-extrabold text-[#bd5b08] transition group-hover:gap-2'>{t('Enquire','पूछें')} <FaArrowRight aria-hidden='true' /></span>
+                <span className='inline-flex items-center gap-1 text-xs font-extrabold text-[#bd5b08] transition group-hover:gap-2'>{t('View & enquire','जानें और पूछें')} <FaArrowRight aria-hidden='true' /></span>
               </div>
             </a>;
           })}
@@ -337,6 +346,7 @@ const HomePage = () => {
             <span className='mt-2 text-xs font-extrabold text-[#bd5b08]'>{t('Ask our team','हमारी टीम से पूछें')} →</span>
           </a>
         </div>
+        <p className='mt-3 text-xs leading-5 text-slate-500'>{t('Eligibility hints are general guidance only. Always confirm current course-specific criteria with the college or university before applying.', 'पात्रता संबंधी संकेत सामान्य जानकारी हैं। आवेदन से पहले वर्तमान नियम कॉलेज या विश्वविद्यालय से ज़रूर जाँचें।')}</p>
         <div className='mt-5 flex flex-col gap-2 rounded-xl border border-[#cbd6e2] bg-[#dfe8f1] px-4 py-3 sm:flex-row sm:items-center sm:justify-between'>
           <p className='text-xs leading-5 text-slate-600'>{t('Course availability, fees and admission requirements should be confirmed with the relevant institution.','कोर्स की उपलब्धता, फीस और प्रवेश की शर्तें संबंधित संस्थान से जाँचें।')}</p>
           <a href='tel:7004374250' className='shrink-0 text-xs font-extrabold text-[#173f70] hover:text-orange-600'>{t('Call 7004374250','7004374250 पर कॉल करें')}</a>
