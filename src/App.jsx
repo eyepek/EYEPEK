@@ -23,6 +23,8 @@ const App = () => {
     const path = (location.pathname.endsWith('/') && location.pathname !== '/') ? location.pathname.slice(0, -1) : location.pathname
     const serviceNames = {
       education: ['Course & Admission Guidance | EYEPEK', 'Get course selection, BBA, BCA, MBA, MCA and nursing admission guidance, eligibility information and document checklists.'],
+      'aicte-documentation': ['AICTE Documentation Support & Compliance Guidance | EYEPEK', 'Get guidance on applicable AICTE documentation, institutional records, compliance preparation and renewal paperwork.'],
+      'college-affiliation': ['College Affiliation & University Documentation Support | EYEPEK', 'Get guidance on college affiliation procedures, university coordination, institutional records, compliance and renewal documentation.'],
       'business-support': ['College Affiliation & AICTE Documentation Support | EYEPEK', 'Get process guidance for college affiliation, applicable AICTE documentation, institutional compliance and renewal records.'],
       'online-tutoring': ['Online Tutoring & Learning Support | EYEPEK', 'Explore online and offline tutoring enquiries, subject-wise learning support and tutor registration with EYEPEK.'],
       'it-support': ['Computer, Laptop & IT Support Services | EYEPEK', 'Practical computer, laptop, software, printer, Wi-Fi, networking, CCTV and remote IT support.'],
