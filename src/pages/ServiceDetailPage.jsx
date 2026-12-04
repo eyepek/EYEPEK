@@ -281,6 +281,28 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 md:px-10" aria-label="Service image">
+        <div className="relative h-56 overflow-hidden rounded-3xl shadow-lg sm:h-72 md:h-80">
+          <img
+            src={serviceSlug === 'education'
+              ? 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85'
+              : serviceSlug === 'aicte-documentation'
+                ? 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=85'
+                : serviceSlug === 'college-affiliation' || serviceSlug === 'business-support'
+                  ? 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85'
+                  : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
+            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : 'Modern college campus building'}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+            width="1800"
+            height="900"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071a33]/55 via-transparent to-transparent" />
+          <p className="absolute bottom-5 left-5 max-w-xl text-xl font-extrabold text-white drop-shadow sm:bottom-7 sm:left-7 sm:text-2xl">{t("Guidance that helps you take the next step", "आपके अगले कदम के लिए सही मार्गदर्शन")}</p>
+        </div>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.35fr_0.65fr] md:px-10 md:py-16">
         <div className="min-w-0">
           <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
