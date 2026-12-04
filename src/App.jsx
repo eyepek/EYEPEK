@@ -30,7 +30,7 @@ const App = () => {
       'home-services': ['Home Maintenance Services | EYEPEK', 'Enquire about home maintenance, electrical, plumbing, installation and CCTV support services.'],
     }
     const pages = {
-      '/': ['Education & Admission Guidance, College Support & IT Services | EYEPEK', 'EYEPEK helps students with BBA, BCA, MBA, MCA and nursing course guidance, supports colleges with affiliation and AICTE-related documentation, offers tutoring enquiries and IT support.'],
+      '/': ['College Admission Guidance in Bihar | BBA, BCA, MBA, MCA | EYEPEK', 'Explore BBA, BCA, MBA, MCA and nursing courses with EYEPEK. Get guidance on course selection, eligibility, college options, admission steps and required documents in Bihar.'],
       '/about': ['About EYEPEK | Education & Technology Services', 'Learn about EYEPEK and its education guidance, college documentation support, online tutoring and practical IT services.'],
       '/contact': ['Contact EYEPEK | Admission, College & IT Support Enquiries', 'Contact EYEPEK for course and admission guidance, college affiliation documentation support, tutoring enquiries and IT services.'],
     }
