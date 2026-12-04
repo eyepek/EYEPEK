@@ -7,9 +7,10 @@ const Footer = () => {
 
   const exploreLinks = [
     { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/about' },
-    { label: 'Education Services', labelHi: 'शिक्षा सेवाएँ', href: '/services/education' },
+    { label: 'Admission & Career Guidance', labelHi: 'एडमिशन और करियर मार्गदर्शन', href: '/services/education' },
+    { label: 'AICTE Documentation Support', labelHi: 'AICTE दस्तावेज़ सहायता', href: '/services/aicte-documentation' },
+    { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
     { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
-    { label: 'College & AICTE Support', labelHi: 'कॉलेज और AICTE सहायता', href: '/services/business-support' },
     { label: 'IT & Technical Services', labelHi: 'आईटी और तकनीकी सेवाएँ', href: '/services/it-support' },
     { label: 'Home Services', labelHi: 'घरेलू सेवाएँ', href: '/services/home-services' },
     { label: 'Admission Checklist', labelHi: 'प्रवेश चेकलिस्ट', href: '/admission-checklist' },
@@ -28,7 +29,7 @@ const Footer = () => {
           </Link>
           <p className='mt-5 max-w-md text-sm leading-7 text-slate-300'>
             {t(
-              'EYEPEK helps students make informed education and career decisions, supports colleges and institutions with affiliation, compliance and documentation guidance, and provides practical IT solutions for everyday needs.',
+              'EYEPEK provides three focused education services: admission and career guidance for students, AICTE-related documentation support where applicable, and college affiliation process guidance for institutions. We also offer tutoring enquiries and practical IT support.',
               'EYEPEK छात्रों को शिक्षा और करियर से जुड़े सही निर्णय लेने में मदद करता है। हम कॉलेजों और संस्थानों को संबद्धता, अनुपालन और दस्तावेज़ीकरण में मार्गदर्शन देते हैं तथा रोज़मर्रा की ज़रूरतों के लिए व्यावहारिक आईटी सहायता भी प्रदान करते हैं।'
             )}
           </p>
