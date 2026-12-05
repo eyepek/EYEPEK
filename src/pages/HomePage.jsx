@@ -274,7 +274,7 @@ const HomePage = () => {
                   t("College affiliation documentation", "कॉलेज संबद्धता दस्तावेज़"),
                   t("Compliance & renewal support", "अनुपालन और नवीनीकरण सहायता"),
                   t("Institutional documentation", "संस्थान के दस्तावेज़"),
-                  t("AICTE approval & documentation support", "AICTE अनुमोदन और दस्तावेज़ सहायता"),
+                  t("AICTE-related documentation support", "AICTE से संबंधित दस्तावेज़ सहायता"),
                   t("State university affiliation & coordination support", "राज्य विश्वविद्यालय संबद्धता और समन्वय सहायता")
                 ].map(item => <li key={item} className="flex items-start gap-2"><span className="mt-0.5 font-black text-[#df8914]">✓</span>{item}</li>)}
               </ul>
