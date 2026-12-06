@@ -205,6 +205,15 @@ const ServiceDetailPage = () => {
   const t = (english, hindi) => language === 'hi' ? hindi : english;
   const service = servicePages[serviceSlug];
   const content = language === 'hi' ? (serviceHindi[serviceSlug] || service) : service;
+  const enquiryService = {
+    education: 'Education and admission guidance',
+    'aicte-documentation': 'AICTE-related documentation support',
+    'college-affiliation': 'College affiliation and university documentation support',
+    'business-support': 'College affiliation and AICTE-related institutional documentation support',
+    'online-tutoring': 'Online tutoring',
+    'it-support': 'IT and computer support',
+    'home-services': 'Home services',
+  }[serviceSlug] || 'General enquiry';
 
   useEffect(() => {
     if (!content) return;
@@ -273,7 +282,7 @@ const ServiceDetailPage = () => {
           <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-[1.12] text-[#102b4e] sm:text-4xl md:text-5xl">{content.title}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">{content.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to={`/contact?service=${encodeURIComponent(serviceSlug === 'education' ? 'Education and admission guidance' : serviceSlug === 'online-tutoring' ? 'Online tutoring' : serviceSlug === 'business-support' ? 'College affiliation and documentation' : serviceSlug === 'it-support' ? 'IT and computer support' : 'Home services')}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>
+            <Link to={`/contact?service=${encodeURIComponent(enquiryService)}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>
             <a href={`https://wa.me/917004374250?text=${encodeURIComponent('Hello EYEPEK, I need help with ' + content.title)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">{t("WhatsApp enquiry","WhatsApp पूछताछ")}</a>
             <a href="tel:+917004374250" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50"><FaPhoneAlt aria-hidden="true" /> Call 7004374250</a>
             {serviceSlug === 'online-tutoring' && <Link to="/learning" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50">{t("Open EYEPEK Learning","EYEPEK Learning खोलें")} <FaArrowRight aria-hidden="true" /></Link>}
