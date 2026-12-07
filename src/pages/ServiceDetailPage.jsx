@@ -20,6 +20,11 @@ const servicePages = {
       'Internal document review for completeness and consistency before institutional submission',
       'Guidance to identify official AICTE notices, portals and applicable deadlines',
     ],
+    faqs: [
+      ['Does EYEPEK issue AICTE approval?', 'No. EYEPEK is an independent guidance and documentation support provider. Approval and regulatory decisions are made only by AICTE and the competent authorities.'],
+      ['Which AICTE documents does an institution need?', 'Requirements depend on the institution, programme and applicable process. Start with the latest official AICTE handbook, notices and portal instructions; EYEPEK can help organise records against the applicable checklist.'],
+      ['Can EYEPEK help with compliance and renewal preparation?', 'EYEPEK can help organise institutional records and prepare documentation for internal review. The institution must verify current requirements and submit through the official channel.'],
+    ],
     note: 'EYEPEK is an independent guidance and documentation support service, not AICTE or a government regulator. Applicability, eligibility, fees, deadlines and submission requirements must be verified from current official AICTE guidance. Only AICTE and the competent authorities can grant approval or make regulatory decisions.',
   },
   'college-affiliation': {
@@ -38,6 +43,11 @@ const servicePages = {
       'Compliance, inspection-readiness and renewal documentation guidance',
       'University coordination and application-readiness support',
     ],
+    faqs: [
+      ['Are college affiliation requirements the same for every university?', 'No. Requirements can vary by university, programme, institution type and academic session. Confirm the current checklist directly with the relevant university and competent authority.'],
+      ['What records may be needed for an affiliation application?', 'Depending on the applicable rules, institutions may need governance, faculty, land, building, infrastructure and other institutional records. Use the current official university checklist rather than a generic list.'],
+      ['Can EYEPEK guarantee university affiliation?', 'No. EYEPEK provides independent process guidance and document organisation. The university or competent authority reviews the application and makes the final decision.'],
+    ],
     note: 'Affiliation rules differ by university, state, course and academic session. EYEPEK provides independent process guidance and document organisation only; it is not a university or approval authority and cannot guarantee affiliation. Verify current requirements and decisions with the relevant university and competent authority.',
   },
   education: {
@@ -55,6 +65,11 @@ const servicePages = {
       'Eligibility review guidance and a list of points to confirm with the institution',
       'Admission document checklist, document organisation and application-readiness support',
       'Guidance on university notices, semester forms and other student academic processes',
+    ],
+    faqs: [
+      ['How do I choose the right course?', 'Compare your interests, previous education, career goals, course structure and the eligibility criteria published by each institution. EYEPEK can help you organise these questions and compare options.'],
+      ['What documents are usually needed for admission?', 'Document requirements vary by course and institution. Commonly requested records may include previous academic marksheets, identity details, photographs and category or other certificates where applicable. Always follow the college’s current checklist.'],
+      ['Does EYEPEK guarantee admission or a seat?', 'No. EYEPEK provides independent course and admission guidance. Applications are assessed and admission decisions are made by the respective institutions.'],
     ],
     note: 'Course availability, eligibility, fees, admissions, affiliation, and approvals must be confirmed with the relevant institution or authority. EYEPEK does not guarantee admission or official approval.',
   },
@@ -319,6 +334,20 @@ const ServiceDetailPage = () => {
             <h2 className="mt-3 text-2xl font-extrabold text-blue-950 sm:text-3xl">{t("What EYEPEK can help you with","EYEPEK किन कामों में मदद कर सकता है")}</h2>
             <p className="mt-4 leading-7 text-slate-600">{content.description}</p>
           </div>
+          {content.faqs?.length > 0 && (
+            <section className="mt-8 rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="service-faq-heading">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">{t("Helpful answers","उपयोगी जवाब")}</p>
+              <h2 id="service-faq-heading" className="mt-2 text-2xl font-extrabold text-blue-950">{t("Frequently asked questions","अक्सर पूछे जाने वाले सवाल")}</h2>
+              <div className="mt-4 space-y-3">
+                {content.faqs.map(([question, answer]) => (
+                  <details key={question} className="rounded-xl border border-blue-100 bg-[#f8fbff] p-4">
+                    <summary className="cursor-pointer font-bold leading-6 text-blue-950">{question}</summary>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
           {content.process?.length > 0 && (
             <section className="mt-8 rounded-3xl border border-blue-100 bg-[#f5f9ff] p-6 sm:p-8">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">{t("Simple 4-step process","चार आसान चरण")}</p>
