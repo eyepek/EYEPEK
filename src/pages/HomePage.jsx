@@ -260,7 +260,7 @@ const HomePage = () => {
         <div className="grid items-stretch gap-5 lg:grid-cols-2">
           <article className="group overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_12px_40px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(20,55,100,0.14)]">
             <div className="relative h-52 overflow-hidden sm:h-60">
-              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85" alt={t("Students learning together on campus", "कैंपस में साथ पढ़ते विद्यार्थी")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="/images/students-library.jpg" alt={t("Students collaborating in a library", "लाइब्रेरी में साथ काम करते विद्यार्थी")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/65 via-transparent to-transparent" />
               <span className="absolute bottom-5 left-6 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#2454b8]">{t("Division 01 · Education", "विभाग 01 · शिक्षा")}</span>
             </div>
