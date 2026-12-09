@@ -380,6 +380,17 @@ const ServiceDetailPage = () => {
               </div>
             </nav>
           )}
+          {['aicte-documentation', 'college-affiliation'].includes(serviceSlug) && (
+            <section className="mt-7 rounded-2xl border border-blue-100 bg-[#f5f9ff] p-5" aria-labelledby="official-reference-heading">
+              <h2 id="official-reference-heading" className="text-lg font-extrabold text-blue-950">{t("Official sources to check","आधिकारिक स्रोतों से जाँचें")}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{t("Use the current notice, handbook and checklist published by the responsible authority for the institution, programme and academic session. These references are starting points, not a substitute for the latest applicable instructions.","संस्थान, कोर्स और शैक्षणिक सत्र के लिए संबंधित प्राधिकरण की नवीनतम सूचना, हैंडबुक और चेकलिस्ट देखें। ये लिंक केवल शुरुआत के लिए हैं; नवीनतम लागू निर्देशों की जगह नहीं लेते।")}</p>
+              <ul className="mt-3 space-y-2 text-sm font-semibold">
+                {serviceSlug === 'aicte-documentation' && <li><a className="text-blue-800 underline underline-offset-4 hover:text-orange-700" href="https://www.aicte-india.org/" target="_blank" rel="noreferrer">AICTE – official website and notices ↗</a></li>}
+                {serviceSlug === 'college-affiliation' && <li><a className="text-blue-800 underline underline-offset-4 hover:text-orange-700" href="https://www.ugc.gov.in/regulations/UGC_Regulations_college" target="_blank" rel="noreferrer">UGC – regulations for colleges and affiliation ↗</a></li>}
+                <li><a className="text-blue-800 underline underline-offset-4 hover:text-orange-700" href="https://www.ugc.gov.in/" target="_blank" rel="noreferrer">University Grants Commission (UGC) ↗</a></li>
+              </ul>
+            </section>
+          )}
           <div className="mt-7 rounded-2xl border border-orange-200 bg-orange-50 p-5"><p className="text-xs font-extrabold uppercase tracking-wider text-orange-800">{t("Important information","महत्वपूर्ण जानकारी")}</p><p className="mt-2 text-sm leading-6 text-slate-700">{content.note}</p></div>
         </div>
 
