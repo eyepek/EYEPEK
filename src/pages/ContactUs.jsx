@@ -35,6 +35,16 @@ export default function ContactUs() {
       let data = {};
       try { data = responseText ? JSON.parse(responseText) : {}; } catch { throw new Error('The enquiry service returned an unreadable response.'); }
       if (!response.ok) throw new Error(data.error || 'Enquiry could not be saved.');
+
+      // Count only enquiries successfully saved by the website API as leads.
+      // Never send names, phone numbers or free-text messages to analytics.
+      window.gtag?.('event', 'generate_lead', {
+        lead_source: 'website_contact_form',
+        service: payload.service || 'not_selected',
+        course: payload.course || 'not_selected',
+        page_path: window.location.pathname + window.location.search,
+      });
+
       setStatus(hi
         ? 'धन्यवाद! आपकी पूछताछ EYEPEK को मिल गई है। हमारी टीम आपसे संपर्क करेगी।'
         : 'Thank you! Your enquiry has been received by EYEPEK. Our team will contact you.');
@@ -65,6 +75,12 @@ export default function ContactUs() {
       `${hi ? 'कोर्स' : 'Course'}: ${form.course || (hi ? 'अभी तय नहीं' : 'Not decided yet')}`,
       `${hi ? 'सवाल' : 'Question'}: ${form.message || (hi ? 'कृपया कोर्स, पात्रता, फीस और दस्तावेज़ बताएँ।' : 'Please share course, eligibility, fee and document details.')}`,
     ].join('\n');
+    window.gtag?.('event', 'contact_whatsapp_click', {
+      lead_source: 'contact_page',
+      service: form.service || 'not_selected',
+      course: form.course || 'not_selected',
+      page_path: window.location.pathname + window.location.search,
+    });
     window.open(`https://wa.me/917004374250?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
