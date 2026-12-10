@@ -108,6 +108,7 @@ export default function EnquiryDashboard() {
           <button disabled={busy} className='w-full rounded-xl bg-[#123b72] px-5 py-3.5 font-extrabold text-white hover:bg-blue-800 disabled:opacity-60'>{busy ? 'Signing in…' : 'Sign in securely'}</button>
         </form>
         {error && <p role='alert' className='mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700'>{error}</p>}
+        <p className='mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900'>New website enquiries now open WhatsApp or the phone dialler directly. They are not automatically saved in this dashboard. Please review incoming WhatsApp messages and calls separately. This page shows only enquiries that were previously saved to the website database.</p>
         <p className='mt-5 text-xs leading-5 text-slate-500'>Access is restricted to active EYEPEK administrator accounts.</p>
       </section>
     </main>
