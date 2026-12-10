@@ -233,6 +233,60 @@ const guides = {
   },
 };
 
+const courseFaqs = {
+  'bba-admission-guide': [
+    ['What should I check before choosing a BBA college?', 'Compare the university or awarding body, current programme details, curriculum, faculty information, fees, refund terms and admission process. Verify these details directly with the institution.'],
+    ['Can students from different Class 12 streams apply for BBA?', 'Admission rules differ by institution and academic session. Ask each college which streams, minimum marks and subject combinations it currently accepts.'],
+    ['Which documents may be requested for BBA admission?', 'Institutions may request Class 10 and 12 records, identity proof, photographs and other documents depending on their rules. Use the college’s latest checklist.'],
+    ['Does EYEPEK provide or guarantee BBA admission?', 'No. EYEPEK provides independent course and admission guidance. The college or university assesses applications and makes admission decisions.'],
+  ],
+  'bca-admission-guide': [
+    ['Is Mathematics compulsory for every BCA programme?', 'Not necessarily. Subject requirements differ between institutions and admission sessions. Confirm the current eligibility rules with the specific college or university.'],
+    ['What should I compare when selecting a BCA college?', 'Review the awarding university, curriculum, programming and practical lab work, faculty, examination process, fees and the institution’s current recognition or affiliation status.'],
+    ['What documents may be required for BCA admission?', 'The institution may ask for Class 10 and 12 marksheets, certificates, identity proof, photographs and other records. Confirm the exact list before applying.'],
+    ['Can EYEPEK confirm my BCA eligibility?', 'EYEPEK can help you organise the questions to ask and understand published information. The admitting institution must confirm your eligibility and make the final decision.'],
+  ],
+  'mba-admission-guide': [
+    ['Is an entrance test required for MBA admission?', 'This depends on the university, institution, programme and admission route. Check the latest official admission notice for accepted tests and selection stages.'],
+    ['Is work experience compulsory for an MBA?', 'Some programmes may consider or require work experience, while others may not. Confirm the current conditions for the specific programme.'],
+    ['How should I compare MBA specialisations?', 'Compare the curriculum, elective subjects, faculty, practical projects, internships, programme mode, total fees and the career support that the institution actually provides.'],
+    ['Does EYEPEK guarantee MBA admission or placement?', 'No. EYEPEK offers independent admission guidance only. Admission and placement outcomes are not guaranteed and are determined by the institution and individual circumstances.'],
+  ],
+  'mca-admission-guide': [
+    ['Is Mathematics required for MCA admission?', 'Subject requirements can vary by university and admission session. Ask the institution whether Mathematics is required at Class 12 or graduation level and check the latest official prospectus.'],
+    ['How is MCA admission conducted?', 'Depending on the institution, admission may use an entrance test, merit, counselling or another notified selection process. Check the current admission notice.'],
+    ['What should I compare between MCA programmes?', 'Review the curriculum, programming and software subjects, practical labs, projects, faculty, programme mode, university details and total fees.'],
+    ['Can EYEPEK guarantee MCA admission?', 'No. EYEPEK provides independent course and document guidance. The university or institution confirms eligibility and makes the admission decision.'],
+  ],
+  'anm-admission-guide': [
+    ['How can I verify an ANM college before applying?', 'Check the institution and programme status with the relevant state nursing council and competent authorities for the current academic session. Confirm the approved intake directly.'],
+    ['Are ANM eligibility rules identical in every state?', 'No. Requirements and admission routes may depend on current national guidance, state rules and the institution. Confirm the current rules with the competent authority.'],
+    ['What should I ask about ANM practical training?', 'Ask about clinical training arrangements, facilities, faculty, attendance, examinations and the written details of the programme.'],
+    ['Does EYEPEK issue nursing recognition or admission?', 'No. EYEPEK provides general guidance and document organisation support. Recognition and admission decisions belong to the relevant authorities and institutions.'],
+  ],
+  'gnm-admission-guide': [
+    ['How do I check whether a GNM programme is recognised?', 'Verify the college and programme with the relevant state nursing council and competent authorities for the current session. Do not rely only on advertising material.'],
+    ['What are the current GNM eligibility requirements?', 'Requirements can vary by state, admission route and session. Check the latest official notification and the institution’s prospectus before applying.'],
+    ['What practical training details should I confirm?', 'Ask about clinical placements, hospital arrangements, laboratories, faculty, attendance, examination schedules and the approved intake.'],
+    ['Can EYEPEK guarantee GNM admission?', 'No. EYEPEK offers general admission guidance only. The institution and competent authorities determine eligibility, recognition and admission.'],
+  ],
+  'bsc-nursing-admission-guide': [
+    ['Which subjects are required for B.Sc. Nursing?', 'Subject and marks requirements must be checked against the current official nursing admission rules and the specific institution’s prospectus for your admission session.'],
+    ['Is B.Sc. Nursing admission based on an entrance test?', 'The admission route can differ by state, institution and session. Check the latest official notification for the applicable entrance, counselling or merit process.'],
+    ['How can I verify a B.Sc. Nursing college?', 'Check current recognition, approved intake and programme details with the relevant nursing authorities and the institution. Also ask about clinical training and hospital facilities.'],
+    ['Does EYEPEK guarantee nursing admission or recognition?', 'No. EYEPEK provides independent guidance and document organisation support. Admission and recognition decisions are made by the relevant institutions and authorities.'],
+  ],
+};
+
+const guideCourseNames = {
+  'bba-admission-guide': 'BBA',
+  'bca-admission-guide': 'BCA',
+  'mba-admission-guide': 'MBA',
+  'mca-admission-guide': 'MCA',
+  'anm-admission-guide': 'ANM',
+  'gnm-admission-guide': 'GNM',
+  'bsc-nursing-admission-guide': 'B.Sc. Nursing',
+};
 const GuidePage = () => {
   const { guideSlug } = useParams();
   const guide = guides[guideSlug];
@@ -275,7 +329,29 @@ const GuidePage = () => {
       publisher: { '@type': 'Organization', name: 'EYEPEK', url: 'https://www.eyepek.com/' },
       mainEntityOfPage: 'https://www.eyepek.com/guides/' + guideSlug,
     });
-    return () => document.querySelector('#eyepek-guide-schema')?.remove();
+    const faqItems = courseFaqs[guideSlug] || [];
+    if (faqItems.length) {
+      let faqSchema = document.querySelector('#eyepek-guide-faq-schema');
+      if (!faqSchema) {
+        faqSchema = document.createElement('script');
+        faqSchema.id = 'eyepek-guide-faq-schema';
+        faqSchema.type = 'application/ld+json';
+        document.head.appendChild(faqSchema);
+      }
+      faqSchema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      });
+    }
+    return () => {
+      document.querySelector('#eyepek-guide-schema')?.remove();
+      document.querySelector('#eyepek-guide-faq-schema')?.remove();
+    };
   }, [guide, guideSlug]);
 
   if (!guide) {
@@ -320,9 +396,23 @@ const GuidePage = () => {
           <p className="mt-2 leading-7 text-slate-700">{guide.note}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link to={guide.related} className="rounded-xl bg-blue-900 px-5 py-3 font-bold text-white">Explore related service</Link>
-            <Link to="/contact" className="rounded-xl bg-orange-500 px-5 py-3 font-bold text-white">Contact EYEPEK</Link>
+            <Link to={guideCourseNames[guideSlug] ? "/contact?audience=student&course=" + encodeURIComponent(guideCourseNames[guideSlug]) : "/contact"} className="rounded-xl bg-orange-500 px-5 py-3 font-bold text-white">Contact EYEPEK</Link>
           </div>
         </aside>
+        {courseFaqs[guideSlug]?.length > 0 && (
+          <section className="mt-10 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm" aria-labelledby="course-guide-faq-heading">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">Student questions</p>
+            <h2 id="course-guide-faq-heading" className="mt-2 text-2xl font-extrabold text-blue-950">Frequently asked questions</h2>
+            <div className="mt-5 space-y-3">
+              {courseFaqs[guideSlug].map(([question, answer]) => (
+                <details key={question} className="rounded-xl border border-blue-100 bg-[#f8fbff] p-4">
+                  <summary className="cursor-pointer font-bold leading-6 text-blue-950">{question}</summary>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
         <p className="mt-8 text-sm text-slate-500">This guide provides general information. Always verify current requirements with the relevant institution, manufacturer or authority.</p>
         <Link to="/guides" className="mt-6 inline-block font-bold text-blue-800">← All EYEPEK guides</Link>
       </article>
