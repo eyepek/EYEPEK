@@ -16,11 +16,13 @@ export default async function handler(req,res) {
     const service = String(body.service || '').trim().slice(0,160);
     const course = String(body.course || '').trim().slice(0,160);
     const message = String(body.message || '').trim().slice(0,4000);
+    const allowedSources = new Set(['website-student-enquiry','website-institution-enquiry']);
+    const source = allowedSources.has(String(body.source || '')) ? String(body.source) : 'website-contact';
     if (name.length < 2 || phone.length < 7) return json(res,400,{error:'Please provide a valid name and phone number.'});
     try {
       const [result] = await getDb().execute(
         'INSERT INTO website_enquiries (name, phone, service, course, message, source, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [name, phone, service || null, course || null, message || null, 'website-contact', 'new']
+        [name, phone, service || null, course || null, message || null, source, 'new']
       );
       return json(res,201,{ok:true,enquiryId:result.insertId});
     } catch (error) {

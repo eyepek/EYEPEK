@@ -15,6 +15,7 @@ export default function EnquiryDashboard() {
   const [password, setPassword] = useState('');
   const [rows, setRows] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -82,12 +83,14 @@ export default function EnquiryDashboard() {
 
   const filteredRows = useMemo(() => rows.filter(row => {
     const matchesStatus = filter === 'all' || row.status === filter;
+    const matchesType = typeFilter === 'all' || (typeFilter === 'student' && row.source === 'website-student-enquiry') || (typeFilter === 'institution' && row.source === 'website-institution-enquiry');
     const query = search.trim().toLowerCase();
-    const matchesSearch = !query || [row.name, row.phone, row.service, row.course, row.message]
+    const matchesSearch = !query || [row.name, row.phone, row.service, row.course, row.message, row.source]
       .some(value => String(value || '').toLowerCase().includes(query));
-    return matchesStatus && matchesSearch;
-  }), [rows, filter, search]);
+    return matchesStatus && matchesType && matchesSearch;
+  }), [rows, filter, typeFilter, search]);
   const count = (status) => rows.filter(row => row.status === status).length;
+  const countSource = (source) => rows.filter(row => row.source === source).length;
 
   if (!token) return (
     <main className='min-h-[70vh] bg-[#f4f8ff] px-5 py-14'>
@@ -118,17 +121,17 @@ export default function EnquiryDashboard() {
           <div className='flex gap-2'><button onClick={() => load(token)} disabled={busy} className='rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-900'>Refresh</button><button onClick={() => { sessionStorage.removeItem('eyepek_admin_token'); setToken(''); setRows([]); }} className='rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700'>Sign out</button></div>
         </div>
         {error && <p role='alert' className='mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-700'>{error}</p>}
-        <div className='mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5'>
-          {[{value: rows.length,label:'Total enquiries'},{value:count('new'),label:'New'},{value:count('contacted'),label:'Contacted'},{value:count('follow_up'),label:'Follow-up'},{value:count('converted'),label:'Converted'}].map(item => <article key={item.label} className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'><p className='text-2xl font-black text-blue-950'>{item.value}</p><p className='mt-1 text-xs font-semibold text-slate-500'>{item.label}</p></article>)}
+        <div className='mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7'>
+          {[{value: rows.length,label:'Total enquiries'},{value:countSource('website-student-enquiry'),label:'Student enquiries'},{value:countSource('website-institution-enquiry'),label:'Institution enquiries'},{value:count('new'),label:'New'},{value:count('contacted'),label:'Contacted'},{value:count('follow_up'),label:'Follow-up'},{value:count('converted'),label:'Converted'}].map(item => <article key={item.label} className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'><p className='text-2xl font-black text-blue-950'>{item.value}</p><p className='mt-1 text-xs font-semibold text-slate-500'>{item.label}</p></article>)}
         </div>
-        <div className='mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'><h2 className='text-xl font-extrabold text-blue-950'>Enquiry records</h2><div className='flex flex-col gap-2 sm:flex-row'><input type='search' value={search} onChange={e => setSearch(e.target.value)} placeholder='Search name, phone, service or course' aria-label='Search enquiries' className='min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm sm:w-72' /><select value={filter} onChange={e => setFilter(e.target.value)} aria-label='Filter enquiries by status' className='rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm'><option value='all'>All statuses</option>{statusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div></div>
+        <div className='mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'><h2 className='text-xl font-extrabold text-blue-950'>Enquiry records</h2><div className='flex flex-col gap-2 sm:flex-row'><input type='search' value={search} onChange={e => setSearch(e.target.value)} placeholder='Search name, phone, service or course' aria-label='Search enquiries' className='min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm sm:w-72' /><select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} aria-label='Filter enquiries by type' className='rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm'><option value='all'>All enquiry types</option><option value='student'>Student</option><option value='institution'>College / Institution</option></select><select value={filter} onChange={e => setFilter(e.target.value)} aria-label='Filter enquiries by status' className='rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm'><option value='all'>All statuses</option>{statusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div></div>
         <div className='mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm'>
           {busy && <p className='p-4 text-sm text-slate-500'>Loading enquiries…</p>}
           {!busy && filteredRows.length === 0 && <p className='p-8 text-center text-sm text-slate-500'>No enquiries found for this filter.</p>}
           <div className='divide-y divide-slate-100'>
             {filteredRows.map(row => <article key={row.id} className='grid gap-4 p-5 lg:grid-cols-[1.1fr_1fr_1.3fr_auto] lg:items-start'>
-              <div><p className='font-extrabold text-blue-950'>{row.name}</p><a href={`tel:${row.phone}`} className='mt-1 inline-block text-sm font-semibold text-blue-700'>{row.phone}</a><p className='mt-1 text-xs text-slate-400'>{row.createdAt ? new Date(row.createdAt).toLocaleString() : ''}</p></div>
-              <div><p className='text-sm font-bold text-slate-800'>{row.service || 'Service not specified'}</p><p className='mt-1 text-sm text-slate-500'>{row.course || 'Course not specified'}</p></div>
+              <div><span className={'inline-flex rounded-full px-2.5 py-1 text-[11px] font-extrabold ' + (row.source === 'website-institution-enquiry' ? 'bg-orange-50 text-orange-800' : 'bg-blue-50 text-blue-800')}>{row.source === 'website-institution-enquiry' ? 'College / Institution' : row.source === 'website-student-enquiry' ? 'Student' : 'Website enquiry'}</span><p className='mt-2 font-extrabold text-blue-950'>{row.name}</p><a href={`tel:${row.phone}`} className='mt-1 inline-block text-sm font-semibold text-blue-700'>{row.phone}</a><p className='mt-1 text-xs text-slate-400'>{row.createdAt ? new Date(row.createdAt).toLocaleString() : ''}</p></div>
+              <div><p className='text-sm font-bold text-slate-800'>{row.service || 'Service not specified'}</p><p className='mt-1 text-sm text-slate-500'>{row.course ? (row.source === 'website-institution-enquiry' ? 'Institution: ' : 'Course: ') + row.course : 'Course / institution not specified'}</p></div>
               <div><p className='whitespace-pre-wrap text-sm leading-6 text-slate-600'>{row.message || 'No additional message'}</p><a href={`https://wa.me/${String(row.phone).replace(/[^0-9]/g,'')}?text=${encodeURIComponent('Hello '+row.name+', this is EYEPEK following up on your enquiry.')}`} target='_blank' rel='noreferrer' className='mt-2 inline-block text-sm font-bold text-emerald-700'>WhatsApp customer ↗</a></div>
               <div><label className='text-xs font-bold uppercase tracking-wide text-slate-500'>Status<select value={row.status || 'new'} onChange={e => updateStatus(row.id,e.target.value)} className='mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm'>{statusOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}<option value='closed'>Closed</option></select></label></div>
             </article>)}

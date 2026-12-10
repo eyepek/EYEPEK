@@ -228,7 +228,7 @@ const HomePage = () => {
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 01", "मुख्य सेवा 01")}</span>
               <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("Admission & Career Guidance", "एडमिशन और करियर मार्गदर्शन")}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("Explore BBA, BCA, MBA, MCA and nursing options with guidance on course selection, eligibility, college options, admission steps and required documents.", "BBA, BCA, MBA, MCA और नर्सिंग कोर्स के विकल्पों के साथ चयन, पात्रता, कॉलेज, प्रवेश प्रक्रिया और आवश्यक दस्तावेज़ों पर मार्गदर्शन पाएँ।")}</p>
-              <a href="/services/education" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore admission guidance", "एडमिशन मार्गदर्शन देखें")} <FaArrowRight /></a>
+              <div className="mt-5 flex flex-wrap items-center gap-3"><a href="/services/education" className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore admission guidance", "एडमिशन मार्गदर्शन देखें")} <FaArrowRight /></a><a href="/contact?audience=student&service=Admission%20%26%20career%20guidance" className="inline-flex items-center gap-2 rounded-lg bg-[#f5a623] px-4 py-2.5 text-sm font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]">{t("Send student enquiry", "Student enquiry भेजें")} <FaArrowRight /></a></div>
             </div>
           </article>
           <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -240,7 +240,7 @@ const HomePage = () => {
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 02", "मुख्य सेवा 02")}</span>
               <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("AICTE Documentation Support", "AICTE दस्तावेज़ सहायता")}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("Guidance on applicable AICTE processes, document preparation, institutional records, compliance requirements and renewal-related paperwork.", "जहाँ लागू हो, AICTE प्रक्रिया, दस्तावेज़ तैयार करने, संस्थागत रिकॉर्ड, अनुपालन आवश्यकताओं और नवीनीकरण संबंधी कागज़ात पर मार्गदर्शन।")}</p>
-              <a href="/services/aicte-documentation" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore AICTE support", "AICTE सहायता देखें")} <FaArrowRight /></a>
+              <div className="mt-5 flex flex-wrap items-center gap-3"><a href="/services/aicte-documentation" className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore AICTE support", "AICTE सहायता देखें")} <FaArrowRight /></a><a href="/contact?audience=institution&service=AICTE%20documentation%20support" className="inline-flex items-center gap-2 rounded-lg bg-[#f5a623] px-4 py-2.5 text-sm font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]">{t("Send institution enquiry", "Institution enquiry भेजें")} <FaArrowRight /></a></div>
             </div>
           </article>
           <article className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_12px_35px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -252,7 +252,7 @@ const HomePage = () => {
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">{t("Core service 03", "मुख्य सेवा 03")}</span>
               <h3 className="mt-2 text-xl font-black text-[#183f78]">{t("College Affiliation Support", "कॉलेज संबद्धता सहायता")}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("Understand affiliation procedures, university coordination, institutional documentation, renewals and the records colleges may need to organise.", "संबद्धता प्रक्रिया, विश्वविद्यालय समन्वय, संस्थागत दस्तावेज़, नवीनीकरण और कॉलेजों के आवश्यक रिकॉर्ड व्यवस्थित करने में मार्गदर्शन पाएँ।")}</p>
-              <a href="/services/college-affiliation" className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore affiliation support", "संबद्धता सहायता देखें")} <FaArrowRight /></a>
+              <div className="mt-5 flex flex-wrap items-center gap-3"><a href="/services/college-affiliation" className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">{t("Explore affiliation support", "संबद्धता सहायता देखें")} <FaArrowRight /></a><a href="/contact?audience=institution&service=College%20affiliation%20support" className="inline-flex items-center gap-2 rounded-lg bg-[#f5a623] px-4 py-2.5 text-sm font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]">{t("Send institution enquiry", "Institution enquiry भेजें")} <FaArrowRight /></a></div>
             </div>
           </article>
         </div>

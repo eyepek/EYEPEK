@@ -17,7 +17,7 @@ const Footer = () => {
     { label: 'Course Finder', labelHi: 'कोर्स खोजें', href: '/course-finder' },
     { label: 'Helpful Guides', labelHi: 'उपयोगी गाइड', href: '/guides' },
     { label: 'Contact EYEPEK', labelHi: 'EYEPEK से संपर्क करें', href: '/contact' },
-    { label: 'Privacy Policy', labelHi: 'गोपनीयता नीति', href: '/privacy-policy.html' },
+    { label: 'Privacy Policy', labelHi: 'गोपनीयता नीति', href: '/website-privacy-policy.html' },
   ];
 
   return (
