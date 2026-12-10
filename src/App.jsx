@@ -76,6 +76,52 @@ const App = () => {
     })
   }, [])
 
+  // Track high-intent contact actions without collecting personal information.
+  useEffect(() => {
+    const handleContactClick = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest('a[href]');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href') || '';
+      const pagePath = window.location.pathname + window.location.search;
+      const commonParams = {
+        page_path: pagePath,
+        link_text: (anchor.textContent || '').trim().slice(0, 100),
+      };
+
+      if (href.startsWith('tel:')) {
+        window.gtag?.('event', 'contact_phone_click', commonParams);
+        return;
+      }
+      if (href.startsWith('mailto:')) {
+        window.gtag?.('event', 'contact_email_click', commonParams);
+        return;
+      }
+      if (href.includes('wa.me/') || href.includes('api.whatsapp.com/')) {
+        window.gtag?.('event', 'contact_whatsapp_click', commonParams);
+        return;
+      }
+
+      try {
+        const destination = new URL(href, window.location.origin);
+        if (destination.pathname === '/contact') {
+          window.gtag?.('event', 'contact_cta_click', {
+            ...commonParams,
+            service: destination.searchParams.get('service') || '',
+            course: destination.searchParams.get('course') || '',
+          });
+        }
+      } catch {
+        // Ignore non-standard link destinations.
+      }
+    };
+
+    document.addEventListener('click', handleContactClick, true);
+    return () => document.removeEventListener('click', handleContactClick, true);
+  }, []);
+
   return (
     <LanguageProvider>
     {location.pathname.startsWith('/learning') ? <LearningPlatform /> : <div>
