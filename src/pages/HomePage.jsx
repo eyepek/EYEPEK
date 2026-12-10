@@ -82,6 +82,17 @@ const serviceCategories = [
   },
   {
     number: '05',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+    imageAlt: 'Business data and market research analytics displayed on a dashboard',
+    title: 'Data Providing & Market Research', titleHi: 'डेटा उपलब्ध कराना और मार्केट रिसर्च',
+    slug: 'data-providing-services',
+    label: 'For institutions and businesses', labelHi: 'संस्थानों और व्यवसायों के लिए',
+    description: 'Structured college, university, course, admission, company and market information based on public or authorised sources.', descriptionHi: 'सार्वजनिक या अधिकृत स्रोतों पर आधारित कॉलेज, यूनिवर्सिटी, कोर्स, एडमिशन, कंपनी और मार्केट की व्यवस्थित जानकारी।',
+    includes: ['College and university data', 'Course, admission and business data', 'Market research and custom data lists'], includesHi: ['कॉलेज और यूनिवर्सिटी डेटा', 'कोर्स, एडमिशन और बिज़नेस डेटा', 'मार्केट रिसर्च और कस्टम डेटा सूची'],
+    color: 'border-orange-500',
+  },
+  {
+    number: '06',
     image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80',
     imageAlt: 'Electrician working on a home installation',
     title: 'Home Services', titleHi: 'घरेलू सेवाएँ',
@@ -306,12 +317,12 @@ const HomePage = () => {
                   t("Website design & development", "वेबसाइट डिजाइन और डेवलपमेंट"),
                   t("Mobile app development", "मोबाइल ऐप डेवलपमेंट"),
                   t("Internet service provider (ISP) solutions", "इंटरनेट सेवा प्रदाता (ISP) समाधान"),
-                  t("Database design & management", "डेटाबेस डिजाइन और मैनेजमेंट")
+                  t("Data providing & market research", "डेटा उपलब्ध कराना और मार्केट रिसर्च")
                 ].map(item => <li key={item} className="flex items-start gap-2"><span className="mt-0.5 font-black text-[#df8914]">✓</span>{item}</li>)}
               </ul>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="/services/it-support" className="inline-flex items-center gap-2 rounded-xl bg-[#2864d7] px-5 py-3 font-bold text-white transition hover:bg-[#1e4fae]">{t("Explore IT Services", "IT सेवाएँ देखें")} <FaArrowRight aria-hidden="true" /></a>
-                <a href="/services/database-services" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Database Services", "डेटाबेस सेवाएँ")} <FaArrowRight aria-hidden="true" /></a>
+                <a href="/services/data-providing-services" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Data Services", "डेटा सेवाएँ")} <FaArrowRight aria-hidden="true" /></a>
                 <a href="/contact" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Contact Us", "संपर्क करें")} <FaArrowRight aria-hidden="true" /></a>
               </div>
             </div>
