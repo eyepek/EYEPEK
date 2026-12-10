@@ -66,6 +66,15 @@ const App = () => {
     canonical.href = 'https://www.eyepek.com' + path
   }, [location.pathname])
 
+  // Record each React Router navigation as one GA4 page_view.
+  useEffect(() => {
+    window.gtag?.('event', 'page_view', {
+      page_title: document.title,
+      page_location: window.location.href,
+      page_path: location.pathname + location.search + location.hash,
+    })
+  }, [location.pathname, location.search, location.hash])
+
   return (
     <LanguageProvider>
     {location.pathname.startsWith('/learning') ? <LearningPlatform /> : <div>
