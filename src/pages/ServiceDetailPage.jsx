@@ -380,8 +380,8 @@ const ServiceDetailPage = () => {
           <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-[1.12] text-[#102b4e] sm:text-4xl md:text-5xl">{content.title}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">{content.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            {serviceSlug === "database-services" ? <a href={`https://wa.me/917004374250?text=${encodeURIComponent("Hello EYEPEK, I would like to enquire about Database Design, Development & Management Services.")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire on WhatsApp","WhatsApp पर पूछताछ करें")} <FaArrowRight aria-hidden="true" /></a> : <Link to={`/contact?service=${encodeURIComponent(enquiryService)}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>}
-            {serviceSlug !== "database-services" && <a href={`https://wa.me/917004374250?text=${encodeURIComponent('Hello EYEPEK, I need help with ' + content.title)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">{t("WhatsApp enquiry","WhatsApp पूछताछ")}</a>}
+            <Link to={`/contact?service=${encodeURIComponent(enquiryService)}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>
+            <a href={`https://wa.me/917004374250?text=${encodeURIComponent('Hello EYEPEK, I need help with ' + content.title)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">{t("WhatsApp enquiry","WhatsApp पूछताछ")}</a>
             <a href="tel:+917004374250" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50"><FaPhoneAlt aria-hidden="true" /> Call 7004374250</a>
             {serviceSlug === 'online-tutoring' && <Link to="/learning" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50">{t("Open EYEPEK Learning","EYEPEK Learning खोलें")} <FaArrowRight aria-hidden="true" /></Link>}
           </div>
@@ -397,10 +397,12 @@ const ServiceDetailPage = () => {
                 ? 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=85'
                 : serviceSlug === 'college-affiliation' || serviceSlug === 'business-support'
                   ? 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85'
-                  : serviceSlug === 'database-services' || serviceSlug === 'it-support'
-                    ? 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85'
+                  : serviceSlug === 'data-providing-services'
+                    ? 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85'
+                    : serviceSlug === 'it-support'
+                      ? 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85'
                     : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
-            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : serviceSlug === 'database-services' ? 'Computer technology and circuit board representing database systems' : 'Modern college campus building'}
+            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : serviceSlug === 'data-providing-services' ? 'Business data analytics dashboard and market research visualisation' : 'Modern college campus building'}
             className="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
