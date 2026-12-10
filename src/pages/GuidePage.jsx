@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 const guides = {
   'bca-admission-guide': {
     category: 'Course & Admission',
-    title: 'BCA Admission Guide: Eligibility, Documents and What to Check',
+    title: 'BCA Admission: Eligibility & Documents',
     description: 'A practical checklist for students comparing BCA programmes, checking eligibility, preparing admission documents and confirming fees and course details.',
     intro: 'Before applying for a Bachelor of Computer Applications (BCA) programme, take time to check the course details and admission requirements directly with the institution.',
     sections: [
@@ -19,7 +19,7 @@ const guides = {
   },
   'bba-admission-guide': {
     category: 'Course & Admission',
-    title: 'BBA Admission Guide: Eligibility, Documents and How to Compare Colleges',
+    title: 'BBA Admission: Eligibility & Documents',
     description: 'A practical guide to checking BBA eligibility, programme structure, fees, documents and admission steps.',
     intro: 'Before applying for a Bachelor of Business Administration (BBA), compare the programme carefully and confirm current admission rules with the institution.',
     sections: [
@@ -34,7 +34,7 @@ const guides = {
   },
   'mba-admission-guide': {
     category: 'Course & Admission',
-    title: 'MBA Admission Guide: Eligibility, Entrance Tests and Documents',
+    title: 'MBA Admission: Requirements & Documents',
     description: 'Understand the key questions to ask about MBA eligibility, entrance tests, specialisations, fees and admission documents.',
     intro: 'An MBA is a postgraduate management programme. Admission criteria differ across universities and institutions, so confirm the current rules for the specific programme and intake.',
     sections: [
@@ -49,7 +49,7 @@ const guides = {
   },
   'mca-admission-guide': {
     category: 'Course & Admission',
-    title: 'MCA Admission Guide: Eligibility, Mathematics Requirements and Documents',
+    title: 'MCA Admission: Eligibility & Documents',
     description: 'A practical checklist for comparing MCA programmes and confirming academic eligibility, subject requirements and admission steps.',
     intro: 'The Master of Computer Applications (MCA) is a postgraduate computing programme. Eligibility and subject requirements can vary, so check the latest rules for each university and admission session.',
     sections: [
@@ -64,7 +64,7 @@ const guides = {
   },
   'anm-admission-guide': {
     category: 'Nursing Course & Admission',
-    title: 'ANM Admission Guide: Eligibility, Recognition and Documents to Check',
+    title: 'ANM Admission: Eligibility & Documents',
     description: 'Questions to ask before applying for Auxiliary Nurse Midwifery (ANM), including eligibility, approved intake, clinical training and documents.',
     intro: 'ANM is a nursing and community-health programme. Requirements and recognition must be checked against current official nursing authority and institution information for the relevant state and session.',
     sections: [
@@ -79,7 +79,7 @@ const guides = {
   },
   'gnm-admission-guide': {
     category: 'Nursing Course & Admission',
-    title: 'GNM Admission Guide: Eligibility, Training and College Verification',
+    title: 'GNM Admission: Eligibility & Documents',
     description: 'A practical guide to checking GNM eligibility, nursing college recognition, clinical training, fees and admission documents.',
     intro: 'General Nursing and Midwifery (GNM) is a nursing programme. Admission criteria and recognition requirements can change, so check the current official rules for your state and session.',
     sections: [
@@ -94,7 +94,7 @@ const guides = {
   },
   'bsc-nursing-admission-guide': {
     category: 'Nursing Course & Admission',
-    title: 'B.Sc. Nursing Admission Guide: Eligibility, Entrance and College Checks',
+    title: 'B.Sc. Nursing Admission Guide',
     description: 'Learn what to verify about B.Sc. Nursing eligibility, science subjects, entrance tests, clinical facilities and admission documents.',
     intro: 'B.Sc. Nursing is an undergraduate nursing programme. Subject, age, marks and entrance requirements are governed by current rules and may vary by admission route and institution.',
     sections: [
@@ -109,7 +109,7 @@ const guides = {
   },
   'college-affiliation-documentation': {
     category: 'College Affiliation',
-    title: 'College Affiliation Documentation: A Practical Preparation Checklist',
+    title: 'College Affiliation Documents Checklist',
     description: 'Understand how to organise college affiliation paperwork, institutional records and supporting documents before submitting them to the relevant authority.',
     intro: 'Preparing an affiliation file is an organised process. Requirements vary by university, regulator, programme and academic session, so always start with the latest official notification and checklist.',
     sections: [
@@ -124,7 +124,7 @@ const guides = {
   },
   'college-renewal-compliance-checklist': {
     category: 'College Documentation',
-    title: 'College Renewal and Compliance: Records to Review Before a Deadline',
+    title: 'College Renewal & Compliance Checklist',
     description: 'A practical way for educational institutions to organise renewal records, compliance evidence, faculty files and submission deadlines.',
     intro: 'Renewal and compliance work is easier when records are maintained throughout the year rather than collected at the last moment. The exact requirements depend on the authority and programme.',
     sections: [
@@ -186,7 +186,7 @@ const guides = {
 
   'college-admission-document-checklist': {
     category: 'Admission Guidance',
-    title: 'College Admission: Student Document and Verification Checklist',
+    title: 'College Admission Document Checklist',
     description: 'A practical checklist for students comparing BBA, BCA, MBA and MCA colleges, preparing admission documents and verifying course details before paying fees.',
     intro: 'Students applying to colleges should compare the course, institution and admission conditions carefully. The exact eligibility, dates and document list depend on the university, institution, programme and admission session.',
     sections: [
@@ -202,8 +202,8 @@ const guides = {
   },
   'college-affiliation-document-preparation': {
     category: 'College Documentation',
-    title: 'College Affiliation: How to Prepare an Organised Document File',
-    description: 'A practical guide for educational institutions to organise affiliation, governance, faculty, infrastructure and compliance records before checking the latest official requirements.',
+    title: 'Prepare College Affiliation Documents',
+    description: 'Organise affiliation, governance, faculty, infrastructure and compliance records. Confirm current requirements with the relevant authority.',
     intro: 'Affiliation documentation should begin with the latest official notice from the relevant university or authority. Requirements vary by institution type, programme, location and academic session, so a generic checklist cannot replace the prescribed one.',
     sections: [
       ['1. Identify the correct university and application route', 'Confirm the affiliating university, programme, application category, academic session, applicable regulations, portal and submission deadline. Use the current official notification and formats.'],
