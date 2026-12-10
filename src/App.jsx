@@ -66,14 +66,15 @@ const App = () => {
     canonical.href = 'https://www.eyepek.com' + path
   }, [location.pathname])
 
-  // Record each React Router navigation as one GA4 page_view.
+  // Send the initial page_view once. GA4 Enhanced Measurement tracks
+  // subsequent SPA history changes because browser-history tracking is enabled.
   useEffect(() => {
     window.gtag?.('event', 'page_view', {
       page_title: document.title,
       page_location: window.location.href,
-      page_path: location.pathname + location.search + location.hash,
+      page_path: window.location.pathname + window.location.search + window.location.hash,
     })
-  }, [location.pathname, location.search, location.hash])
+  }, [])
 
   return (
     <LanguageProvider>
