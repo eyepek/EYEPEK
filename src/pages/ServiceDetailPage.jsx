@@ -182,6 +182,9 @@ const servicePages = {
   },
 };
 
+// Keep the previous public URL working while old navigation links are refreshed.
+servicePages['database-services'] = servicePages['data-providing-services'];
+
 const serviceHindi = {
  'aicte-documentation': {
   title:'AICTE दस्तावेज़ और अनुपालन सहायता', metaTitle:'AICTE दस्तावेज़ सहायता और अनुपालन मार्गदर्शन | EYEPEK',
@@ -276,6 +279,9 @@ const serviceHindi = {
  },
 };
 
+// Hindi fallback for visitors using the previous service URL.
+serviceHindi['database-services'] = serviceHindi['data-providing-services'];
+
 const ServiceDetailPage = () => {
   const { serviceSlug } = useParams();
   const { language } = useLanguage();
@@ -290,6 +296,7 @@ const ServiceDetailPage = () => {
     'online-tutoring': 'Online tutoring',
     'it-support': 'IT and computer support',
     'data-providing-services': 'Data providing and information services',
+    'database-services': 'Data providing and information services',
     'home-services': 'Home services',
   }[serviceSlug] || 'General enquiry';
 
