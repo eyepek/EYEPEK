@@ -50,6 +50,38 @@ const servicePages = {
     ],
     note: 'Affiliation rules differ by university, state, course and academic session. EYEPEK provides independent process guidance and document organisation only; it is not a university or approval authority and cannot guarantee affiliation. Verify current requirements and decisions with the relevant university and competent authority.',
   },
+  'database-services': {
+    title: 'Database Design, Development & Management Services',
+    processTitle: 'How database support works',
+    process: [
+      'Understand your website, application or business requirement and the data you need to manage.',
+      'Review the existing system or plan a suitable MySQL database structure, tables and relationships.',
+      'Agree the work scope, access, backup and migration plan before making changes.',
+      'Configure, test and document the agreed database work, then hand over the available details and next steps.',
+    ],
+    metaTitle: 'Database Design, Development & Management | MySQL Support | EYEPEK',
+    description: 'EYEPEK offers MySQL database design, setup, SQL query support, website and application database integration, data migration, backup and restore guidance, and performance troubleshooting.',
+    intro: 'Practical MySQL database support for websites, web applications, educational institutions, offices and small businesses—from database planning and setup to maintenance and troubleshooting.',
+    services: [
+      'MySQL database design, tables, relationships and schema planning',
+      'Database setup, configuration and connection support for websites and applications',
+      'SQL query creation, review and troubleshooting',
+      'Data import, export and migration assistance after backup and scope confirmation',
+      'Database backup and restore planning, with restore testing where access permits',
+      'Performance troubleshooting, query review and index recommendations',
+      'Database access, user permissions and basic security configuration guidance',
+      'Existing database maintenance, cleanup and technical documentation',
+    ],
+    faqs: [
+      ['Which database technology does EYEPEK support?', 'This service focuses on MySQL database design, setup, SQL query support and website or application integration. Please share your existing technology before work is agreed.'],
+      ['Can EYEPEK create a database for a website or application?', 'EYEPEK can help plan and configure a MySQL database and connect it to a website or application, subject to the project requirements and access available.'],
+      ['Can you migrate an existing database?', 'Migration and import/export support may be available after reviewing the source and target systems, data size, access and backup. A migration plan and scope should be agreed before changes begin.'],
+      ['Do you provide database backup and recovery?', 'EYEPEK can help configure backup routines and plan or test restoration where access and infrastructure permit. No recovery can be guaranteed if valid backups or required access are unavailable.'],
+      ['Can you improve a slow database?', 'EYEPEK can review queries, indexes and common configuration issues and suggest improvements. Results depend on the application, hosting environment and available access.'],
+      ['Do you provide 24/7 managed database hosting?', 'This page describes project-based database design and technical support. Ongoing hosting, monitoring or 24/7 administration is not included unless it is separately scoped and agreed in writing.'],
+    ],
+    note: 'Database work is carried out only after the project scope, access and backup arrangements are agreed. Clients should keep an independent copy of important data before any migration or structural change. Hosting, licences, third-party provider charges and ongoing monitoring are separate unless explicitly included in a written quote.',
+  },
   education: {
     title: 'Admission & Career Consultancy',
     processTitle: 'How admission guidance works',
@@ -198,6 +230,23 @@ const serviceHindi = {
   services:['कॉलेज संबद्धता प्रक्रिया और दस्तावेज़ों की जानकारी','AICTE से जुड़े कागज़ात व्यवस्थित करने और प्रक्रिया समझने में मदद','अनुपालन और नवीनीकरण के दस्तावेज़ तैयार करने में सहायता','व्यवसाय दस्तावेज़ और परियोजना रिपोर्ट व्यवस्थित करने में मदद','दफ्तर के कंप्यूटर, प्रिंटर, वाई-फाई और नेटवर्क सहायता'],
   note:'संबद्धता और AICTE प्रक्रिया अलग हो सकती हैं; नियम कोर्स और संस्था के अनुसार जाँचें। EYEPEK प्रक्रिया व दस्तावेज़ों में सहायता करता है, मंज़ूरी का निर्णय विश्वविद्यालय या नियामक प्राधिकरण का होता है।',
  },
+ 'database-services': {
+  title:'डेटाबेस डिजाइन, डेवलपमेंट और मैनेजमेंट सेवाएँ',
+  metaTitle:'MySQL डेटाबेस डिजाइन और मैनेजमेंट सेवाएँ | EYEPEK',
+  description:'वेबसाइट और ऐप के लिए MySQL डेटाबेस डिजाइन, सेटअप, SQL क्वेरी, डेटा माइग्रेशन, बैकअप, रिस्टोर और परफॉर्मेंस संबंधी तकनीकी सहायता।',
+  intro:'वेबसाइट, वेब ऐप, शैक्षणिक संस्थानों, कार्यालयों और छोटे व्यवसायों के लिए MySQL डेटाबेस की योजना, सेटअप, रखरखाव और समस्या समाधान में व्यावहारिक सहायता।',
+  processTitle:'डेटाबेस सहायता कैसे काम करती है',
+  process:['आपकी वेबसाइट, ऐप या व्यवसाय की जरूरत और डेटा को समझते हैं।','मौजूदा सिस्टम की समीक्षा करते हैं या MySQL टेबल और रिलेशनशिप की योजना बनाते हैं।','बदलाव से पहले काम का दायरा, एक्सेस और बैकअप की योजना तय करते हैं।','सहमति के अनुसार डेटाबेस सेटअप या बदलाव करके परीक्षण और जानकारी साझा करते हैं।'],
+  services:['MySQL डेटाबेस डिजाइन, टेबल, रिलेशनशिप और स्कीमा प्लानिंग','वेबसाइट और ऐप के लिए डेटाबेस सेटअप और कनेक्शन सहायता','SQL क्वेरी लिखना, जाँचना और समस्या समाधान','बैकअप और सहमति के बाद डेटा इम्पोर्ट, एक्सपोर्ट और माइग्रेशन सहायता','डेटाबेस बैकअप और रिस्टोर की योजना तथा उपलब्धता के अनुसार परीक्षण','धीमे डेटाबेस की जाँच, क्वेरी समीक्षा और इंडेक्स सुझाव','डेटाबेस यूज़र, एक्सेस परमिशन और बुनियादी सुरक्षा सेटिंग्स','मौजूदा डेटाबेस की देखभाल, सफाई और तकनीकी दस्तावेज़'],
+  faqs:[
+   ['EYEPEK कौन-सा डेटाबेस सपोर्ट करता है?','यह सेवा मुख्य रूप से MySQL डेटाबेस डिजाइन, सेटअप, SQL क्वेरी और वेबसाइट या ऐप कनेक्शन पर केंद्रित है। काम तय करने से पहले अपनी मौजूदा टेक्नोलॉजी बताएँ।'],
+   ['क्या वेबसाइट या ऐप के लिए नया डेटाबेस बनाया जा सकता है?','प्रोजेक्ट की जरूरत और उपलब्ध एक्सेस के अनुसार MySQL डेटाबेस की योजना, सेटअप और वेबसाइट या ऐप से कनेक्शन में मदद की जा सकती है।'],
+   ['क्या पुराने डेटाबेस का माइग्रेशन हो सकता है?','सोर्स और टारगेट सिस्टम, डेटा का आकार, एक्सेस और बैकअप की समीक्षा के बाद माइग्रेशन या इम्पोर्ट-एक्सपोर्ट का काम तय किया जा सकता है।'],
+   ['क्या डेटाबेस बैकअप और रिस्टोर सहायता उपलब्ध है?','उपलब्ध सिस्टम और एक्सेस के अनुसार बैकअप की व्यवस्था और रिस्टोर परीक्षण में मदद की जा सकती है। वैध बैकअप न होने पर डेटा रिकवरी की गारंटी नहीं दी जा सकती।'],
+   ['क्या धीमे डेटाबेस की स्पीड बेहतर की जा सकती है?','क्वेरी, इंडेक्स और सामान्य कॉन्फ़िगरेशन की समीक्षा करके सुधार के सुझाव दिए जा सकते हैं। परिणाम ऐप और होस्टिंग पर निर्भर करते हैं।'],
+  ],
+  note:'डेटाबेस में बदलाव से पहले काम का दायरा, एक्सेस और बैकअप तय किया जाएगा। महत्वपूर्ण डेटा की अलग कॉपी रखना ग्राहक की जिम्मेदारी है। होस्टिंग, लाइसेंस और लगातार 24/7 मॉनिटरिंग अलग सेवाएँ हैं, जब तक लिखित रूप में शामिल न हों।',
+ },
  'it-support': {
   title:'आईटी और कंप्यूटर सहायता सेवाएँ', metaTitle:'आईटी और कंप्यूटर सहायता सेवाएँ | EYEPEK',
   description:'कंप्यूटर, सॉफ्टवेयर, प्रिंटर, वाई-फाई, नेटवर्क, CCTV और रखरखाव से जुड़ी व्यावहारिक सहायता।',
@@ -227,6 +276,7 @@ const ServiceDetailPage = () => {
     'business-support': 'College affiliation and AICTE-related institutional documentation support',
     'online-tutoring': 'Online tutoring',
     'it-support': 'IT and computer support',
+    'database-services': 'Database design, development and management services',
     'home-services': 'Home services',
   }[serviceSlug] || 'General enquiry';
 
@@ -317,8 +367,8 @@ const ServiceDetailPage = () => {
           <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-[1.12] text-[#102b4e] sm:text-4xl md:text-5xl">{content.title}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">{content.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to={`/contact?service=${encodeURIComponent(enquiryService)}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>
-            <a href={`https://wa.me/917004374250?text=${encodeURIComponent('Hello EYEPEK, I need help with ' + content.title)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">{t("WhatsApp enquiry","WhatsApp पूछताछ")}</a>
+            {serviceSlug === "database-services" ? <a href={`https://wa.me/917004374250?text=${encodeURIComponent("Hello EYEPEK, I would like to enquire about Database Design, Development & Management Services.")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire on WhatsApp","WhatsApp पर पूछताछ करें")} <FaArrowRight aria-hidden="true" /></a> : <Link to={`/contact?service=${encodeURIComponent(enquiryService)}`} className="inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-3 font-bold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffb84d]">{t("Enquire now","पूछताछ करें")} <FaArrowRight aria-hidden="true" /></Link>}
+            {serviceSlug !== "database-services" && <a href={`https://wa.me/917004374250?text=${encodeURIComponent('Hello EYEPEK, I need help with ' + content.title)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">{t("WhatsApp enquiry","WhatsApp पूछताछ")}</a>}
             <a href="tel:+917004374250" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50"><FaPhoneAlt aria-hidden="true" /> Call 7004374250</a>
             {serviceSlug === 'online-tutoring' && <Link to="/learning" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3 font-bold text-blue-900 transition hover:bg-blue-50">{t("Open EYEPEK Learning","EYEPEK Learning खोलें")} <FaArrowRight aria-hidden="true" /></Link>}
           </div>
@@ -334,8 +384,10 @@ const ServiceDetailPage = () => {
                 ? 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=85'
                 : serviceSlug === 'college-affiliation' || serviceSlug === 'business-support'
                   ? 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85'
-                  : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
-            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : 'Modern college campus building'}
+                  : serviceSlug === 'database-services' || serviceSlug === 'it-support'
+                    ? 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85'
+                    : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
+            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : serviceSlug === 'database-services' ? 'Computer technology and circuit board representing database systems' : 'Modern college campus building'}
             className="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
