@@ -3,6 +3,8 @@ import { FaUniversity, FaFileAlt, FaGraduationCap, FaTools, FaArrowRight, FaUser
 import { courses } from '../courses';
 import { useLanguage } from '../LanguageContext';
 
+const courseGuideSlugs = { BBA: 'bba-admission-guide', BCA: 'bca-admission-guide', MBA: 'mba-admission-guide', MCA: 'mca-admission-guide', ANM: 'anm-admission-guide', GNM: 'gnm-admission-guide', 'B.Sc. (Nursing)': 'bsc-nursing-admission-guide' };
+
 const highlights = [
   {
     number: '01',
@@ -334,7 +336,7 @@ const HomePage = () => {
           {courses.map((course, index) => {
             const palettes = ['bg-[#dce9f6] border-[#c5d8ec]', 'bg-[#fbe8d8] border-[#f2d2b7]', 'bg-[#e4e5f5] border-[#d0d2eb]', 'bg-[#dcefe9] border-[#c5e2d8]'];
             const palette = palettes[index % palettes.length];
-            return <a key={course} href={`/contact?course=${encodeURIComponent(course)}`} aria-label={t(`Enquire about ${course}`, `${course} के बारे में पूछें`)} className={`group relative flex min-h-[190px] flex-col rounded-xl border p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 sm:p-5 ${palette}`}>
+            return <a key={course} href={courseGuideSlugs[course] ? `/guides/${courseGuideSlugs[course]}` : `/contact?course=${encodeURIComponent(course)}`} aria-label={t(`Enquire about ${course}`, `${course} के बारे में पूछें`)} className={`group relative flex min-h-[190px] flex-col rounded-xl border p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 sm:p-5 ${palette}`}>
               <div className='flex items-center justify-between'>
                 <span className='inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/75 text-[#173f70]'><FaGraduationCap size={18} aria-hidden='true' /></span>
                 <span className='text-xs font-bold tracking-widest text-slate-500'>0{index + 1}</span>
@@ -343,8 +345,8 @@ const HomePage = () => {
               <p className='mt-1 flex-1 text-xs leading-5 text-slate-700'>{t(courseDescriptions[course]?.[0] || 'Course details vary by institution.', courseDescriptions[course]?.[1] || 'कोर्स का विवरण संस्थान के अनुसार अलग हो सकता है।')}</p>
               <p className='mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-[11px] leading-5 text-slate-700'><strong>{t('Typical entry route:', 'सामान्य प्रवेश मार्ग:')}</strong> {t(courseEligibility[course]?.[0] || 'Confirm current eligibility with the institution.', courseEligibility[course]?.[1] || 'वर्तमान पात्रता संबंधित संस्थान से पक्की करें।')}</p>
               <div className='mt-3 flex items-center justify-between border-t border-slate-500/15 pt-2.5'>
-                <span className='text-[11px] font-semibold text-slate-600'>{t('Course information','कोर्स की जानकारी')}</span>
-                <span className='inline-flex items-center gap-1 text-xs font-extrabold text-[#bd5b08] transition group-hover:gap-2'>{t('View & enquire','जानें और पूछें')} <FaArrowRight aria-hidden='true' /></span>
+                <span className='text-[11px] font-semibold text-slate-600'>{t('Course guide','कोर्स गाइड')}</span>
+                <span className='inline-flex items-center gap-1 text-xs font-extrabold text-[#bd5b08] transition group-hover:gap-2'>{t('Read guide','गाइड पढ़ें')} <FaArrowRight aria-hidden='true' /></span>
               </div>
             </a>;
           })}

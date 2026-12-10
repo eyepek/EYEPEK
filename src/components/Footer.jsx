@@ -8,6 +8,13 @@ const Footer = () => {
   const exploreLinks = [
     { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/about' },
     { label: 'Admission & Career Guidance', labelHi: 'एडमिशन और करियर मार्गदर्शन', href: '/services/education' },
+    { label: 'BBA Admission Guide', labelHi: 'BBA प्रवेश गाइड', href: '/guides/bba-admission-guide' },
+    { label: 'BCA Admission Guide', labelHi: 'BCA प्रवेश गाइड', href: '/guides/bca-admission-guide' },
+    { label: 'MBA Admission Guide', labelHi: 'MBA प्रवेश गाइड', href: '/guides/mba-admission-guide' },
+    { label: 'MCA Admission Guide', labelHi: 'MCA प्रवेश गाइड', href: '/guides/mca-admission-guide' },
+    { label: 'ANM Admission Guide', labelHi: 'ANM प्रवेश गाइड', href: '/guides/anm-admission-guide' },
+    { label: 'GNM Admission Guide', labelHi: 'GNM प्रवेश गाइड', href: '/guides/gnm-admission-guide' },
+    { label: 'B.Sc. Nursing Admission Guide', labelHi: 'B.Sc. Nursing प्रवेश गाइड', href: '/guides/bsc-nursing-admission-guide' },
     { label: 'AICTE Documentation Support', labelHi: 'AICTE दस्तावेज़ सहायता', href: '/services/aicte-documentation' },
     { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
     { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },

@@ -272,8 +272,28 @@ const ServiceDetailPage = () => {
       areaServed: { '@type': 'Country', name: 'India' },
     });
 
+    if (content.faqs?.length) {
+      let faqSchema = document.querySelector('#eyepek-service-faq-schema');
+      if (!faqSchema) {
+        faqSchema = document.createElement('script');
+        faqSchema.id = 'eyepek-service-faq-schema';
+        faqSchema.type = 'application/ld+json';
+        document.head.appendChild(faqSchema);
+      }
+      faqSchema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      });
+    }
+
     return () => {
       document.querySelector('#eyepek-service-schema')?.remove();
+      document.querySelector('#eyepek-service-faq-schema')?.remove();
     };
   }, [content, serviceSlug]);
 
