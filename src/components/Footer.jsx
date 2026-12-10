@@ -19,6 +19,7 @@ const Footer = () => {
     { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
     { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
     { label: 'IT & Technical Services', labelHi: 'आईटी और तकनीकी सेवाएँ', href: '/services/it-support' },
+    { label: 'Database Design & Management', labelHi: 'डेटाबेस डिजाइन और मैनेजमेंट', href: '/services/database-services' },
     { label: 'Home Services', labelHi: 'घरेलू सेवाएँ', href: '/services/home-services' },
     { label: 'Admission Checklist', labelHi: 'प्रवेश चेकलिस्ट', href: '/admission-checklist' },
     { label: 'Course Finder', labelHi: 'कोर्स खोजें', href: '/course-finder' },
