@@ -282,6 +282,26 @@ const serviceHindi = {
 // Hindi fallback for visitors using the previous service URL.
 serviceHindi['database-services'] = serviceHindi['data-providing-services'];
 
+
+const relatedResources = {
+  education: [
+    { label: 'Course finder', to: '/course-finder' },
+    { label: 'Admission document checklist', to: '/admission-checklist' },
+    { label: 'College admission document guide', to: '/guides/college-admission-document-checklist' },
+    { label: 'BBA admission guide', to: '/guides/bba-admission-guide' },
+    { label: 'BCA admission guide', to: '/guides/bca-admission-guide' },
+  ],
+  'aicte-documentation': [
+    { label: 'College renewal and compliance checklist', to: '/guides/college-renewal-compliance-checklist' },
+    { label: 'College affiliation documentation guide', to: '/guides/college-affiliation-documentation' },
+  ],
+  'college-affiliation': [
+    { label: 'College affiliation documentation guide', to: '/guides/college-affiliation-documentation' },
+    { label: 'College affiliation document preparation', to: '/guides/college-affiliation-document-preparation' },
+    { label: 'College renewal and compliance checklist', to: '/guides/college-renewal-compliance-checklist' },
+  ],
+};
+
 const ServiceDetailPage = () => {
   const { serviceSlug } = useParams();
   const { language } = useLanguage();
@@ -472,6 +492,22 @@ const ServiceDetailPage = () => {
                 <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/aicte-documentation">AICTE Documentation Support</Link>
                 <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/college-affiliation">College Affiliation Support</Link>
               </div>
+            </nav>
+          )}
+
+          {relatedResources[serviceSlug]?.length > 0 && (
+            <nav className="mt-7 rounded-2xl border border-blue-100 bg-white p-5" aria-labelledby="related-resources-heading">
+              <h2 id="related-resources-heading" className="text-lg font-extrabold text-blue-950">{t("Helpful guides and next steps", "उपयोगी गाइड और अगले कदम")}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{t("Use these EYEPEK resources to prepare questions and organise information. Always confirm current requirements with the relevant institution or authority.", "इन EYEPEK संसाधनों से सवाल तैयार करें और जानकारी व्यवस्थित करें। वर्तमान आवश्यकताओं की पुष्टि संबंधित संस्थान या प्राधिकरण से करें।")}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {relatedResources[serviceSlug].map((resource) => (
+                  <li key={resource.to}>
+                    <Link className="inline-flex items-center gap-2 text-sm font-bold text-blue-800 underline-offset-4 hover:underline" to={resource.to}>
+                      {resource.label} <FaArrowRight aria-hidden="true" className="text-xs" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
           )}
           {['aicte-documentation', 'college-affiliation'].includes(serviceSlug) && (
