@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { courses } from '../courses';
 import { useLanguage } from '../LanguageContext';
 
+const WHATSAPP_NUMBER = '917004374250';
 const studentServices = [
   'Admission & career guidance',
   'Course selection guidance',
@@ -36,8 +37,6 @@ export default function ContactUs() {
     message: '',
   }));
   const [status, setStatus] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [emailUrl, setEmailUrl] = useState('');
 
   const services = audience === 'student' ? studentServices : institutionServices;
   const details = () => audience === 'student'
@@ -49,97 +48,43 @@ export default function ContactUs() {
       ].join('\n')
     : [
         'Enquiry type: College / Institution',
-        'Institution name: ' + form.institutionName.trim(),
-        'University / affiliating body: ' + form.university.trim(),
+        'Institution name: ' + (form.institutionName.trim() || 'Not provided'),
+        'University / affiliating body: ' + (form.university.trim() || 'Not provided'),
         'Requirement: ' + (form.requirement || 'Not specified'),
         'Additional details: ' + (form.message.trim() || 'Not specified'),
       ].join('\n');
 
-  const makePayload = () => ({
-    name: form.name.trim(),
-    phone: form.phone.trim(),
-    service: form.service,
-    course: audience === 'student' ? form.course.trim() : form.institutionName.trim(),
-    message: details(),
-    source: audience === 'student' ? 'website-student-enquiry' : 'website-institution-enquiry',
-  });
+  const makeWhatsAppMessage = () => [
+    'Hello EYEPEK, I would like information about ' + (audience === 'student' ? 'student admission guidance.' : 'college / institution support.'),
+    'Name: ' + form.name.trim(),
+    'Phone: ' + form.phone.trim(),
+    'Service: ' + (form.service || 'Not selected'),
+    audience === 'student'
+      ? 'Course: ' + (form.course.trim() || 'Not specified')
+      : 'Institution: ' + (form.institutionName.trim() || 'Not provided'),
+    details(),
+  ].join('\n');
 
-  const handleSubmit = async (event) => {
+  const handleWhatsApp = (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-    setEmailUrl('');
-    setStatus(t('Sending your enquiry…', 'आपकी पूछताछ भेजी जा रही है…'));
-    const payload = makePayload();
-    try {
-      const response = await fetch('/api/learning/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, action: 'contact' }),
-      });
-      const responseText = await response.text();
-      let data = {};
-      try { data = responseText ? JSON.parse(responseText) : {}; }
-      catch { throw new Error('The enquiry service returned an unreadable response.'); }
-      if (!response.ok) throw new Error(data.error || 'Enquiry could not be saved.');
-
-      // Send only non-identifying lead attributes to analytics.
-      window.gtag?.('event', 'generate_lead', {
-        lead_source: payload.source,
-        enquiry_type: audience,
-        service: payload.service || 'not_selected',
-        course: audience === 'student' ? (payload.course || 'not_selected') : 'not_applicable',
-        page_path: window.location.pathname + window.location.search,
-      });
-
-      setStatus(t(
-        'Thank you! Your enquiry has been received by EYEPEK. Our team will contact you.',
-        'धन्यवाद! आपकी पूछताछ EYEPEK को मिल गई है। हमारी टीम आपसे संपर्क करेगी।'
-      ));
-      setEmailUrl('');
-      setForm(current => ({ ...current, message: '' }));
-    } catch (error) {
-      const emailBody = [
-        'EYEPEK website enquiry',
-        'Enquiry type: ' + audience,
-        'Name: ' + payload.name,
-        'Phone: ' + payload.phone,
-        'Service: ' + (payload.service || 'Not specified'),
-        audience === 'student' ? 'Course: ' + (payload.course || 'Not specified') : 'Institution: ' + payload.course,
-        payload.message,
-      ].join('\n');
-      setEmailUrl('mailto:info.eyepek@gmail.com?subject=' + encodeURIComponent('EYEPEK website enquiry') + '&body=' + encodeURIComponent(emailBody));
-      setStatus(t('The enquiry could not be saved right now. ', 'अभी enquiry database में save नहीं हो सकी। ') +
-        (error.message || '') +
-        t(' Please use the email or WhatsApp option below.', ' नीचे दिए Email या WhatsApp विकल्प से भेजें।'));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleWhatsApp = () => {
-    const payload = makePayload();
+    const message = makeWhatsAppMessage();
     window.gtag?.('event', 'contact_whatsapp_click', {
-      lead_source: payload.source,
+      lead_source: audience === 'student' ? 'website-student-enquiry' : 'website-institution-enquiry',
       enquiry_type: audience,
-      service: payload.service || 'not_selected',
+      service: form.service || 'not_selected',
       page_path: window.location.pathname + window.location.search,
     });
-    const message = [
-      'Hello EYEPEK, I would like information about ' + (audience === 'student' ? 'student admission guidance.' : 'college / institution support.'),
-      'Name: ' + (payload.name || 'Not provided'),
-      'Phone: ' + (payload.phone || 'Not provided'),
-      'Service: ' + (payload.service || 'Not selected'),
-      audience === 'student' ? 'Course: ' + (payload.course || 'Not decided') : 'Institution: ' + (form.institutionName || 'Not provided'),
-      payload.message,
-    ].join('\n');
-    window.open('https://wa.me/917004374250?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setStatus(t(
+      'WhatsApp has opened with your enquiry draft. Review it and tap Send to contact EYEPEK.',
+      'आपकी enquiry का संदेश WhatsApp में खुल गया है। जाँचकर Send दबाएँ।'
+    ));
   };
 
   const changeAudience = (nextAudience) => {
     setAudience(nextAudience);
     setStatus('');
-    setEmailUrl('');
     setForm(current => ({
       ...current,
       service: '',
@@ -163,15 +108,15 @@ export default function ContactUs() {
           <p className='text-sm font-bold uppercase tracking-[0.2em] text-orange-300'>{t('Contact & service enquiries', 'संपर्क और सेवा पूछताछ')}</p>
           <h1 className='mt-5 max-w-md text-3xl font-extrabold leading-tight !text-white md:text-4xl'>{t('Let’s talk about your next step.', 'आइए, आपके अगले कदम पर बात करें।')}</h1>
           <p className='mt-5 max-w-lg text-base leading-8 text-blue-100'>{t(
-            'Choose the student or institution enquiry route. Share only the details needed for EYEPEK to understand your requirement and contact you.',
-            'विद्यार्थी या संस्थान में से सही enquiry विकल्प चुनें। अपनी ज़रूरत समझाने और आपसे संपर्क करने के लिए आवश्यक जानकारी ही दें।'
+            'Choose the student or institution enquiry route. Send your details directly to EYEPEK on WhatsApp, or call our team.',
+            'विद्यार्थी या संस्थान enquiry विकल्प चुनें। अपनी जानकारी सीधे WhatsApp पर भेजें या हमारी टीम को कॉल करें।'
           )}</p>
           <a className='mt-8 inline-flex items-center justify-center rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffc15c]' href='tel:+917004374250'>{t('Call us: 70043 74250', 'कॉल करें: 70043 74250')}</a>
           <div className='mt-8 border-t border-white/15 pt-6'>
-            <p className='text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300'>{t('Independent guidance', 'स्वतंत्र मार्गदर्शन')}</p>
+            <p className='text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300'>{t('Direct contact', 'सीधा संपर्क')}</p>
             <p className='mt-2 max-w-md text-sm leading-7 text-blue-100'>{t(
-              'EYEPEK provides guidance and documentation support. Admission, affiliation and regulatory decisions are made by the relevant institution or authority.',
-              'EYEPEK मार्गदर्शन और दस्तावेज़ सहायता देता है। प्रवेश, संबद्धता और नियामक निर्णय संबंधित संस्थान या प्राधिकरण लेते हैं।'
+              'The enquiry form opens a WhatsApp message draft. Your message is sent only after you review it and tap Send in WhatsApp.',
+              'फॉर्म WhatsApp में संदेश का ड्राफ्ट खोलेगा। संदेश तभी भेजा जाएगा जब आप उसे जाँचकर WhatsApp में Send दबाएँगे।'
             )}</p>
           </div>
         </section>
@@ -189,7 +134,7 @@ export default function ContactUs() {
             </button>
           </div>
 
-          <form className='mt-7 space-y-5' onSubmit={handleSubmit}>
+          <form className='mt-7 space-y-5' onSubmit={handleWhatsApp}>
             <div className='grid gap-5 sm:grid-cols-2'>
               <label className={labelClass}>{t('Your name', 'आपका नाम')}
                 <input required minLength={2} maxLength={120} autoComplete='name' value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className={inputClass} placeholder={t('Full name', 'पूरा नाम')} />
@@ -233,7 +178,7 @@ export default function ContactUs() {
                 <label className={labelClass}>{t('What support is required?', 'किस प्रकार की सहायता चाहिए?')}
                   <select required value={form.service} onChange={e => setForm({ ...form, service: e.target.value })} className={inputClass}>
                     <option value=''>{t('Select institutional support', 'संस्थागत सहायता चुनें')}</option>
-                    {institutionServices.map(value => <option key={value} value={value}>{value}</option>)}
+                    {services.map(value => <option key={value} value={value}>{value}</option>)}
                   </select>
                 </label>
                 <label className={labelClass}>{t('Main requirement (optional)', 'मुख्य आवश्यकता (ज़रूरी नहीं)')}
@@ -249,7 +194,7 @@ export default function ContactUs() {
               <label className={labelClass}>{t('What guidance do you need?', 'आपको किस जानकारी की ज़रूरत है?')}
                 <select required value={form.service} onChange={e => setForm({ ...form, service: e.target.value })} className={inputClass}>
                   <option value=''>{t('Select a service', 'सेवा चुनें')}</option>
-                  {studentServices.map(value => <option key={value} value={value}>{value}</option>)}
+                  {services.map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
               </label>
             )}
@@ -259,13 +204,15 @@ export default function ContactUs() {
             </label>
 
             <div className='flex flex-wrap gap-3'>
-              <button type='submit' disabled={isSubmitting} className='rounded-xl bg-[#f5a623] px-6 py-3.5 font-extrabold text-[#102b4e] shadow-md transition hover:bg-[#ffc15c] disabled:cursor-not-allowed disabled:opacity-60'>{isSubmitting ? t('Sending…', 'भेजा जा रहा है…') : t('Submit enquiry', 'पूछताछ भेजें')}</button>
-              <button type='button' onClick={handleWhatsApp} className='rounded-xl border border-emerald-200 bg-emerald-50 px-6 py-3.5 font-bold text-emerald-800 transition hover:bg-emerald-100'>{t('Continue on WhatsApp', 'WhatsApp पर जारी रखें')}</button>
+              <button type='submit' className='rounded-xl bg-[#16a34a] px-6 py-3.5 font-extrabold text-white shadow-md transition hover:bg-[#15803d]'>{t('Send enquiry on WhatsApp', 'WhatsApp पर enquiry भेजें')}</button>
+              <a href='tel:+917004374250' className='inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-6 py-3.5 font-extrabold text-blue-900 transition hover:bg-blue-100'>{t('Call now', 'अभी कॉल करें')}</a>
             </div>
-            <p className='text-xs text-slate-500'>{t('WhatsApp opens a message draft for you to review and send. Email is offered if website submission is unavailable.', 'WhatsApp पर संदेश का ड्राफ़्ट खुलेगा; भेजने से पहले जाँच लें। Website submission उपलब्ध न होने पर Email विकल्प मिलेगा।')}</p>
-            {status && <p role='status' className='rounded-xl bg-blue-50 p-4 text-sm leading-6 text-blue-950'>{status} {emailUrl && <a href={emailUrl} className='ml-1 font-bold underline'>{t('Open email', 'ईमेल खोलें')}</a>}</p>}
+            {status && <p role='status' className='rounded-xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-900'>{status}</p>}
           </form>
-          <p className='mt-5 text-xs leading-5 text-slate-500'>{t('Your details will be used to respond to this enquiry and manage the follow-up. Read our ', 'आपकी जानकारी का उपयोग इस enquiry का जवाब देने और follow-up के लिए होगा। हमारी ') }<a href='/website-privacy-policy.html' className='font-semibold text-blue-700 underline'>{t('Website Privacy Policy', 'Website Privacy Policy')}</a>.</p>
+          <p className='mt-5 text-xs leading-5 text-slate-500'>{t(
+            'Your details are placed into a WhatsApp draft. The website does not store these enquiries in an online database at this time. You choose whether to send the message.',
+            'आपकी जानकारी WhatsApp संदेश के ड्राफ्ट में जोड़ी जाएगी। फिलहाल वेबसाइट इन enquiries को ऑनलाइन database में save नहीं करती। संदेश भेजने का निर्णय आप करेंगे।'
+          )} <a href='/website-privacy-policy.html' className='font-semibold text-blue-700 underline'>{t('Website Privacy Policy', 'Website Privacy Policy')}</a>.</p>
         </section>
       </div>
     </main>
