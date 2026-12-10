@@ -23,17 +23,18 @@ const App = () => {
     const path = (location.pathname.endsWith('/') && location.pathname !== '/') ? location.pathname.slice(0, -1) : location.pathname
     const serviceNames = {
       education: ['Course & Admission Guidance | EYEPEK', 'Get course selection, BBA, BCA, MBA, MCA and nursing admission guidance, eligibility information and document checklists.'],
-      'aicte-documentation': ['AICTE Documentation Support & Compliance Guidance | EYEPEK', 'Get guidance on applicable AICTE documentation, institutional records, compliance preparation and renewal paperwork.'],
-      'college-affiliation': ['College Affiliation & University Documentation Support | EYEPEK', 'Get guidance on college affiliation procedures, university coordination, institutional records, compliance and renewal documentation.'],
+      'aicte-documentation': ['AICTE Documentation Support | EYEPEK', 'Independent guidance on applicable AICTE paperwork, institutional records and compliance documentation.'],
+      'college-affiliation': ['College Affiliation Support | EYEPEK', 'Guidance on college affiliation steps, university coordination and institutional documentation.'],
       'business-support': ['College Affiliation & AICTE Documentation Support | EYEPEK', 'Get process guidance for college affiliation, applicable AICTE documentation, institutional compliance and renewal records.'],
       'online-tutoring': ['Online Tutoring & Learning Support | EYEPEK', 'Explore online and offline tutoring enquiries, subject-wise learning support and tutor registration with EYEPEK.'],
       'it-support': ['Computer, Laptop & IT Support Services | EYEPEK', 'Practical computer, laptop, software, printer, Wi-Fi, networking, CCTV and remote IT support.'],
       'home-services': ['Home Maintenance Services | EYEPEK', 'Enquire about home maintenance, electrical, plumbing, installation and CCTV support services.'],
     }
     const pages = {
-      '/': ['Admission Guidance, AICTE Documentation & College Affiliation | EYEPEK', 'EYEPEK offers admission and career guidance, AICTE-related documentation support where applicable, and college affiliation process guidance for students and educational institutions.'],
-      '/about': ['About EYEPEK | Admission, AICTE & College Affiliation Support', 'Learn about EYEPEK admission guidance, AICTE documentation support and college affiliation process guidance for students and institutions.'],
-      '/contact': ['Contact EYEPEK | Admission, AICTE & College Affiliation Enquiries', 'Contact EYEPEK for admission and career guidance, AICTE documentation support, college affiliation guidance and institutional documentation enquiries.'],
+      '/': ['Admissions, AICTE & College Affiliation | EYEPEK', 'Independent guidance for student admissions, AICTE-related documentation and college affiliation. Contact EYEPEK for practical support.'],
+      '/about': ['About EYEPEK | Education & Institution Support', 'Learn about EYEPEK’s independent guidance for admissions, AICTE-related documentation and college affiliation processes.'],
+      '/contact': ['Contact EYEPEK | Service Enquiries', 'Contact EYEPEK for student admission guidance, AICTE-related documentation and college affiliation support.'],
+      '/guides': ['Admission & Affiliation Guides | EYEPEK', 'Practical guides for admissions, AICTE-related paperwork, college affiliation and institutional compliance.'],
     }
     let page = pages[path]
     if (path.startsWith('/services/')) page = serviceNames[path.split('/')[2]] || null
