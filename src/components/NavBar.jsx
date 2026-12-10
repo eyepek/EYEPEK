@@ -11,6 +11,7 @@ const serviceLinks = [
   { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', to: '/services/college-affiliation' },
   { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', to: '/services/online-tutoring' },
   { label: 'IT & Technology Services', labelHi: 'आईटी और टेक्नोलॉजी सेवाएँ', to: '/services/it-support' },
+  { label: 'Database Services', labelHi: 'डेटाबेस सेवाएँ', to: '/services/database-services' },
   { label: 'Other Services', labelHi: 'अन्य सेवाएँ', to: '/services/home-services' },
 ];
 
