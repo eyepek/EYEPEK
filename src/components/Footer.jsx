@@ -19,7 +19,7 @@ const Footer = () => {
     { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
     { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
     { label: 'IT & Technical Services', labelHi: 'आईटी और तकनीकी सेवाएँ', href: '/services/it-support' },
-    { label: 'Database Design & Management', labelHi: 'डेटाबेस डिजाइन और मैनेजमेंट', href: '/services/database-services' },
+    { label: 'Data Providing & Information Services', labelHi: 'डेटा उपलब्ध कराने और सूचना सेवाएँ', href: '/services/data-providing-services' },
     { label: 'Home Services', labelHi: 'घरेलू सेवाएँ', href: '/services/home-services' },
     { label: 'Admission Checklist', labelHi: 'प्रवेश चेकलिस्ट', href: '/admission-checklist' },
     { label: 'Course Finder', labelHi: 'कोर्स खोजें', href: '/course-finder' },
@@ -37,8 +37,8 @@ const Footer = () => {
           </Link>
           <p className='mt-5 max-w-md text-sm leading-7 text-slate-300'>
             {t(
-              'EYEPEK provides three focused education services: admission and career guidance for students, AICTE-related documentation support where applicable, and college affiliation process guidance for institutions. We also offer tutoring enquiries and practical IT support.',
-              'EYEPEK छात्रों को शिक्षा और करियर से जुड़े सही निर्णय लेने में मदद करता है। हम कॉलेजों और संस्थानों को संबद्धता, अनुपालन और दस्तावेज़ीकरण में मार्गदर्शन देते हैं तथा रोज़मर्रा की ज़रूरतों के लिए व्यावहारिक आईटी सहायता भी प्रदान करते हैं।'
+              'EYEPEK supports student admissions, AICTE-related documentation and college affiliation processes. We also provide data and market research services, tutoring enquiries and practical IT support.',
+              'EYEPEK छात्रों को प्रवेश और करियर मार्गदर्शन तथा संस्थानों को संबद्धता और दस्तावेज़ीकरण सहायता देता है। हम डेटा और मार्केट रिसर्च, ट्यूटरिंग तथा व्यावहारिक आईटी सहायता भी प्रदान करते हैं।'
             )}
           </p>
           <div className='mt-6 flex flex-wrap gap-3'>
