@@ -28,6 +28,7 @@ const App = () => {
       'business-support': ['College Affiliation & AICTE Documentation Support | EYEPEK', 'Get process guidance for college affiliation, applicable AICTE documentation, institutional compliance and renewal records.'],
       'online-tutoring': ['Online Tutoring & Learning Support | EYEPEK', 'Explore online and offline tutoring enquiries, subject-wise learning support and tutor registration with EYEPEK.'],
       'it-support': ['Computer, Laptop & IT Support Services | EYEPEK', 'Practical computer, laptop, software, printer, Wi-Fi, networking, CCTV and remote IT support.'],
+      'database-services': ['Database Design, Development & Management | MySQL Support | EYEPEK', 'MySQL database design, setup, SQL queries, website and application integration, data migration, backup and restore guidance, and performance troubleshooting.'],
       'home-services': ['Home Maintenance Services | EYEPEK', 'Enquire about home maintenance, electrical, plumbing, installation and CCTV support services.'],
     }
     const pages = {
