@@ -372,7 +372,7 @@ const ServiceDetailPage = () => {
       <main className="mx-auto max-w-4xl px-6 py-24 text-center">
         <h1 className="text-3xl font-extrabold text-blue-950">{t("Service page not found","सेवा पेज नहीं मिला")}</h1>
         <p className="mt-4 text-slate-600">{t("Please browse our services or contact EYEPEK for guidance.","हमारी सेवाएँ देखें या मार्गदर्शन के लिए EYEPEK से संपर्क करें।")}</p>
-        <Link to="/#student-support" className="mt-7 inline-flex rounded-xl bg-orange-500 px-6 py-3 font-bold text-white">{t("Browse services","सेवाएँ देखें")}</Link>
+        <Link to="/#national-services" className="mt-7 inline-flex rounded-xl bg-orange-500 px-6 py-3 font-bold text-white">{t("Browse services","सेवाएँ देखें")}</Link>
       </main>
     );
   }
@@ -535,7 +535,7 @@ const ServiceDetailPage = () => {
           <a href="tel:+917004374250" className="mt-6 block rounded-xl bg-blue-950 px-5 py-3.5 text-center font-bold text-white transition hover:bg-blue-800">{t("Call +91 70043 74250","+91 70043 74250 पर कॉल करें")}</a>
           <a href="https://wa.me/917004374250" className="mt-3 block rounded-xl border border-green-200 bg-green-50 px-5 py-3.5 text-center font-bold text-green-800 transition hover:bg-green-100">{t("WhatsApp EYEPEK","EYEPEK को WhatsApp करें")}</a>
           <a href="mailto:info.eyepek@gmail.com" className="mt-3 block break-words rounded-xl border border-slate-200 px-5 py-3.5 text-center font-bold text-blue-900 transition hover:bg-blue-50">info.eyepek@gmail.com</a>
-          <Link to="/#student-support" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-900 hover:text-orange-600">{t("View all services","सभी सेवाएँ देखें")} <FaArrowRight aria-hidden="true" /></Link>
+          <Link to="/#national-services" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-900 hover:text-orange-600">{t("View all services","सभी सेवाएँ देखें")} <FaArrowRight aria-hidden="true" /></Link>
         </aside>
       </section>
     </main>
