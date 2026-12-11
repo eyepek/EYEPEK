@@ -331,6 +331,124 @@ const HomePage = () => {
       </div>
     </section>
 
+
+    <section id="business-divisions" className="bg-white px-5 py-14 sm:px-8 md:px-10 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">
+            <span className="h-2 w-2 rounded-full bg-[#f5a623]" /> {t('Five specialised business divisions', 'पाँच विशेष व्यावसायिक विभाग')}
+          </p>
+          <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#183f78] sm:text-4xl md:text-5xl">
+            {t('One brand. Five divisions. Integrated solutions.', 'एक ब्रांड। पाँच विभाग। एकीकृत समाधान।')}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+            {t('EYEPEK brings together education guidance, institutional support, software, AI automation and data services to help students, institutions and businesses move forward.', 'EYEPEK शिक्षा मार्गदर्शन, संस्थागत सहायता, सॉफ्टवेयर, AI ऑटोमेशन और डेटा सेवाओं को एक साथ लाता है, ताकि विद्यार्थी, संस्थान और व्यवसाय आगे बढ़ सकें।')}
+          </p>
+        </div>
+
+        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {[
+            {
+              number: '01',
+              Icon: FaGraduationCap,
+              title: 'EYEPEK Education',
+              subtitle: 'Admission & Career Guidance',
+              description: 'Practical guidance for students exploring courses, colleges and their next education steps.',
+              items: ['College and university admission guidance', 'Course selection and career guidance', 'Application and document assistance', 'Student and tutoring support'],
+              titleHi: 'EYEPEK Education',
+              subtitleHi: 'प्रवेश और करियर मार्गदर्शन',
+              descriptionHi: 'कोर्स, कॉलेज और शिक्षा के अगले कदम तलाश रहे विद्यार्थियों के लिए व्यावहारिक मार्गदर्शन।',
+              itemsHi: ['कॉलेज और विश्वविद्यालय प्रवेश मार्गदर्शन', 'कोर्स चयन और करियर मार्गदर्शन', 'आवेदन और दस्तावेज़ सहायता', 'विद्यार्थी और ट्यूटरिंग सहायता'],
+              href: '/services/education',
+              cta: 'Explore education services',
+              ctaHi: 'शिक्षा सेवाएँ देखें',
+            },
+            {
+              number: '02',
+              Icon: FaUniversity,
+              title: 'EYEPEK Institutional',
+              subtitle: 'Institutional Consulting & Documentation',
+              description: 'Process guidance and documentation support for educational institutions.',
+              items: ['AICTE-related guidance and documentation', 'College affiliation process support', 'Institutional records and compliance paperwork', 'Renewal and establishment documentation'],
+              titleHi: 'EYEPEK Institutional',
+              subtitleHi: 'संस्थागत परामर्श और दस्तावेज़',
+              descriptionHi: 'शैक्षणिक संस्थानों के लिए प्रक्रिया संबंधी मार्गदर्शन और दस्तावेज़ सहायता।',
+              itemsHi: ['AICTE संबंधी मार्गदर्शन और दस्तावेज़', 'कॉलेज संबद्धता प्रक्रिया सहायता', 'संस्थागत रिकॉर्ड और अनुपालन दस्तावेज़', 'नवीनीकरण और स्थापना संबंधी दस्तावेज़'],
+              href: '/services/business-support',
+              cta: 'Explore institutional support',
+              ctaHi: 'संस्थागत सहायता देखें',
+            },
+            {
+              number: '03',
+              Icon: FaLaptop,
+              title: 'EYEPEK Software',
+              subtitle: 'Education & Business Software Solutions',
+              description: 'Digital platforms designed to simplify academic, administrative and business workflows.',
+              items: ['College ERP and student information systems', 'Learning Management Systems (LMS)', 'CRM and admission management', 'Custom websites and mobile applications'],
+              titleHi: 'EYEPEK Software',
+              subtitleHi: 'शिक्षा और व्यवसाय सॉफ्टवेयर समाधान',
+              descriptionHi: 'शैक्षणिक, प्रशासनिक और व्यावसायिक प्रक्रियाओं को सरल बनाने वाले डिजिटल प्लेटफॉर्म।',
+              itemsHi: ['कॉलेज ERP और छात्र सूचना प्रणाली', 'लर्निंग मैनेजमेंट सिस्टम (LMS)', 'CRM और प्रवेश प्रबंधन', 'कस्टम वेबसाइट और मोबाइल ऐप'],
+              href: '/contact?service=College%20ERP%2C%20LMS%20and%20CRM',
+              cta: 'Discuss a software solution',
+              ctaHi: 'सॉफ्टवेयर समाधान पर बात करें',
+            },
+            {
+              number: '04',
+              Icon: FaTools,
+              title: 'EYEPEK AI',
+              subtitle: 'Artificial Intelligence & Business Automation',
+              description: 'AI-powered assistants and workflow automation concepts for everyday business operations.',
+              items: ['AI business agents and assistants', 'Customer support automation', 'Admission and enquiry assistants', 'WhatsApp, voice and workflow automation'],
+              titleHi: 'EYEPEK AI',
+              subtitleHi: 'आर्टिफिशियल इंटेलिजेंस और बिज़नेस ऑटोमेशन',
+              descriptionHi: 'रोज़मर्रा के व्यावसायिक कार्यों के लिए AI सहायक और वर्कफ़्लो ऑटोमेशन समाधान।',
+              itemsHi: ['AI बिज़नेस एजेंट और सहायक', 'कस्टमर सपोर्ट ऑटोमेशन', 'एडमिशन और पूछताछ सहायक', 'WhatsApp, वॉइस और वर्कफ़्लो ऑटोमेशन'],
+              href: '/contact?service=AI%20agents%20and%20business%20automation',
+              cta: 'Discuss AI automation',
+              ctaHi: 'AI ऑटोमेशन पर बात करें',
+            },
+            {
+              number: '05',
+              Icon: FaClipboardList,
+              title: 'EYEPEK Data',
+              subtitle: 'Education, Institutional & Business Intelligence',
+              description: 'Structured research and data services using publicly available or properly authorised sources.',
+              items: ['College and university information', 'Course and admission data', 'Company and business information', 'Market research and custom data reports'],
+              titleHi: 'EYEPEK Data',
+              subtitleHi: 'शिक्षा, संस्थागत और व्यावसायिक डेटा',
+              descriptionHi: 'सार्वजनिक रूप से उपलब्ध या विधिवत अधिकृत स्रोतों से व्यवस्थित शोध और डेटा सेवाएँ।',
+              itemsHi: ['कॉलेज और विश्वविद्यालय की जानकारी', 'कोर्स और प्रवेश डेटा', 'कंपनी और व्यवसाय संबंधी जानकारी', 'मार्केट रिसर्च और कस्टम डेटा रिपोर्ट'],
+              href: '/services/data-providing-services',
+              cta: 'Explore data services',
+              ctaHi: 'डेटा सेवाएँ देखें',
+            },
+          ].map(({ number, Icon, title, subtitle, description, items, titleHi, subtitleHi, descriptionHi, itemsHi, href, cta, ctaHi }) => (
+            <article key={number} className="group flex h-full flex-col rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_12px_35px_rgba(20,55,100,0.07)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_20px_45px_rgba(20,55,100,0.12)] sm:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-[#2864d7] ring-1 ring-blue-100 transition group-hover:bg-[#2864d7] group-hover:text-white">
+                  <Icon aria-hidden="true" />
+                </span>
+                <span className="text-sm font-black tracking-[0.18em] text-orange-500">{number}</span>
+              </div>
+              <h3 className="mt-5 text-xl font-black text-[#183f78]">{t(title, titleHi)}</h3>
+              <p className="mt-1 text-xs font-extrabold uppercase tracking-[0.08em] text-[#2864d7]">{t(subtitle, subtitleHi)}</p>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{t(description, descriptionHi)}</p>
+              <ul className="mt-5 flex-1 space-y-2.5 text-sm text-slate-700">
+                {(hi ? itemsHi : items).map(item => <li key={item} className="flex items-start gap-2"><span className="mt-0.5 font-black text-[#df8914]">✓</span><span>{item}</span></li>)}
+              </ul>
+              <a href={href} className="mt-6 inline-flex items-center gap-2 border-t border-blue-100 pt-4 text-sm font-extrabold text-[#2454b8] transition group-hover:gap-3 group-hover:text-[#df8914]">
+                {t(cta, ctaHi)} <FaArrowRight aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="mt-7 text-center text-xs leading-6 text-slate-500">
+          {t('Institutional guidance does not represent or guarantee approval by any regulator or university. Data services are subject to source permissions, accuracy checks and applicable privacy requirements.', 'संस्थागत मार्गदर्शन किसी नियामक या विश्वविद्यालय से मंज़ूरी का प्रतिनिधित्व या गारंटी नहीं देता। डेटा सेवाएँ स्रोत की अनुमति, सत्यापन और लागू गोपनीयता नियमों के अधीन हैं।')}
+        </p>
+      </div>
+    </section>
+
     <section id='admissions' className='bg-white text-slate-800'>
       <div className='mx-auto max-w-7xl px-5 py-10 sm:px-8 md:px-10 md:py-12'>
         <div className='mb-6 flex flex-col gap-4 border-b border-slate-300/70 pb-5 lg:flex-row lg:items-end lg:justify-between'>
