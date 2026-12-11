@@ -51,8 +51,8 @@ const servicePages = {
     note: 'Affiliation rules differ by university, state, course and academic session. EYEPEK provides independent process guidance and document organisation only; it is not a university or approval authority and cannot guarantee affiliation. Verify current requirements and decisions with the relevant university and competent authority.',
   },
   'data-providing-services': {
-    title: 'Data Providing & Information Services',
-    processTitle: 'How data providing services work',
+    title: 'College, University, Course, Business Data & Market Research Services',
+    processTitle: 'How EYEPEK data services work',
     process: [
       'Discuss the purpose, target geography, data fields, preferred format and intended use of the information.',
       'Identify suitable publicly available or authorised sources and agree the scope, source requirements and checking date.',
@@ -61,7 +61,7 @@ const servicePages = {
     ],
     metaTitle: 'College, University, Admission & Business Data Services | EYEPEK',
     description: 'EYEPEK provides scoped college and university data, course and admission information, company and business data, and market research using publicly available or authorised sources.',
-    intro: 'Structured information and research support for education providers, students, businesses and organisations. Tell us what information you need, the coverage and the format; EYEPEK will confirm the available scope before work begins.',
+    intro: 'EYEPEK helps colleges, universities, students, companies and organisations access well-organised information for planning and research. Request a college or university directory, course and admission details, company and business profiles, or a market research dataset. We confirm the source, coverage, fields, checking date and delivery format before starting.',
     services: [
       'College and university data: institution profiles, official websites, publicly listed contact channels, locations, institution types and published programme information',
       'College affiliation, recognition and status information compiled from relevant public or authorised sources, with official verification recommended',
