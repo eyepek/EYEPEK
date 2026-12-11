@@ -270,64 +270,7 @@ const HomePage = () => {
           </article>
         </div>
 
-        <div className="grid items-stretch gap-5 lg:grid-cols-2">
-          <article className="group overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_12px_40px_rgba(20,55,100,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(20,55,100,0.14)]">
-            <div className="relative h-52 overflow-hidden sm:h-60">
-              <img src="/images/students-library.jpg" alt={t("Students collaborating in a library", "लाइब्रेरी में साथ काम करते विद्यार्थी")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/65 via-transparent to-transparent" />
-              <span className="absolute bottom-5 left-6 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#2454b8]">{t("Division 01 · Education", "विभाग 01 · शिक्षा")}</span>
-            </div>
-            <div className="p-6 sm:p-8 md:p-9">
-              <h3 className="text-2xl font-black text-[#183f78] sm:text-3xl">{t("EYEPEK Education Services", "EYEPEK Education Services")}</h3>
-              <p className="mt-3 leading-7 text-slate-600">{t("Practical guidance and organised documentation support for students, colleges and educational institutions.", "छात्रों, कॉलेजों और शैक्षणिक संस्थानों के लिए व्यावहारिक मार्गदर्शन और व्यवस्थित दस्तावेज़ सहायता।")}</p>
-              <ul className="mt-5 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
-                {[
-                  t("Course & admission guidance", "कोर्स और प्रवेश मार्गदर्शन"),
-                  t("Online tutoring enquiries & tutor onboarding", "ऑनलाइन ट्यूटरिंग पूछताछ और ट्यूटर पंजीकरण"),
-                  t("College affiliation documentation", "कॉलेज संबद्धता दस्तावेज़"),
-                  t("Compliance & renewal support", "अनुपालन और नवीनीकरण सहायता"),
-                  t("Institutional documentation", "संस्थान के दस्तावेज़"),
-                  t("AICTE-related documentation support", "AICTE से संबंधित दस्तावेज़ सहायता"),
-                  t("State university affiliation & coordination support", "राज्य विश्वविद्यालय संबद्धता और समन्वय सहायता")
-                ].map(item => <li key={item} className="flex items-start gap-2"><span className="mt-0.5 font-black text-[#df8914]">✓</span>{item}</li>)}
-              </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="/services/education" className="inline-flex items-center gap-2 rounded-xl bg-[#2864d7] px-5 py-3 font-bold text-white transition hover:bg-[#1e4fae]">{t("Student Guidance", "छात्र मार्गदर्शन")} <FaArrowRight aria-hidden="true" /></a>
-                <a href="/services/online-tutoring" className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-5 py-3 font-bold text-violet-800 transition hover:bg-violet-100">{t("Online Tutoring", "ऑनलाइन ट्यूटरिंग")} <FaArrowRight aria-hidden="true" /></a>
-                <a href="/services/business-support" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Institution Support", "संस्थान सहायता")} <FaArrowRight aria-hidden="true" /></a>
-              </div>
-            </div>
-          </article>
 
-          <article className="group overflow-hidden rounded-3xl border border-blue-100 bg-[#f7faff] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div className="relative h-56 overflow-hidden sm:h-64">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85" alt={t("Computer hardware and technology close-up", "कंप्यूटर हार्डवेयर और तकनीक")} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/65 via-transparent to-transparent" />
-              <span className="absolute bottom-5 left-6 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#2454b8]">{t("Division 02 · Technology", "विभाग 02 · तकनीक")}</span>
-            </div>
-            <div className="p-6 sm:p-8">
-              <h3 className="text-2xl font-black text-[#183f78] sm:text-3xl">{t("EYEPEK IT & Technical Services", "EYEPEK IT और तकनीकी सेवाएँ")}</h3>
-              <p className="mt-3 leading-7 text-slate-600">{t("Reliable technical assistance for homes, students, offices and growing businesses.", "घरों, विद्यार्थियों, कार्यालयों और व्यवसायों के लिए भरोसेमंद तकनीकी सहायता।")}</p>
-              <ul className="mt-5 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
-                {[
-                  t("Computer & laptop support", "कंप्यूटर और लैपटॉप सहायता"),
-                  t("Software & printer setup", "सॉफ्टवेयर और प्रिंटर सेटअप"),
-                  t("Networking & CCTV", "नेटवर्किंग और CCTV"),
-                  t("Remote & on-site assistance", "रिमोट और ऑन-साइट सहायता"),
-                  t("Website design & development", "वेबसाइट डिजाइन और डेवलपमेंट"),
-                  t("Mobile app development", "मोबाइल ऐप डेवलपमेंट"),
-                  t("Internet service provider (ISP) solutions", "इंटरनेट सेवा प्रदाता (ISP) समाधान"),
-                  t("Data providing & market research", "डेटा उपलब्ध कराना और मार्केट रिसर्च")
-                ].map(item => <li key={item} className="flex items-start gap-2"><span className="mt-0.5 font-black text-[#df8914]">✓</span>{item}</li>)}
-              </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="/services/it-support" className="inline-flex items-center gap-2 rounded-xl bg-[#2864d7] px-5 py-3 font-bold text-white transition hover:bg-[#1e4fae]">{t("Explore IT Services", "IT सेवाएँ देखें")} <FaArrowRight aria-hidden="true" /></a>
-                <a href="/services/data-providing-services" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Data Services", "डेटा सेवाएँ")} <FaArrowRight aria-hidden="true" /></a>
-                <a href="/contact" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-bold text-[#2454b8] transition hover:bg-blue-50">{t("Contact Us", "संपर्क करें")} <FaArrowRight aria-hidden="true" /></a>
-              </div>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
