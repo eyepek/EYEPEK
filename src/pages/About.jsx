@@ -66,8 +66,7 @@ const experience = [
 ];
 
 const About = () => {
-  const { language } = useLanguage();
-  const t = (english, hindi) => language === 'hi' ? hindi : english;
+  const { t } = useLanguage();
   return (
   <main className='min-h-screen overflow-hidden bg-white text-slate-800'>
     <section className='relative isolate bg-[#071a33] px-5 py-16 text-white sm:px-8 md:py-24'>
@@ -77,16 +76,16 @@ const About = () => {
         <div>
           <p className='inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'>{t('About EYEPEK', 'EYEPEK के बारे में')}</p>
           <h1 className='mt-6 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight !text-white sm:text-5xl md:text-6xl' style={{ color: '#ffffff' }}>{t('Guidance that brings your next step into focus.', 'आपके अगले कदम को सही दिशा देने वाला मार्गदर्शन।')}</h1>
-          <p className='mt-6 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg'>{t('EYEPEK is an Education & Technology Services platform focused on three core services: admission and career guidance for students, AICTE-related documentation support where applicable, and college affiliation process guidance for educational institutions. We also provide data and market research services, tutoring enquiries and practical IT support.', 'EYEPEK शिक्षा और टेक्नोलॉजी सेवाओं का प्लेटफॉर्म है। हम विद्यार्थियों को एडमिशन और करियर मार्गदर्शन, संस्थानों को लागू AICTE दस्तावेज़ों में सहायता और कॉलेज संबद्धता प्रक्रिया की जानकारी देते हैं। हम कॉलेज, यूनिवर्सिटी, कोर्स, बिज़नेस डेटा और मार्केट रिसर्च सेवाएँ भी प्रदान करते हैं।')}</p>
+          <p className='mt-6 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg'>{t('EYEPEK is an Education & Technology Services platform focused on admission and career guidance, AICTE-related documentation support, college affiliation guidance, data and market research services, tutoring enquiries and practical IT support.', 'EYEPEK शिक्षा और टेक्नोलॉजी सेवाओं का प्लेटफॉर्म है। हम एडमिशन और करियर मार्गदर्शन, लागू AICTE दस्तावेज़ सहायता, कॉलेज संबद्धता मार्गदर्शन, डेटा और मार्केट रिसर्च, ट्यूटरिंग और आईटी सहायता प्रदान करते हैं।')}</p>
           <div className='mt-8 flex flex-wrap gap-3'>
-            <Link to='/contact' className='inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'{t('Talk to EYEPEK', 'EYEPEK से बात करें')} <FaArrowRight /></Link>
-            <Link to='/services/education' className='rounded-xl border border-white/25 bg-white/[0.06] px-6 py-4 font-bold text-white transition hover:bg-white/10'{t('Explore services', 'सेवाएँ देखें')}</Link>
+            <Link to='/contact' className='inline-flex items-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>{t('Talk to EYEPEK', 'EYEPEK से बात करें')} <FaArrowRight /></Link>
+            <Link to='/services/education' className='rounded-xl border border-white/25 bg-white/[0.06] px-6 py-4 font-bold text-white transition hover:bg-white/10'>{t('Explore services', 'सेवाएँ देखें')}</Link>
           </div>
         </div>
         <div className='relative'>
           <div className='absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-400/25 to-orange-300/20 blur-2xl' aria-hidden='true' />
           <div className='relative rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-5 shadow-2xl backdrop-blur-sm sm:p-7'>
-            <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-blue-200'{t('Experience you can draw on', 'आपके काम आने वाला अनुभव')}</p>
+            <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-blue-200'>{t('Experience you can draw on', 'आपके काम आने वाला अनुभव')}</p>
             <div className='mt-5 grid gap-3 sm:grid-cols-2'>
               {experience.map((item) => (
                 <article key={item.label} className={`rounded-2xl border p-5 ${item.color}`}>
@@ -97,7 +96,7 @@ const About = () => {
                 </article>
               ))}
             </div>
-            <p className='mt-4 text-xs leading-5 text-blue-200'{t('These figures refer to professional experience, not the age or incorporation date of EYEPEK.', 'ये आँकड़े पेशेवर अनुभव दर्शाते हैं, EYEPEK की स्थापना या पंजीकरण की तारीख नहीं।')}</p>
+            <p className='mt-4 text-xs leading-5 text-blue-200'>These figures refer to professional experience, not the age or incorporation date of EYEPEK.</p>
           </div>
         </div>
       </div>
@@ -106,13 +105,13 @@ const About = () => {
     <section className='px-5 py-16 sm:px-8 md:py-24'>
       <div className='mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20'>
         <div>
-          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'{t('Who we are', 'हम कौन हैं')}</p>
-          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'{t('Admission guidance, AICTE documentation and college affiliation support.', 'एडमिशन मार्गदर्शन, AICTE दस्तावेज़ और कॉलेज संबद्धता सहायता।')}</h2>
+          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>{t('Who we are', 'हम कौन हैं')}</p>
+          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>{t('Admission guidance, AICTE documentation and college affiliation support.', 'एडमिशन मार्गदर्शन, AICTE दस्तावेज़ और कॉलेज संबद्धता सहायता।')}</h2>
         </div>
         <div className='space-y-5 text-base leading-8 text-slate-600'>
-          <p>{t('Important decisions often come with paperwork, deadlines and questions. A student may need help comparing courses. A college may need to organise institutional records. A family or business may need dependable help with a computer or network issue.', 'महत्वपूर्ण फैसलों के साथ दस्तावेज़, समय-सीमा और कई सवाल जुड़े होते हैं। विद्यार्थियों को कोर्स की तुलना, कॉलेजों को संस्थागत रिकॉर्ड व्यवस्थित करने और व्यवसायों को तकनीकी सहायता की आवश्यकता हो सकती है।')}</p>
-          <p>{t('EYEPEK aims to make that starting point simpler. We understand the requirement, help organise the information, explain the process and point out what should be verified with the responsible institution, authority or service professional.', 'EYEPEK शुरुआत को आसान बनाने का प्रयास करता है। हम आपकी आवश्यकता समझते हैं, जानकारी व्यवस्थित करते हैं, प्रक्रिया समझाते हैं और बताते हैं कि संबंधित संस्था या प्राधिकरण से क्या सत्यापित करना चाहिए।')}</p>
-          <p>{t('Our focus is not complicated promises. It is clear communication, useful guidance and a practical way forward.', 'हमारा उद्देश्य बड़े वादे करना नहीं, बल्कि स्पष्ट संवाद, उपयोगी मार्गदर्शन और आगे बढ़ने का व्यावहारिक रास्ता देना है।')}</p>
+          <p>Important decisions often come with paperwork, deadlines and questions. A student may need help comparing courses. A college may need to organise institutional records. A family or business may need dependable help with a computer or network issue.</p>
+          <p>EYEPEK aims to make that starting point simpler. We understand the requirement, help organise the information, explain the process and point out what should be verified with the responsible institution, authority or service professional.</p>
+          <p>Our focus is not complicated promises. It is clear communication, useful guidance and a practical way forward.</p>
         </div>
       </div>
       <div className='mx-auto mt-12 grid max-w-7xl gap-4 md:grid-cols-3'>
@@ -130,9 +129,9 @@ const About = () => {
     <section className='bg-[#f4f8ff] px-5 py-16 sm:px-8 md:py-24'>
       <div className='mx-auto max-w-7xl'>
         <div className='max-w-3xl'>
-          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'{t('Our core services', 'हमारी मुख्य सेवाएँ')}</p>
-          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'{t('Three ways we help you move forward.', 'तीन तरीकों से हम आपकी मदद करते हैं।')}</h2>
-          <p className='mt-4 text-base leading-8 text-slate-600'>{t('Start with the area that best matches your requirement. If you are unsure, tell us what you need and we will help you find the right starting point.', 'अपनी आवश्यकता के अनुसार सेवा चुनें। यदि तय नहीं कर पा रहे हैं, तो हमें बताइए—हम सही शुरुआत चुनने में मदद करेंगे।')}</p>
+          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>{t('Our core services', 'हमारी मुख्य सेवाएँ')}</p>
+          <h2 className='mt-3 text-3xl font-black leading-tight text-[#183f78] sm:text-4xl'>{t('Three ways we help you move forward.', 'तीन तरीकों से हम आपकी मदद करते हैं।')}</h2>
+          <p className='mt-4 text-base leading-8 text-slate-600'>Start with the area that best matches your requirement. If you are unsure, tell us what you need and we will help you find the right starting point.</p>
         </div>
         <div className='mt-9 grid gap-5 lg:grid-cols-3'>
           {primaryServices.map((service) => {
@@ -158,10 +157,10 @@ const About = () => {
       <div className='mx-auto max-w-7xl'>
         <div className='grid gap-8 rounded-[1.75rem] bg-[#071a33] p-7 text-white sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center'>
           <div>
-            <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'{t('Additional support', 'अतिरिक्त सहायता')}</p>
-            <h2 className='mt-3 text-3xl font-black leading-tight sm:text-4xl'{t('Technology and everyday service support.', 'टेक्नोलॉजी और रोज़मर्रा की सेवाओं में सहायता।')}</h2>
-            <p className='mt-4 text-sm leading-7 text-blue-100'>{t('Alongside our core education services, EYEPEK also helps with common technology and selected home or workplace service enquiries.', 'शिक्षा सेवाओं के साथ EYEPEK सामान्य टेक्नोलॉजी, घर और कार्यस्थल से जुड़ी चुनिंदा सेवाओं की पूछताछ में भी मदद करता है।')}</p>
-            <Link to='/services/it-support' className='mt-6 inline-flex items-center gap-2 font-extrabold text-[#ffbd59] hover:text-white'{t('Explore IT support', 'IT सहायता देखें')} <FaArrowRight /></Link>
+            <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'>{t('Additional support', 'अतिरिक्त सहायता')}</p>
+            <h2 className='mt-3 text-3xl font-black leading-tight sm:text-4xl'>{t('Technology and everyday service support.', 'टेक्नोलॉजी और रोज़मर्रा की सेवाओं में सहायता।')}</h2>
+            <p className='mt-4 text-sm leading-7 text-blue-100'>Alongside our core education services, EYEPEK also helps with common technology and selected home or workplace service enquiries.</p>
+            <Link to='/services/it-support' className='mt-6 inline-flex items-center gap-2 font-extrabold text-[#ffbd59] hover:text-white'>Explore IT support <FaArrowRight /></Link>
           </div>
           <div className='grid gap-3 sm:grid-cols-2'>
             {[
@@ -182,8 +181,8 @@ const About = () => {
     <section className='bg-[#f8fafc] px-5 py-16 sm:px-8 md:py-20'>
       <div className='mx-auto max-w-7xl'>
         <div className='max-w-3xl'>
-          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'{t('How we work', 'हम कैसे काम करते हैं')}</p>
-          <h2 className='mt-3 text-3xl font-black text-[#183f78] sm:text-4xl'{t('Simple steps. Clear communication.', 'आसान चरण। स्पष्ट बातचीत।')}</h2>
+          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-orange-600'>{t('How we work', 'हम कैसे काम करते हैं')}</p>
+          <h2 className='mt-3 text-3xl font-black text-[#183f78] sm:text-4xl'>{t('Simple steps. Clear communication.', 'आसान चरण। स्पष्ट बातचीत।')}</h2>
         </div>
         <div className='mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
           {[
@@ -205,8 +204,8 @@ const About = () => {
         <div className='flex items-start gap-3'>
           <FaClipboardCheck className='mt-1 shrink-0 text-xl text-orange-700' />
           <div>
-            <h2 className='text-lg font-extrabold text-[#183f78]'{t('A clear note about our services', 'हमारी सेवाओं के बारे में जरूरी जानकारी')}</h2>
-            <p className='mt-2 text-sm leading-7 text-slate-700'>{t('EYEPEK provides guidance, documentation assistance and support services. We are not a university, college, AICTE or government regulator. Admission, affiliation, recognition, approval, inspection and licensing decisions are made only by the relevant institution or competent authority. Always verify current official requirements, eligibility, fees and deadlines with the responsible authority.', 'EYEPEK मार्गदर्शन और दस्तावेज़ सहायता प्रदान करता है। हम विश्वविद्यालय, कॉलेज, AICTE या सरकारी नियामक नहीं हैं। एडमिशन, संबद्धता, मान्यता और अनुमोदन का निर्णय संबंधित संस्था या सक्षम प्राधिकरण ही लेते हैं। वर्तमान नियम, पात्रता, शुल्क और तारीखें आधिकारिक स्रोत से जाँचें।')}</p>
+            <h2 className='text-lg font-extrabold text-[#183f78]'>{t('A clear note about our services', 'हमारी सेवाओं के बारे में जरूरी जानकारी')}</h2>
+            <p className='mt-2 text-sm leading-7 text-slate-700'>EYEPEK provides guidance, documentation assistance and support services. We are not a university, college, AICTE or government regulator. Admission, affiliation, recognition, approval, inspection and licensing decisions are made only by the relevant institution or competent authority. Always verify current official requirements, eligibility, fees and deadlines with the responsible authority.</p>
           </div>
         </div>
       </div>
@@ -215,11 +214,11 @@ const About = () => {
     <section className='px-5 pb-16 pt-4 sm:px-8 md:pb-24'>
       <div className='mx-auto flex max-w-7xl flex-col gap-6 rounded-[1.75rem] bg-[#071a33] p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between'>
         <div className='max-w-3xl'>
-          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'{t("Let's get started", 'शुरुआत करें')}</p>
-          <h2 className='mt-3 text-3xl font-black leading-tight sm:text-4xl'{t('Tell us what you need help with.', 'बताइए आपको किस सहायता की आवश्यकता है।')}</h2>
-          <p className='mt-3 text-sm leading-7 text-blue-100 sm:text-base'>{t('Whether it is a course, a college requirement or a technology issue, start a conversation with EYEPEK.', 'कोर्स, कॉलेज की आवश्यकता या टेक्नोलॉजी समस्या—EYEPEK से बातचीत शुरू करें।')}</p>
+          <p className='text-xs font-extrabold uppercase tracking-[0.18em] text-[#ffbd59]'>{t("Let's get started", 'शुरुआत करें')}</p>
+          <h2 className='mt-3 text-3xl font-black leading-tight sm:text-4xl'>{t('Tell us what you need help with.', 'बताइए आपको किस सहायता की आवश्यकता है।')}</h2>
+          <p className='mt-3 text-sm leading-7 text-blue-100 sm:text-base'>Whether it is a course, a college requirement or a technology issue, start a conversation with EYEPEK.</p>
         </div>
-        <Link to='/contact' className='inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'{t('Contact EYEPEK', 'EYEPEK से संपर्क करें')} <FaArrowRight /></Link>
+        <Link to='/contact' className='inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#f5a623] px-6 py-4 font-extrabold text-[#102b4e] transition hover:bg-[#ffc15c]'>{t('Contact EYEPEK', 'EYEPEK से संपर्क करें')} <FaArrowRight /></Link>
       </div>
     </section>
   </main>
