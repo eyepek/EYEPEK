@@ -48,10 +48,6 @@ const NavBar = () => {
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 py-2 sm:flex-row sm:justify-between sm:gap-3'>
           <p className='text-center text-xs font-semibold tracking-wide text-blue-50 sm:text-sm'>{t('Admission Guidance · AICTE Documentation · College Affiliation', 'एडमिशन मार्गदर्शन · AICTE दस्तावेज़ · कॉलेज संबद्धता')}</p>
           <div className='flex flex-wrap items-center justify-center gap-3 sm:gap-5'>
-            <div className='inline-flex items-center rounded-full border border-white/30 bg-white/10 p-0.5' aria-label={t('Choose language', 'भाषा चुनें')}>
-              <button type='button' onClick={() => setLanguage('en')} aria-pressed={language === 'en'} className={`rounded-full px-2.5 py-1.5 text-xs font-bold transition ${language === 'en' ? 'bg-white text-[#123b72]' : 'text-blue-100 hover:text-white'}`}>EN</button>
-              <button type='button' onClick={() => setLanguage('hi')} aria-pressed={language === 'hi'} className={`rounded-full px-2.5 py-1.5 text-xs font-bold transition ${language === 'hi' ? 'bg-white text-[#123b72]' : 'text-blue-100 hover:text-white'}`}>हिंदी</button>
-            </div>
             <a href='https://www.youtube.com/@eyepek' target='_blank' rel='noreferrer' aria-label='Visit EYEPEK on YouTube (opens in a new tab)' className='inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#ffb84d]'>
               <FaYoutube aria-hidden='true' className='h-[18px] w-[18px] text-[#ff3b30]' /><span>{t('YouTube', 'यूट्यूब')}</span>
             </a>
@@ -68,6 +64,10 @@ const NavBar = () => {
         <Link to='/' onClick={closeMenu} aria-label='EYEPEK home' className='shrink-0'>
           <img src='/images/eyepek-logo.svg' alt='EYEPEK' className='block h-auto w-[154px] sm:w-[175px] md:w-[190px] lg:w-[190px] xl:w-[205px]' />
         </Link>
+        <div className='inline-flex shrink-0 items-center rounded-full border border-slate-200 bg-slate-50 p-0.5 shadow-sm' aria-label={t('Choose language', 'भाषा चुनें')}>
+          <button type='button' onClick={() => setLanguage('en')} aria-pressed={language === 'en'} className={`rounded-full px-2.5 py-2 text-xs font-bold transition ${language === 'en' ? 'bg-[#123b72] text-white shadow-sm' : 'text-slate-600 hover:text-[#123b72]'}`}>EN</button>
+          <button type='button' onClick={() => setLanguage('hi')} aria-pressed={language === 'hi'} className={`rounded-full px-2.5 py-2 text-xs font-bold transition ${language === 'hi' ? 'bg-[#123b72] text-white shadow-sm' : 'text-slate-600 hover:text-[#123b72]'}`}>हिंदी</button>
+        </div>
         <button type='button' aria-label={isOpen ? 'Close navigation' : 'Open navigation'} aria-controls='primary-navigation' aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className='inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-blue-950 shadow-sm transition hover:border-orange-300 hover:bg-orange-50 lg:hidden'>
           <IoMdMenu aria-hidden='true' className='h-7 w-7' />
         </button>

@@ -395,31 +395,71 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 md:px-10" aria-label="Service image">
-        <div className="relative h-56 overflow-hidden rounded-3xl shadow-lg sm:h-72 md:h-80">
-          <img
-            src={serviceSlug === 'education'
-              ? 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85'
-              : serviceSlug === 'aicte-documentation'
-                ? 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=85'
-                : serviceSlug === 'college-affiliation' || serviceSlug === 'business-support'
-                  ? 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85'
-                  : serviceSlug === 'data-providing-services'
-                    ? 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85'
+      {serviceSlug === 'data-providing-services' ? (
+        <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 md:px-10" aria-label="Education and business data service illustration">
+          <div className="overflow-hidden rounded-3xl border border-blue-100 bg-[#f4f8ff] p-5 shadow-lg sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">{t("Structured information services", "व्यवस्थित जानकारी सेवाएँ")}</p>
+                <h2 className="mt-3 text-2xl font-black leading-tight text-[#183f78] sm:text-3xl">{t("Useful data. Clear sources. Practical research.", "उपयोगी डेटा। स्पष्ट स्रोत। व्यावहारिक रिसर्च।")}</h2>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{t("Organised directories, course information and business research delivered in formats that are easy to review and use.", "आसानी से समझने और उपयोग करने योग्य फॉर्मेट में व्यवस्थित डायरेक्टरी, कोर्स की जानकारी और बिज़नेस रिसर्च।")}</p>
+                <p className="mt-4 text-xs font-semibold text-slate-500">{t("Illustrative service categories — actual fields and coverage are agreed for each request.", "सेवा श्रेणियों का उदाहरण — वास्तविक डेटा फ़ील्ड और कवरेज हर अनुरोध के अनुसार तय होते हैं।")}</p>
+              </div>
+              <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div><p className="text-xs font-extrabold uppercase tracking-wide text-[#183f78]">{t("EYEPEK data workspace", "EYEPEK डेटा वर्कस्पेस")}</p><p className="mt-1 text-xs text-slate-500">{t("Information categories", "जानकारी की श्रेणियाँ")}</p></div>
+                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{t("Organised data", "व्यवस्थित डेटा")}</span>
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {[
+                    [FaUniversity, "College & university data", "कॉलेज और यूनिवर्सिटी डेटा", "Institution profiles · programmes", "संस्थान प्रोफ़ाइल · प्रोग्राम"],
+                    [FaFileAlt, "Course & admission data", "कोर्स और एडमिशन डेटा", "Eligibility · fees · application details", "पात्रता · फीस · आवेदन जानकारी"],
+                    [FaClipboardCheck, "Company & business data", "कंपनी और बिज़नेस डेटा", "Business profiles · sectors · services", "बिज़नेस प्रोफ़ाइल · सेक्टर · सेवाएँ"],
+                    [FaLaptopCode, "Market research", "मार्केट रिसर्च", "Industry trends · comparisons", "इंडस्ट्री ट्रेंड · तुलना"],
+                  ].map(([Icon, en, hi, subEn, subHi]) => <div key={en} className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-[#2454b8]"><Icon aria-hidden="true" /></span>
+                    <div className="min-w-0"><p className="text-sm font-extrabold text-[#183f78]">{t(en, hi)}</p><p className="mt-1 text-xs leading-5 text-slate-500">{t(subEn, subHi)}</p></div>
+                  </div>)}
+                </div>
+                <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                  <div className="grid grid-cols-3 bg-[#123b72] px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white sm:text-xs">
+                    <span>{t("Data field", "डेटा फ़ील्ड")}</span><span>{t("Source", "स्रोत")}</span><span>{t("Format", "फॉर्मेट")}</span>
+                  </div>
+                  {[
+                    [t("Institution profile", "संस्थान प्रोफ़ाइल"), t("Public / authorised", "सार्वजनिक / अधिकृत"), "Excel / CSV"],
+                    [t("Course details", "कोर्स विवरण"), t("Official listing", "आधिकारिक सूची"), "Excel / CSV"],
+                    [t("Business profile", "बिज़नेस प्रोफ़ाइल"), t("Public / authorised", "सार्वजनिक / अधिकृत"), t("Report / list", "रिपोर्ट / सूची")],
+                  ].map((row) => <div key={row[0]} className="grid grid-cols-3 border-t border-slate-100 px-3 py-2.5 text-[10px] leading-4 text-slate-600 sm:text-xs"><span className="font-semibold text-slate-800">{row[0]}</span><span>{row[1]}</span><span>{row[2]}</span></div>)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 md:px-10" aria-label="Service image">
+          <div className="relative h-56 overflow-hidden rounded-3xl shadow-lg sm:h-72 md:h-80">
+            <img
+              src={serviceSlug === 'education'
+                ? 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85'
+                : serviceSlug === 'aicte-documentation'
+                  ? 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=85'
+                  : serviceSlug === 'college-affiliation' || serviceSlug === 'business-support'
+                    ? 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85'
                     : serviceSlug === 'it-support'
                       ? 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85'
-                    : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
-            alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : serviceSlug === 'data-providing-services' ? 'Business data analytics dashboard and market research visualisation' : 'Modern college campus building'}
-            className="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-            width="1800"
-            height="900"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071a33]/55 via-transparent to-transparent" />
-          <p className="absolute bottom-5 left-5 max-w-xl text-xl font-extrabold text-white drop-shadow sm:bottom-7 sm:left-7 sm:text-2xl">{t("Guidance that helps you take the next step", "आपके अगले कदम के लिए सही मार्गदर्शन")}</p>
-        </div>
-      </section>
+                      : 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85'}
+              alt={serviceSlug === 'education' ? 'Students learning together on a college campus' : serviceSlug === 'aicte-documentation' ? 'Professional reviewing institutional documentation' : 'Modern college campus building'}
+              className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+              width="1800"
+              height="900"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071a33]/55 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-5 max-w-xl text-xl font-extrabold text-white drop-shadow sm:bottom-7 sm:left-7 sm:text-2xl">{t("Guidance that helps you take the next step", "आपके अगले कदम के लिए सही मार्गदर्शन")}</p>
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.35fr_0.65fr] md:px-10 md:py-16">
         <div className="min-w-0">

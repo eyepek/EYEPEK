@@ -5,32 +5,47 @@ import { useLanguage } from '../LanguageContext';
 const Footer = () => {
   const { t } = useLanguage();
 
-  const exploreLinks = [
-    { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/about' },
-    { label: 'Admission & Career Guidance', labelHi: 'एडमिशन और करियर मार्गदर्शन', href: '/services/education' },
-    { label: 'BBA Admission Guide', labelHi: 'BBA प्रवेश गाइड', href: '/guides/bba-admission-guide' },
-    { label: 'BCA Admission Guide', labelHi: 'BCA प्रवेश गाइड', href: '/guides/bca-admission-guide' },
-    { label: 'MBA Admission Guide', labelHi: 'MBA प्रवेश गाइड', href: '/guides/mba-admission-guide' },
-    { label: 'MCA Admission Guide', labelHi: 'MCA प्रवेश गाइड', href: '/guides/mca-admission-guide' },
-    { label: 'ANM Admission Guide', labelHi: 'ANM प्रवेश गाइड', href: '/guides/anm-admission-guide' },
-    { label: 'GNM Admission Guide', labelHi: 'GNM प्रवेश गाइड', href: '/guides/gnm-admission-guide' },
-    { label: 'B.Sc. Nursing Admission Guide', labelHi: 'B.Sc. Nursing प्रवेश गाइड', href: '/guides/bsc-nursing-admission-guide' },
-    { label: 'AICTE Documentation Support', labelHi: 'AICTE दस्तावेज़ सहायता', href: '/services/aicte-documentation' },
-    { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
-    { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
-    { label: 'IT & Technical Services', labelHi: 'आईटी और तकनीकी सेवाएँ', href: '/services/it-support' },
-    { label: 'Data Providing & Information Services', labelHi: 'डेटा उपलब्ध कराने और सूचना सेवाएँ', href: '/services/data-providing-services' },
-    { label: 'Home Services', labelHi: 'घरेलू सेवाएँ', href: '/services/home-services' },
-    { label: 'Admission Checklist', labelHi: 'प्रवेश चेकलिस्ट', href: '/admission-checklist' },
-    { label: 'Course Finder', labelHi: 'कोर्स खोजें', href: '/course-finder' },
-    { label: 'Helpful Guides', labelHi: 'उपयोगी गाइड', href: '/guides' },
-    { label: 'Contact EYEPEK', labelHi: 'EYEPEK से संपर्क करें', href: '/contact' },
-    { label: 'Privacy Policy', labelHi: 'गोपनीयता नीति', href: '/website-privacy-policy.html' },
+  const linkGroups = [
+    {
+      title: 'Core services',
+      titleHi: 'मुख्य सेवाएँ',
+      links: [
+        { label: 'Admission & Career Guidance', labelHi: 'एडमिशन और करियर मार्गदर्शन', href: '/services/education' },
+        { label: 'AICTE Documentation Support', labelHi: 'AICTE दस्तावेज़ सहायता', href: '/services/aicte-documentation' },
+        { label: 'College Affiliation Support', labelHi: 'कॉलेज संबद्धता सहायता', href: '/services/college-affiliation' },
+        { label: 'College & Business Data Services', labelHi: 'कॉलेज और बिज़नेस डेटा सेवाएँ', href: '/services/data-providing-services' },
+        { label: 'Online Tutoring', labelHi: 'ऑनलाइन ट्यूटरिंग', href: '/services/online-tutoring' },
+        { label: 'IT & Technical Services', labelHi: 'आईटी और तकनीकी सेवाएँ', href: '/services/it-support' },
+      ],
+    },
+    {
+      title: 'Guides & tools',
+      titleHi: 'गाइड और टूल्स',
+      links: [
+        { label: 'All Guides', labelHi: 'सभी गाइड', href: '/guides' },
+        { label: 'Admission Checklist', labelHi: 'एडमिशन चेकलिस्ट', href: '/admission-checklist' },
+        { label: 'Course Finder', labelHi: 'कोर्स खोजें', href: '/course-finder' },
+        { label: 'BBA Admission Guide', labelHi: 'BBA प्रवेश गाइड', href: '/guides/bba-admission-guide' },
+        { label: 'BCA Admission Guide', labelHi: 'BCA प्रवेश गाइड', href: '/guides/bca-admission-guide' },
+        { label: 'MBA Admission Guide', labelHi: 'MBA प्रवेश गाइड', href: '/guides/mba-admission-guide' },
+        { label: 'MCA Admission Guide', labelHi: 'MCA प्रवेश गाइड', href: '/guides/mca-admission-guide' },
+        { label: 'Nursing Admission Guides', labelHi: 'नर्सिंग प्रवेश गाइड', href: '/guides/anm-admission-guide' },
+      ],
+    },
+    {
+      title: 'Company',
+      titleHi: 'कंपनी',
+      links: [
+        { label: 'About EYEPEK', labelHi: 'EYEPEK के बारे में', href: '/about' },
+        { label: 'Contact EYEPEK', labelHi: 'EYEPEK से संपर्क करें', href: '/contact' },
+        { label: 'Privacy Policy', labelHi: 'गोपनीयता नीति', href: '/website-privacy-policy.html' },
+      ],
+    },
   ];
 
   return (
     <footer className='bg-slate-950 text-white'>
-      <div className='mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-6 md:grid-cols-[1.25fr_1fr_0.85fr] md:gap-12 md:px-10 md:py-16'>
+      <div className='mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-6 md:grid-cols-[1fr_2fr] lg:grid-cols-[1fr_2fr_1fr] md:gap-12 md:px-10 md:py-16'>
         <div>
           <Link to='/' aria-label='EYEPEK home' className='inline-flex rounded-lg bg-white p-2'>
             <img src='/images/eyepek-logo.svg' alt='EYEPEK' className='block h-auto w-[190px] sm:w-[210px]' />
@@ -53,18 +68,25 @@ const Footer = () => {
           </div>
         </div>
 
-        <div>
+        <div className='md:col-span-2'>
           <h3 className='text-base font-bold tracking-wide text-white'>{t('Explore EYEPEK', 'EYEPEK देखें')}</h3>
-          <ul className='mt-5 grid grid-cols-1 gap-x-5 gap-y-3 text-sm text-slate-300 sm:grid-cols-2 md:grid-cols-1'>
-            {exploreLinks.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} className='transition-colors hover:text-orange-300'>{t(item.label, item.labelHi)}</a>
-              </li>
+          <div className='mt-5 grid gap-7 sm:grid-cols-2 lg:grid-cols-3'>
+            {linkGroups.map((group) => (
+              <section key={group.title} aria-label={t(group.title, group.titleHi)}>
+                <h4 className='mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-orange-300'>{t(group.title, group.titleHi)}</h4>
+                <ul className='space-y-2.5 text-sm text-slate-300'>
+                  {group.links.map((item) => (
+                    <li key={item.href}>
+                      {item.href.startsWith('/website-') ? <a href={item.href} className='transition-colors hover:text-orange-300'>{t(item.label, item.labelHi)}</a> : <Link to={item.href} className='transition-colors hover:text-orange-300'>{t(item.label, item.labelHi)}</Link>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <div>
+        <div className='md:col-span-2 lg:col-span-1'>
           <h3 className='text-base font-bold tracking-wide text-white'>{t('Contact EYEPEK', 'EYEPEK से संपर्क करें')}</h3>
           <p className='mt-5 text-sm leading-6 text-slate-300'>{t('Course, admission, institutional documentation and IT support.', 'कोर्स, प्रवेश, संस्थागत दस्तावेज़ और आईटी सहायता।')}</p>
           <a href='tel:+917004374250' className='mt-4 inline-flex items-center gap-2 text-lg font-bold text-orange-300 transition hover:text-white'>+91 70043 74250</a>
