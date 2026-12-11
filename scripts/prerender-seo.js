@@ -147,13 +147,36 @@ function escapeHtml(value = '') {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+function priorityGuidance(route) {
+  const sections = {
+    '/services/education': [
+      ['A practical admission journey', ['Choose a course and shortlist institutions based on the subject, learning format and future plans.', 'Check each institution’s current eligibility rules, selection method, application window and published fee schedule.', 'Complete the official application and keep its acknowledgement and payment receipt.', 'Track communications and confirm document verification, offer conditions and joining instructions directly with the institution.']],
+      ['Documents to prepare for checking', ['Recent academic marksheets and certificates relevant to the course.', 'Identity and recent photographs, if requested by the institution.', 'Transfer, migration, category or entrance-test records where applicable.', 'Any course-specific declarations or certificates listed in the institution’s current admission notice.']],
+      ['Before applying', ['Eligibility, accepted subjects, entrance requirements, dates and fees differ by course and institution. Treat this as a preparation list, not a universal rule; verify every item in the current official admission notice.']]
+    ],
+    '/services/aicte-documentation': [
+      ['A careful documentation workflow', ['Identify the institution type, programme and exact regulatory process before preparing any file.', 'Read the latest applicable AICTE Approval Process Handbook, public notices and portal instructions for the relevant academic year.', 'Map each applicable requirement to the institution’s own records and identify missing, outdated or inconsistent evidence.', 'Prepare an internal document index and quality check; the institution submits through the official channel and the competent authority decides.']],
+      ['Records that may need review', ['Institutional and governance records, where applicable.', 'Faculty details and supporting records required by the current process.', 'Infrastructure, facilities and other evidence specifically requested in the applicable handbook or notice.', 'Declarations, undertakings, policies and payment or application records only where the official process calls for them.']],
+      ['Important regulatory note', ['AICTE applicability and required evidence depend on the institution, programme and current rules. EYEPEK is independent documentation support, not AICTE or an approval authority. Confirm every requirement and deadline from AICTE’s current official publications.']]
+    ],
+    '/services/college-affiliation': [
+      ['A practical affiliation preparation sequence', ['Identify the affiliating university, programme, institution category and academic session.', 'Obtain the latest official affiliation or continuation notice and checklist from that university.', 'Create a requirement-by-requirement evidence index and assign responsibility for each record.', 'Check completeness and consistency before the institution submits; the university or competent authority conducts review and decides.']],
+      ['Illustrative institutional records', ['Governance and governing-body records, where required.', 'Faculty qualifications, appointments and workload records, as applicable.', 'Land, building, safety, infrastructure and facility evidence where required by the current rules.', 'Policies, proceedings, declarations, inspection responses and previous affiliation records where requested.']],
+      ['Verify before preparing', ['There is no single universal affiliation checklist. Requirements, formats, eligibility, fees and timelines vary by university, programme and session. Use the latest written instructions from the relevant university and competent authority.']]
+    ]
+  };
+  const selected = sections[route];
+  if (!selected) return '';
+  return selected.map(([heading, items]) => '<section><h2>' + escapeHtml(heading) + '</h2><ul>' + items.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul></section>').join('');
+}
+
 function staticBody(page, pathName) {
   const links = (page.related || []).slice(0, 6).map((href) => {
     const label = href === '/contact' ? 'Contact EYEPEK' : href.split('/').filter(Boolean).pop().replaceAll('-', ' ');
     return '<li><a href="' + href + '">' + escapeHtml(label) + '</a></li>';
   }).join('');
   const points = (page.points || []).map((point) => '<li>' + escapeHtml(point) + '</li>').join('');
-  return '<main><article><h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p><h2>How EYEPEK can help</h2><ul>' + points + '</ul><h2>Important information</h2><p>Requirements, availability, eligibility, fees, dates and official decisions can vary. Check the latest information with the relevant institution, business or competent authority before relying on it. EYEPEK provides independent guidance and information support; it does not issue regulatory approvals or guarantee admission or affiliation.</p><h2>Related information</h2><ul>' + links + '</ul><p>For a tailored enquiry, <a href="/contact">contact EYEPEK</a> and describe the service or information you need.</p></article></main>';
+  return '<main><article><h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p><h2>How EYEPEK can help</h2><ul>' + points + '</ul>' + priorityGuidance(pathName) + '<h2>Important information</h2><p>Requirements, availability, eligibility, fees, dates and official decisions can vary. Check the latest information with the relevant institution, business or competent authority before relying on it. EYEPEK provides independent guidance and information support; it does not issue regulatory approvals or guarantee admission or affiliation.</p><h2>Related information</h2><ul>' + links + '</ul><p>For a tailored enquiry, <a href="/contact">contact EYEPEK</a> and describe the service or information you need.</p></article></main>';
 }
 
 function guidePage(slug) {
