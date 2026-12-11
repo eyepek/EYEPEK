@@ -45,7 +45,7 @@ const Footer = () => {
 
   return (
     <footer className='bg-slate-950 text-white'>
-      <div className='mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-6 md:grid-cols-[1fr_2fr] md:gap-12 md:px-10 md:py-16'>
+      <div className='mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-6 md:grid-cols-[1fr_2fr] lg:grid-cols-[1fr_2fr_1fr] md:gap-12 md:px-10 md:py-16'>
         <div>
           <Link to='/' aria-label='EYEPEK home' className='inline-flex rounded-lg bg-white p-2'>
             <img src='/images/eyepek-logo.svg' alt='EYEPEK' className='block h-auto w-[190px] sm:w-[210px]' />
