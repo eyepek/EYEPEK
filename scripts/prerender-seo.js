@@ -97,8 +97,8 @@ const general = {
     title: 'College Admission, AICTE & Affiliation Support | EYEPEK',
     description: 'EYEPEK provides independent college admission guidance, AICTE-related documentation support, college affiliation guidance and education data services.',
     h1: 'College Admission. AICTE Support. College Affiliation.',
-    intro: 'EYEPEK helps students and educational institutions understand admission processes, organise institutional documentation and find structured education information.',
-    points: ['Student course and college admission guidance', 'AICTE-related documentation and compliance support where applicable', 'College affiliation and university documentation guidance', 'College, university, course, business data and market research'],
+    intro: 'EYEPEK provides three clearly defined education services: student admission and course guidance; independent AICTE-related documentation support where applicable; and college affiliation and university documentation guidance. We also provide structured college, university, course, business and market research data services.',
+    points: ['Admission and career guidance: course selection, college shortlisting, eligibility questions, application steps and document checklists for BBA, BCA, MBA, MCA and nursing programmes.', 'AICTE documentation support: guidance on applicable process requirements, institutional records, document indexing, compliance preparation and renewal paperwork. EYEPEK is independent support, not AICTE.', 'College affiliation support: university affiliation and continuation process guidance, institutional record organisation, faculty and infrastructure documentation preparation, and inspection-readiness support.', 'Education and business data services: college and university data, course and admission information, company and business data, and market research from public or authorised sources.'],
     related: Object.keys(services)
   },
   '/about': {
@@ -149,6 +149,11 @@ function escapeHtml(value = '') {
 
 function priorityGuidance(route) {
   const sections = {
+    '/': [
+      ['Three core education services', ['Admission and career guidance for students: understand course options, college shortlisting, eligibility questions, application steps and document preparation.', 'AICTE-related documentation support for institutions where applicable: organise institutional records, review current process requirements and prepare compliance documentation for internal checking. EYEPEK is not AICTE and does not grant approvals.', 'College affiliation and university documentation guidance: understand the applicable university process, organise institutional records and prepare for review using the current official checklist. Final decisions remain with the university or competent authority.']],
+      ['Additional information services', ['College and university data, course and admission information, company and business data, and market research using public or authorised sources.', 'Online tutoring, IT support and other service enquiries can be explored through the relevant EYEPEK service pages.']],
+      ['Before you proceed', ['Eligibility, applicability, documents, fees, dates and official decisions vary by institution, programme and academic session. Confirm current requirements with the relevant institution or authority. EYEPEK provides independent guidance and documentation support; it does not guarantee admission, affiliation or regulatory approval.']]
+    ],
     '/services/education': [
       ['A practical admission journey', ['Choose a course and shortlist institutions based on the subject, learning format and future plans.', 'Check each institution’s current eligibility rules, selection method, application window and published fee schedule.', 'Complete the official application and keep its acknowledgement and payment receipt.', 'Track communications and confirm document verification, offer conditions and joining instructions directly with the institution.']],
       ['Documents to prepare for checking', ['Recent academic marksheets and certificates relevant to the course.', 'Identity and recent photographs, if requested by the institution.', 'Transfer, migration, category or entrance-test records where applicable.', 'Any course-specific declarations or certificates listed in the institution’s current admission notice.']],
