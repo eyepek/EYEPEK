@@ -147,6 +147,28 @@ function escapeHtml(value = '') {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+function officialReferences(route) {
+  const references = {
+    '/': [
+      ['AICTE Approval Process Handbook 2024–2027', 'https://www.aicte.gov.in/sites/default/files/APH%20Final.pdf'],
+      ['UGC regulations for colleges', 'https://www.ugc.gov.in/regulations/UGC_Regulations_college']
+    ],
+    '/services/aicte-documentation': [
+      ['AICTE Approval Process Handbook 2024–2027 (official PDF)', 'https://www.aicte.gov.in/sites/default/files/APH%20Final.pdf'],
+      ['AICTE official website and current notices', 'https://www.aicte.gov.in/']
+    ],
+    '/services/college-affiliation': [
+      ['UGC regulations for colleges, including affiliation regulations', 'https://www.ugc.gov.in/regulations/UGC_Regulations_college'],
+      ['UGC regulations and current notifications', 'https://www.ugc.gov.in/regulations/']
+    ]
+  };
+  const items = references[route];
+  if (!items) return '';
+  return '<section><h2>Official reference sources</h2><p>Use these primary sources to verify the rules and notices that apply to the institution, programme and academic session. The applicable university or regulator remains the final source for current instructions.</p><ul>' +
+    items.map(([label, href]) => '<li><a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a></li>').join('') +
+    '</ul></section>';
+}
+
 function priorityGuidance(route) {
   const sections = {
     '/': [
@@ -181,7 +203,7 @@ function staticBody(page, pathName) {
     return '<li><a href="' + href + '">' + escapeHtml(label) + '</a></li>';
   }).join('');
   const points = (page.points || []).map((point) => '<li>' + escapeHtml(point) + '</li>').join('');
-  return '<main><article><h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p><h2>How EYEPEK can help</h2><ul>' + points + '</ul>' + priorityGuidance(pathName) + '<h2>Important information</h2><p>Requirements, availability, eligibility, fees, dates and official decisions can vary. Check the latest information with the relevant institution, business or competent authority before relying on it. EYEPEK provides independent guidance and information support; it does not issue regulatory approvals or guarantee admission or affiliation.</p><h2>Related information</h2><ul>' + links + '</ul><p>For a tailored enquiry, <a href="/contact">contact EYEPEK</a> and describe the service or information you need.</p></article></main>';
+  return '<main><article><h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p><h2>How EYEPEK can help</h2><ul>' + points + '</ul>' + priorityGuidance(pathName) + officialReferences(pathName) + '<h2>Important information</h2><p>Requirements, availability, eligibility, fees, dates and official decisions can vary. Check the latest information with the relevant institution, business or competent authority before relying on it. EYEPEK provides independent guidance and information support; it does not issue regulatory approvals or guarantee admission or affiliation.</p><h2>Related information</h2><ul>' + links + '</ul><p>For a tailored enquiry, <a href="/contact">contact EYEPEK</a> and describe the service or information you need.</p></article></main>';
 }
 
 function guidePage(slug) {
