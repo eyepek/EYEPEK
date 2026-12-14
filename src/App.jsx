@@ -134,6 +134,7 @@ const App = () => {
       <Route path='/profile' element={<Profile/>}/>
       <Route path='/about' element={<About/>}/>
       <Route path='/services/database-services' element={<Navigate to='/services/data-providing-services' replace/>}/>
+      <Route path='/services/aicte-documentation' element={<AICTESupport/>}/>
       <Route path='/services/:serviceSlug' element={<ServiceDetailPage/>}/>
       <Route path='/guides' element={<GuidePage/>}/>
       <Route path='/guides/:guideSlug' element={<GuidePage/>}/>
