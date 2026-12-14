@@ -29,11 +29,13 @@ for (const route of routes) {
   const html = readRoute(route);
   if (!html) continue;
 
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
-  const description = html.match(/<meta name="description" content="([^"]*)"\\s*\\/>/i)?.[1];
-  const canonical = html.match(/<link rel="canonical" href="([^"]*)"\\s*\\/>/i)?.[1];
-  const root = html.match(/<div id="root">([\\s\\S]*?)<\\/div>/i)?.[1] || '';
-  const h1Count = (root.match(/<h1(?:\\s|>)/gi) || []).length;
+  const title = html.split('<title>')[1]?.split('</title>')[0]?.trim();
+  const descriptionTag = html.split('<meta name="description"')[1]?.split('/>')[0] || '';
+  const description = descriptionTag.match(/content="([^"]*)"/)?.[1];
+  const canonicalTag = html.split('<link rel="canonical"')[1]?.split('/>')[0] || '';
+  const canonical = canonicalTag.match(/href="([^"]*)"/)?.[1];
+  const root = html.split('<div id="root">')[1]?.split('</div>')[0] || '';
+  const h1Count = (root.match(/<h1(?:\s|>)/gi) || []).length;
 
   if (!title) fail(route, 'title tag is missing');
   else if (seenTitles.has(title)) fail(route, 'title is duplicated across priority pages');
@@ -44,7 +46,7 @@ for (const route of routes) {
   if (h1Count !== 1) fail(route, 'expected exactly one prerendered H1');
   if (!root.includes('href="/contact"')) fail(route, 'contact enquiry link is missing');
 
-  if (/\\b(?:Bihar|Patna)\\b/i.test(html)) fail(route, 'location-specific forbidden wording found in public HTML');
+  if (/\b(?:Bihar|Patna)\b/i.test(html)) fail(route, 'location-specific forbidden wording found in public HTML');
   if (!html.includes('"@type":"Organization"') || !html.includes('"name":"EYEPEK"')) fail(route, 'EYEPEK Organization structured data is missing');
 
   if (route === '/') {
@@ -64,11 +66,13 @@ for (const route of routes) {
     fail(route, 'official UGC college regulations reference is missing');
   }
 
-  const schemaMatch = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
-  if (!schemaMatch) fail(route, 'JSON-LD structured data is missing');
+  const schemaStart = html.indexOf('<script type="application/ld+json">');
+  const schemaEnd = html.indexOf('</script>', schemaStart);
+  if (schemaStart < 0 || schemaEnd < 0) fail(route, 'JSON-LD structured data is missing');
   else {
     try {
-      const schema = JSON.parse(schemaMatch[1]);
+      const schemaText = html.slice(schemaStart + '<script type="application/ld+json">'.length, schemaEnd);
+      const schema = JSON.parse(schemaText);
       if (schema.provider?.name !== 'EYEPEK' || schema.provider?.url !== 'https://www.eyepek.com/') {
         fail(route, 'structured-data provider identity is incorrect');
       }
