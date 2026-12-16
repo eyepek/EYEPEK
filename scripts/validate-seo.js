@@ -43,7 +43,7 @@ for (const route of routes) {
   if (route === '/services/education' && (!root.includes('A practical admission journey') || !root.includes('Documents to prepare for checking'))) {
     fail(route, 'admission steps or document preparation guidance is missing');
   }
-  if (route === '/services/aicte-documentation' && !root.includes('AICTE Approval Process Handbook')) {
+  if (route === '/services/aicte-documentation' && !root.includes('independently verify the institution and the specific programme or course')) {\n    fail(route, 'official institution and programme verification guidance is missing');\n  }\n  if (route === '/services/aicte-documentation' && !root.includes('AICTE Approval Process Handbook')) {
     fail(route, 'official AICTE handbook reference is missing');
   }
   if (route === '/services/college-affiliation' && !root.includes('UGC regulations for colleges')) {
