@@ -86,9 +86,9 @@ const serviceCategories = [
     imageAlt: 'Business data and market research analytics displayed on a dashboard',
     title: 'Data Providing & Market Research', titleHi: 'डेटा उपलब्ध कराना और मार्केट रिसर्च',
     slug: 'data-providing-services',
-    label: 'For institutions and businesses', labelHi: 'संस्थानों और व्यवसायों के लिए',
-    description: 'Structured college, university, course, admission, company and market information based on public or authorised sources.', descriptionHi: 'सार्वजनिक या अधिकृत स्रोतों पर आधारित कॉलेज, यूनिवर्सिटी, कोर्स, एडमिशन, कंपनी और मार्केट की व्यवस्थित जानकारी।',
-    includes: ['College and university data', 'Course, admission and business data', 'Market research and custom data lists'], includesHi: ['कॉलेज और यूनिवर्सिटी डेटा', 'कोर्स, एडमिशन और बिज़नेस डेटा', 'मार्केट रिसर्च और कस्टम डेटा सूची'],
+    label: 'For colleges, students & businesses', labelHi: 'कॉलेज, विद्यार्थियों और व्यवसायों के लिए',
+    description: 'Get organised college and university directories, course and admission information, company profiles and market research compiled from public or authorised sources.', descriptionHi: 'सार्वजनिक या अधिकृत स्रोतों से तैयार कॉलेज और यूनिवर्सिटी डायरेक्टरी, कोर्स व एडमिशन जानकारी, कंपनी प्रोफाइल और मार्केट रिसर्च पाएँ।',
+    includes: ['College & university database', 'Course & admission information', 'Company, business & market research data'], includesHi: ['कॉलेज और यूनिवर्सिटी डेटाबेस', 'कोर्स और एडमिशन की जानकारी', 'कंपनी, बिज़नेस और मार्केट रिसर्च डेटा'],
     color: 'border-orange-500',
   },
   {

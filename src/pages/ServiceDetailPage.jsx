@@ -51,8 +51,8 @@ const servicePages = {
     note: 'Affiliation rules differ by university, state, course and academic session. EYEPEK provides independent process guidance and document organisation only; it is not a university or approval authority and cannot guarantee affiliation. Verify current requirements and decisions with the relevant university and competent authority.',
   },
   'data-providing-services': {
-    title: 'Data Providing & Information Services',
-    processTitle: 'How data providing services work',
+    title: 'College, University, Course, Business Data & Market Research Services',
+    processTitle: 'How EYEPEK data services work',
     process: [
       'Discuss the purpose, target geography, data fields, preferred format and intended use of the information.',
       'Identify suitable publicly available or authorised sources and agree the scope, source requirements and checking date.',
@@ -61,7 +61,7 @@ const servicePages = {
     ],
     metaTitle: 'College, University, Admission & Business Data Services | EYEPEK',
     description: 'EYEPEK provides scoped college and university data, course and admission information, company and business data, and market research using publicly available or authorised sources.',
-    intro: 'Structured information and research support for education providers, students, businesses and organisations. Tell us what information you need, the coverage and the format; EYEPEK will confirm the available scope before work begins.',
+    intro: 'EYEPEK helps colleges, universities, students, companies and organisations access well-organised information for planning and research. Request a college or university directory, course and admission details, company and business profiles, or a market research dataset. We confirm the source, coverage, fields, checking date and delivery format before starting.',
     services: [
       'College and university data: institution profiles, official websites, publicly listed contact channels, locations, institution types and published programme information',
       'College affiliation, recognition and status information compiled from relevant public or authorised sources, with official verification recommended',
@@ -281,6 +281,26 @@ const serviceHindi = {
 
 // Hindi fallback for visitors using the previous service URL.
 serviceHindi['database-services'] = serviceHindi['data-providing-services'];
+
+
+const relatedResources = {
+  education: [
+    { label: 'Course finder', to: '/course-finder' },
+    { label: 'Admission document checklist', to: '/admission-checklist' },
+    { label: 'College admission document guide', to: '/guides/college-admission-document-checklist' },
+    { label: 'BBA admission guide', to: '/guides/bba-admission-guide' },
+    { label: 'BCA admission guide', to: '/guides/bca-admission-guide' },
+  ],
+  'aicte-documentation': [
+    { label: 'College renewal and compliance checklist', to: '/guides/college-renewal-compliance-checklist' },
+    { label: 'College affiliation documentation guide', to: '/guides/college-affiliation-documentation' },
+  ],
+  'college-affiliation': [
+    { label: 'College affiliation documentation guide', to: '/guides/college-affiliation-documentation' },
+    { label: 'College affiliation document preparation', to: '/guides/college-affiliation-document-preparation' },
+    { label: 'College renewal and compliance checklist', to: '/guides/college-renewal-compliance-checklist' },
+  ],
+};
 
 const ServiceDetailPage = () => {
   const { serviceSlug } = useParams();
@@ -512,6 +532,22 @@ const ServiceDetailPage = () => {
                 <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/aicte-documentation">AICTE Documentation Support</Link>
                 <Link className="text-blue-800 underline-offset-4 hover:underline" to="/services/college-affiliation">College Affiliation Support</Link>
               </div>
+            </nav>
+          )}
+
+          {relatedResources[serviceSlug]?.length > 0 && (
+            <nav className="mt-7 rounded-2xl border border-blue-100 bg-white p-5" aria-labelledby="related-resources-heading">
+              <h2 id="related-resources-heading" className="text-lg font-extrabold text-blue-950">{t("Helpful guides and next steps", "उपयोगी गाइड और अगले कदम")}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{t("Use these EYEPEK resources to prepare questions and organise information. Always confirm current requirements with the relevant institution or authority.", "इन EYEPEK संसाधनों से सवाल तैयार करें और जानकारी व्यवस्थित करें। वर्तमान आवश्यकताओं की पुष्टि संबंधित संस्थान या प्राधिकरण से करें।")}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {relatedResources[serviceSlug].map((resource) => (
+                  <li key={resource.to}>
+                    <Link className="inline-flex items-center gap-2 text-sm font-bold text-blue-800 underline-offset-4 hover:underline" to={resource.to}>
+                      {resource.label} <FaArrowRight aria-hidden="true" className="text-xs" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
           )}
           {['aicte-documentation', 'college-affiliation'].includes(serviceSlug) && (
