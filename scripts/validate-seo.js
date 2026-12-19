@@ -75,7 +75,7 @@ function scanPublicHtml(directory) {
     }
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
     const html = fs.readFileSync(fullPath, 'utf8');
-    if (/\\b(?:Bihar|Patna)\\b/i.test(html)) {
+    if (/\b(?:Bihar|Patna)\b/i.test(html)) {
       fail('/' + path.relative(dist, fullPath).replaceAll(path.sep, '/'), 'location-specific forbidden wording found in public HTML');
     }
   }
