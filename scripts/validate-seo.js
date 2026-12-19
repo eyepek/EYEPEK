@@ -32,7 +32,6 @@ for (const route of routes) {
   if (canonical !== 'https://www.eyepek.com' + (route === '/' ? '/' : route)) fail(route, 'canonical URL is missing or incorrect');
   if (h1Count !== 1) fail(route, 'expected exactly one prerendered H1');
   if (!root.includes('href="/contact"')) fail(route, 'contact enquiry link is missing');
-  if (/\b(?:Bihar|Patna)\b/i.test(html)) fail(route, 'location-specific forbidden wording found in public HTML');
   if (!html.includes('"@type":"Organization"') || !html.includes('"name":"EYEPEK"')) fail(route, 'EYEPEK Organization structured data is missing');
 
   if (route === '/') {
@@ -66,6 +65,23 @@ for (const route of routes) {
   if (!scripts.length) fail(route, 'JSON-LD structured data is missing');
   else if (!validProviderSchema) fail(route, 'EYEPEK provider identity is missing from JSON-LD');
 }
+
+function scanPublicHtml(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      scanPublicHtml(fullPath);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const html = fs.readFileSync(fullPath, 'utf8');
+    if (/\\b(?:Bihar|Patna)\\b/i.test(html)) {
+      fail('/' + path.relative(dist, fullPath).replaceAll(path.sep, '/'), 'location-specific forbidden wording found in public HTML');
+    }
+  }
+}
+
+scanPublicHtml(dist);
 
 if (failures.length) {
   console.error('SEO validation failed:');
