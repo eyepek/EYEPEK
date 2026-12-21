@@ -118,6 +118,20 @@ const AICTESupport = () => {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
+        <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-6 sm:p-8">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-800">{t('Official references', 'आधिकारिक संदर्भ')}</p>
+          <h2 className="mt-2 text-2xl font-extrabold text-[#102b4e]">{t('Verify current requirements at the source', 'वर्तमान आवश्यकताओं की पुष्टि आधिकारिक स्रोत से करें')}</h2>
+          <p className="mt-3 leading-7 text-slate-700">{t('AICTE handbooks, public notices and portal instructions can change by academic session and application category. Use the latest material published by AICTE rather than relying on an old checklist or a third-party summary.', 'AICTE की हैंडबुक, सार्वजनिक सूचनाएँ और पोर्टल निर्देश शैक्षणिक सत्र और आवेदन श्रेणी के अनुसार बदल सकते हैं। पुराने चेकलिस्ट या किसी तीसरे पक्ष के सारांश के बजाय AICTE द्वारा प्रकाशित नवीनतम सामग्री देखें।')}</p>
+          <ul className="mt-5 space-y-3 text-sm leading-6">
+            <li><a className="font-bold text-blue-900 underline underline-offset-4" href="https://www.aicte-india.org/" target="_blank" rel="noreferrer">{t('AICTE official website and current notices', 'AICTE की आधिकारिक वेबसाइट और नवीनतम सूचनाएँ')}</a></li>
+            <li><a className="font-bold text-blue-900 underline underline-offset-4" href="https://www.ugc.gov.in/regulations/" target="_blank" rel="noreferrer">{t('UGC official regulations', 'UGC के आधिकारिक नियम')}</a></li>
+            <li><a className="font-bold text-blue-900 underline underline-offset-4" href="https://www.ugc.gov.in/regulations/UGC_Regulations_college" target="_blank" rel="noreferrer">{t('UGC regulations for college affiliation', 'कॉलेज संबद्धता के लिए UGC नियम')}</a></li>
+          </ul>
+          <p className="mt-5 text-xs leading-6 text-slate-600">{t('These links are starting points for verification, not a statement that every rule applies to every institution or programme. Confirm applicability with the relevant authority and affiliating university.', 'ये लिंक सत्यापन के शुरुआती स्रोत हैं; इसका अर्थ यह नहीं कि हर नियम हर संस्थान या कार्यक्रम पर लागू होता है। लागू होने की पुष्टि संबंधित प्राधिकरण और संबद्ध विश्वविद्यालय से करें।')}</p>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
         <h2 className="text-3xl font-extrabold">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
         <div className="mt-6 divide-y divide-slate-200">{faqs.map(([q, a]) => <details key={q} className="py-5"><summary className="cursor-pointer font-bold text-[#102b4e]">{q}</summary><p className="mt-3 leading-7 text-slate-600">{a}</p></details>)}</div>
