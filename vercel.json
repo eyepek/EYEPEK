@@ -10,6 +10,10 @@
   },
   "routes": [
     {
+      "src": "^/api/learning/admin/tutor-permissions$",
+      "dest": "/api/learning/admin/users?endpoint=permissions"
+    },
+    {
       "src": "^/api/health/db$",
       "dest": "/api/chat?health=db"
     },
